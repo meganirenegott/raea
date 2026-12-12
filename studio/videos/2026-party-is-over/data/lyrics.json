@@ -297,11 +297,11 @@
  {
   "section": "MIGRATION",
   "text": "But this establishment is closing.",
-  "start": 70.45,
+  "start": 70.75,
   "words": [
    {
     "w": "But",
-    "t": 70.45
+    "t": 70.75
    },
    {
     "w": "this",
@@ -1007,16 +1007,16 @@
    }
   ],
   "sungEnd": 210.69,
-  "end": 211.84
+  "end": 211.5
  },
  {
   "section": "NEEDS",
   "text": "Unless specifically requested.",
-  "start": 214.2,
+  "start": 211.5,
   "words": [
    {
     "w": "Unless",
-    "t": 214.2
+    "t": 211.5
    },
    {
     "w": "specifically",

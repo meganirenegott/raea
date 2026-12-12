@@ -70,11 +70,20 @@ slugs, cheers "we encourage it" with anemone pom-poms, and switches off the last
   its listening window's start). `align_lyrics.py` now pins only that first word when it sits more than 1.2 s
   ahead of the second.
 
-## The teaser (15 s, teaser.tsx)
+## The teasers (15 s each: teaser.tsx, teaser2.tsx)
 
-The song recut by its own build and drop. `data/teaser.json` is the one cut list: teaser.tsx shows the pictures,
-`art/teaser_audio.py` cuts the sound (media/teaser.mp3). The order: the refrigerator's confession as the hook, a
-six-shot montage on the build (the ballroom, the houseplants, the mandala, the whale, the moon lock, the kaleidoscope),
-"You do not need another drink." on the drop, the houselights on "Seriously.", "Go home." and the title on the final
-drop. The guest count races from 214 to 0 and the clock to 3:00 AM. The full edit's scenes live in scenes.tsx so both
-edits share them. Render: `EDIT=teaser studio/studio.sh render 2026-party-is-over`, then `finish` the same way.
+Each teaser replays moments of the full video by a cut list (`data/teaser.json`, `data/teaser2.json`): teasers.tsx
+shows the pictures, `art/teaser_audio.py <teaser>` cuts the sound (media/<teaser>.mp3) from the same list, so lyrics
+stay in sync. The list also holds the HUD's keyframes and the drop the title blooms on. The full edit's scenes live in
+scenes.tsx so every edit shares them. Render: `EDIT=teaser2 studio/studio.sh render 2026-party-is-over`, then `finish`.
+
+1. **teaser**: the refrigerator's confession as the hook, a six-shot montage on the build, "You do not need another
+   drink." on the drop, the houselights on "Seriously.", "Go home." and the title on the final drop. The guest count
+   races from 214 to 0.
+2. **teaser2**: "You do not need to help stack the chairs." over the octopus's chair tower, the long deadpan "Unless…"
+   and "specifically requested." stamped NOT REQUESTED on Form 27-B, "Be elsewhere." on the cards, a montage on the
+   build (the migration chart, the closing clam, the shrimp's "please"), the title on the drop over the universe.
+   You are the last guest the whole time: "1 (you)", then 0.
+
+Timing found while cutting them: "Seriously." (259.55) and "Unless" (211.5) were a second or more off the voice;
+both overrides now follow the vocals, and align_lyrics warns on any line that starts where nobody speaks.

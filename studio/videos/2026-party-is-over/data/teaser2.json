@@ -1,0 +1,16 @@
+{
+  "about": "a teaser's cut list, read by teasers.tsx (pictures) and art/teaser_audio.py (sound). Each shot runs from `at` (teaser seconds) to the next shot's `at`; `vis` and `aud` are the song seconds its picture and its sound start from; `lyric: false` hides the lyric (montage shots). `drop` is when the title blooms. `count` and `clock` are the HUD's keyframes: a number glides to the next number, a word holds.",
+  "end": 15.0,
+  "fade_out": 0.6,
+  "drop": 13.03,
+  "count": [[0, "1 (you)"], [13.03, "0"]],
+  "clock": [[0, "2:58 AM"], [9.05, "2:59 AM"], [13.03, "3:00 AM"]],
+  "shots": [
+    {"name": "chairs", "at": 0.0, "vis": 207.75, "aud": 207.75},
+    {"name": "be elsewhere", "at": 9.05, "vis": 251.2, "aud": 251.2},
+    {"name": "migration chart", "at": 10.85, "vis": 52.6, "aud": 254.45, "lyric": false},
+    {"name": "closing clam", "at": 11.67, "vis": 77.6, "aud": 255.27, "lyric": false},
+    {"name": "shrimp please", "at": 12.35, "vis": 178.4, "aud": 255.95, "lyric": false},
+    {"name": "title", "at": 13.03, "vis": 222.2, "aud": 256.63, "lyric": false}
+  ]
+}

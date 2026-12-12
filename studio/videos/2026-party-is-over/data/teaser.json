@@ -1,8 +1,10 @@
 {
-  "about": "the teaser's cut list, read by teaser.tsx (pictures) and art/teaser_audio.py (sound). Each shot runs from `at` (teaser seconds) to the next shot's `at`; `vis` and `aud` are the song seconds its picture and its sound start from. The montage plays other moments over the build into the drop; `lyric: false` hides the lyric there.",
+  "about": "a teaser's cut list, read by teasers.tsx (pictures) and art/teaser_audio.py (sound). Each shot runs from `at` (teaser seconds) to the next shot's `at`; `vis` and `aud` are the song seconds its picture and its sound start from; `lyric: false` hides the lyric (montage shots). `drop` is when the title blooms. `count` and `clock` are the HUD's keyframes: a number glides to the next number, a word holds.",
   "end": 15.0,
   "fade_out": 0.6,
   "drop": 12.43,
+  "count": [[0, 214], [3.6, 171], [6.47, 23], [9.9, 2], [9.95, "1 (you)"], [12.43, "0"]],
+  "clock": [[0, "2:57 AM"], [6.47, "2:58 AM"], [9.95, "2:59 AM"], [12.43, "3:00 AM"]],
   "shots": [
     {"name": "fridge", "at": 0.0, "vis": 147.5, "aud": 147.5},
     {"name": "party", "at": 3.6, "vis": 20.5, "aud": 194.68, "lyric": false},
@@ -12,7 +14,7 @@
     {"name": "moon lock", "at": 5.63, "vis": 237.2, "aud": 196.71, "lyric": false},
     {"name": "kaleidoscope", "at": 6.11, "vis": 193.6, "aud": 197.19, "lyric": false},
     {"name": "drink", "at": 6.47, "vis": 197.55, "aud": 197.55},
-    {"name": "seriously", "at": 9.95, "vis": 259.4, "aud": 259.4},
+    {"name": "seriously", "at": 9.95, "vis": 259.4, "aud": 259.4, "flash": true},
     {"name": "go home", "at": 11.4, "vis": 266.4, "aud": 266.4}
   ]
 }
