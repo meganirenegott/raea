@@ -1,0 +1,21 @@
+{
+  "slug": "2026-greatest-show-at-9am",
+  "title": "The Greatest Show at 9 AM",
+  "subtitle": "circus version, full song",
+  "style": "pixel circus, wild and fast",
+  "art": "art/gen.py",
+  "final": "The-Greatest-Show-at-9AM.mp4",
+  "duration_s": 264.4,
+  "song": "Nine AM at Acting School",
+  "format": "1080x1920 (9:16), 30 fps",
+  "composition": "edit.tsx",
+  "status": "final",
+  "drive": {
+    "folder": null,
+    "files": {}
+  },
+  "youtube": {
+    "status": "not uploaded",
+    "url": null
+  }
+}

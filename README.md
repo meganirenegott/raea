@@ -1,3 +1,5 @@
+> **This fork adds [`studio/`](studio/): a workspace for making AI music videos with raea** (templates, a one-command workflow, the videos made so far, Google Drive archiving and YouTube publishing). Start at [studio/README.md](studio/README.md).
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/logo/cat-white.svg">

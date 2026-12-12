@@ -1,0 +1,21 @@
+{
+  "slug": "2026-nine-am-full",
+  "title": "Nine AM at Acting School (Full Version)",
+  "subtitle": "full song, all five verses",
+  "style": "indiecraft x cozy liminalism pixel art",
+  "art": "art/gen2.py",
+  "final": "Nine-AM-at-Acting-School-Full.mp4",
+  "duration_s": 264.4,
+  "song": "Nine AM at Acting School",
+  "format": "1080x1920 (9:16), 30 fps",
+  "composition": "edit.tsx",
+  "status": "final",
+  "drive": {
+    "folder": null,
+    "files": {}
+  },
+  "youtube": {
+    "status": "not uploaded",
+    "url": null
+  }
+}

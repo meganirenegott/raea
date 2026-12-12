@@ -1,0 +1,18 @@
+# Big or regenerable things never go in git: they live in Google Drive (see studio.sh drive)
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.zip
+videos/*/media/px/
+videos/*/out/
+videos/*/work/
+videos/*/stills/
+videos/*/*.render.json
+videos/*/*.check.json
+videos/*/*.floor.json
+videos/*/render.log
+.tools/
+__pycache__/

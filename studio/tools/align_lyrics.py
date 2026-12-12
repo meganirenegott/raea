@@ -1,0 +1,79 @@
+"""Turn a lyric sheet + word timestamps into data/lyrics.json (what lib.tsx reads).
+
+usage: python align_lyrics.py data/lyrics.txt work/words.json media/song.song.json data/lyrics.json [data/overrides.json]
+
+lyrics.txt   one sung line per row, with [SECTION] headers: [V1], [PRE], [CH1], [BR], [SPOKEN] ...
+words.json   [{"w": "word", "t": seconds}, ...] from asr_words.py (local) or el_align.py (ElevenLabs)
+overrides    optional hand fixes for line starts, keyed "SECTION.index" (0-based within the section):
+             {"CH1.0": 33.3, "V2.4": 57.8}. Listen, fix the few lines that are off, re-run.
+
+Each line gets: section, text, start, end, sungEnd, words[{w,t}]. Line starts are matched by
+fuzzy word alignment; unmatched words are interpolated; an overridden line keeps its word
+spacing and is shifted to the new start.
+"""
+import difflib, json, re, sys
+
+sheet, words_path, song_path, out_path = sys.argv[1:5]
+over = json.load(open(sys.argv[5])) if len(sys.argv) > 5 else {}
+
+lines, sec = [], None
+for raw in open(sheet):
+    raw = raw.strip()
+    if not raw:
+        continue
+    if raw.startswith("["):
+        sec = raw.strip("[]").strip()
+        continue
+    lines.append({"section": sec or "V1", "text": raw})
+
+norm = lambda s: re.sub(r"[^a-z0-9']", "", s.lower())
+lw = [(i, norm(w)) for i, l in enumerate(lines) for w in l["text"].split()]
+rec = json.load(open(words_path))
+rec = [r for r in rec if norm(r["w"])]
+duration = json.load(open(song_path)).get("duration") or (rec[-1]["t"] + 3 if rec else 60)
+
+sm = difflib.SequenceMatcher(None, [w for _, w in lw], [norm(r["w"]) for r in rec], autojunk=False)
+t = [None] * len(lw)
+for op, a1, a2, b1, b2 in sm.get_opcodes():
+    if op == "equal" or (op == "replace" and a2 - a1 == b2 - b1):
+        for k in range(a2 - a1):
+            t[a1 + k] = rec[b1 + k]["t"]
+    elif op == "replace":
+        for k in range(a2 - a1):
+            t[a1 + k] = rec[b1 + int(k * (b2 - b1) / (a2 - a1))]["t"]
+known = [i for i, x in enumerate(t) if x is not None]
+if not known:
+    sys.exit("no words matched: check the lyric sheet and the word timestamps")
+for i in range(len(t)):
+    if t[i] is None:
+        p = max([k for k in known if k < i], default=None)
+        n = min([k for k in known if k > i], default=None)
+        t[i] = t[n] - 0.3 * (n - i) if p is None else t[p] + 0.3 * (i - p) if n is None else t[p] + (t[n] - t[p]) * (i - p) / (n - p)
+for i in range(1, len(t)):
+    if t[i] < t[i - 1]:
+        t[i] = t[i - 1] + 0.05
+matched = sum(a2 - a1 for op, a1, a2, _, _ in sm.get_opcodes() if op == "equal")
+print(f"matched {matched}/{len(lw)} words exactly", file=sys.stderr)
+
+out, k, count = [], 0, {}
+for i, l in enumerate(lines):
+    n = len(l["text"].split())
+    ws = [{"w": w, "t": round(max(0.0, t[k + j]), 2)} for j, w in enumerate(l["text"].split())]
+    k += n
+    idx = count.get(l["section"], 0)
+    count[l["section"]] = idx + 1
+    key = f'{l["section"]}.{idx}'
+    if key in over:
+        d = over[key] - ws[0]["t"]
+        ws = [{"w": w["w"], "t": round(w["t"] + d, 2)} for w in ws]
+    out.append({**l, "start": ws[0]["t"], "words": ws})
+for i in range(1, len(out)):
+    if out[i]["start"] <= out[i - 1]["start"]:
+        print(f'warning: line {i} "{out[i]["text"]}" starts before the line above it: add an override', file=sys.stderr)
+for i, l in enumerate(out):
+    nxt = out[i + 1]["start"] if i + 1 < len(out) else duration
+    l["sungEnd"] = round(min(nxt, l["words"][-1]["t"] + 0.45), 2)
+    l["end"] = round(min(nxt, l["words"][-1]["t"] + 1.6), 2)
+json.dump(out, open(out_path, "w"), indent=1)
+for i, l in enumerate(out):
+    print(f'{i:3} {l["section"]:6} {l["start"]:7.2f}-{l["end"]:7.2f}  {l["text"]}')

@@ -1,0 +1,21 @@
+{
+  "slug": "2026-nine-am-v1",
+  "title": "Nine AM at Acting School",
+  "subtitle": "first version (shorter recording)",
+  "style": "2D pixel art, playful theatre-school",
+  "art": "art/gen.py",
+  "final": "Nine-AM-at-Acting-School.mp4",
+  "duration_s": null,
+  "song": "Nine AM at Acting School",
+  "format": "1080x1920 (9:16), 30 fps",
+  "composition": "edit.tsx",
+  "status": "final",
+  "drive": {
+    "folder": null,
+    "files": {}
+  },
+  "youtube": {
+    "status": "not uploaded",
+    "url": null
+  }
+}

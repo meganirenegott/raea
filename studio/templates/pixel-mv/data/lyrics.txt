@@ -1,0 +1,5 @@
+[V1]
+Replace these lines with the song's lyrics, one sung line per row
+Section headers in brackets: [V1] [PRE] [CH1] [V2] [BR] [SPOKEN]
+[CH1]
+Choruses get their own section names so the edit can find them

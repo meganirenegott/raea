@@ -1,0 +1,13 @@
+{
+  "slug": "",
+  "title": "",
+  "subtitle": "",
+  "song": "",
+  "style": "",
+  "format": "1080x1920 (9:16), 30 fps",
+  "composition": "edit.tsx",
+  "art": "art/gen2.py",
+  "status": "draft",
+  "drive": {"folder": null, "files": {}},
+  "youtube": {"status": "not uploaded", "url": null}
+}
