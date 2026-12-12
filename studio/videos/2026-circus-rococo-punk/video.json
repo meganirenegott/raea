@@ -10,8 +10,13 @@
   "art": "art/gen.py",
   "status": "final",
   "drive": {
-    "folder": null,
-    "files": {}
+    "folder": "https://drive.google.com/drive/folders/1meZnfjCh29T6AJiFNV08RQ6YFrVfmAZC",
+    "files": {
+      "The-Greatest-Show-at-9-AM-Gilded-Junk-HQ.mp4": "https://drive.google.com/file/d/1mJBpQ0zu2bNWMUeRPUxxaQmC3EL9a9NW/view?usp=drivesdk",
+      "The-Greatest-Show-at-9-AM-Gilded-Junk.mp4": "https://drive.google.com/file/d/1Y_KQNNilKaPfburUQBs8r97VD4-ZF1Mi/view?usp=drivesdk",
+      "The-Greatest-Show-at-9-AM-Gilded-Junk-project.zip": "https://drive.google.com/file/d/1nRvdA13UXH0PST8z58mkWfKIrT-Eb3Qj/view?usp=drivesdk",
+      "song.mp3": "https://drive.google.com/file/d/1zMZzSkNeR1kt-IGYvNHzVUm6i83gzWJJ/view?usp=drivesdk"
+    }
   },
   "youtube": {
     "status": "not uploaded",
