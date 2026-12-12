@@ -82,7 +82,7 @@ function Crowd({ t, red = false, eyes = false, gasp = false, grey = false, mad =
         const shut = (Math.floor(t * 2.3 + i * 0.37 + r * 0.6) % 6) === 0;
         return <Spr key={`${r}-${i}`} name={shut ? "eye_shut" : "eye_open"} x={8 + i * 27 + (r % 2) * 12} y={143 + 12 * r - 1} anchor="topleft" scale={0.62} />;
       }))}
-      {gasp && [0, 1, 2, 3, 4, 5].map((i) => <PText key={i} x={26 + i * 25.6} y={128 + (i % 2) * 10 - Math.round(hop(t) * 2)} size={12} color="#f2c14e" w={20}>!</PText>)}
+      {gasp && [1, 2, 3, 4].map((i) => <PText key={i} x={26 + i * 25.6} y={128 + (i % 2) * 10 - Math.round(hop(t) * 2)} size={12} color="#f2c14e" w={20}>!</PText>)}
     </div>
   );
 }
@@ -327,7 +327,7 @@ function Rules({ t }: { t: number }) {
       {/* the pile: shoes, then dignity */}
       {t > 23.7 && <Spr name="clownshoes" x={70 + shoeP * 70} y={FEET - Math.sin(shoeP * Math.PI) * 30} rot={(1 - shoeP) * 300} scale={1.2} />}
       {t > 25.6 && <Spr name="minihat" x={70 + hatP * 68} y={FEET - 7 - Math.sin(hatP * Math.PI) * 40 - (1 - hatP) * 30} rot={(1 - hatP) * 400} scale={1.2} />}
-      {t > 25.9 && <PText x={128} y={FEET - 32} size={7} color="#f2c14e" font={POSTER} weight={400} rot={-8} w={44} opacity={easeOut(ramp(t, 25.9, 26.1))}>DIGNITY</PText>}
+      {t > 25.9 && <PText x={116} y={FEET - 32} size={7} color="#f2c14e" font={POSTER} weight={400} rot={-8} w={44} opacity={easeOut(ramp(t, 25.9, 26.1))}>DIGNITY</PText>}
       {box && <Spr name="magicbox" x={112} y={FEET} scale={1.1} />}
       {box && <Spr name={Math.floor(t * 3) % 2 ? "blob1" : "blob2"} x={112 - blobS * 6} y={FEET - 12 - blobS * 2} scale={0.3 + blobS * 1.6} />}
       {t > 28.0 && <PText x={112} y={FEET - 52} size={6} color="#c9a0ff" font={FONT} opacity={blobS}>{"(it's mine)"}</PText>}
@@ -1119,12 +1119,17 @@ function Entrance({ t }: { t: number }) {
     const bs = beatsIn(208.9, 212.6);
     const n = Math.min(FAILS.length, Math.floor(ramp(t, 208.9, 212.4) * FAILS.length) + 1);
     return (
-      <Stage bg="bg_tent_day" zoom={1.3 + 0.4 * ramp(t, 208.9, 212.6)} cx={90} cy={226}>
-        <Crowd t={t} mad={0.5} />
-        <Floorprops t={t} items={FAILS.slice(0, n)} />
-        <Spr name={pip(t, "stand", "flat", undefined, true)} x={90} y={FEET} />
-        <PText x={132} y={FEET - 60} size={8} color="#8a1a4a" font={POSTER} weight={400} w={60}>{`FAILS: ${n * 6}`}</PText>
-      </Stage>
+      <>
+        <Stage bg="bg_tent_day" zoom={1.3 + 0.4 * ramp(t, 208.9, 212.6)} cx={90} cy={214}>
+          <Crowd t={t} mad={0.5} />
+          <Floorprops t={t} items={FAILS.slice(0, n)} />
+          <Spr name={pip(t, "stand", "flat", undefined, true)} x={90} y={FEET} />
+        </Stage>
+        <div style={{ position: "absolute", left: 560, top: 430, width: 360, padding: "6px 0 10px", background: "#fbf0dc", border: "5px solid #1b1325", boxShadow: "8px 8px 0 #1b1325", textAlign: "center", fontFamily: DRIP, fontSize: 72, color: "#ff3d8b", transform: `rotate(4deg) scale(${1 + 0.12 * pulse(t, 9)})` }}>
+          {`FAILS: ${n * 6}`}
+          <Tape x={330} y={4} w={90} rot={35} />
+        </div>
+      </>
     );
   }
   if (t < 216.36) {
