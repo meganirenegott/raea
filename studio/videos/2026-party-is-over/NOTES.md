@@ -69,3 +69,12 @@ slugs, cheers "we encourage it" with anemone pom-poms, and switches off the last
 - Lyric timing: local ASR, then `data/overrides.json` for the first word of most lines (the ASR stamps it at
   its listening window's start). `align_lyrics.py` now pins only that first word when it sits more than 1.2 s
   ahead of the second.
+
+## The teaser (15 s, teaser.tsx)
+
+The song recut by its own build and drop. `data/teaser.json` is the one cut list: teaser.tsx shows the pictures,
+`art/teaser_audio.py` cuts the sound (media/teaser.mp3). The order: the refrigerator's confession as the hook, a
+six-shot montage on the build (the ballroom, the houseplants, the mandala, the whale, the moon lock, the kaleidoscope),
+"You do not need another drink." on the drop, the houselights on "Seriously.", "Go home." and the title on the final
+drop. The guest count races from 214 to 0 and the clock to 3:00 AM. The full edit's scenes live in scenes.tsx so both
+edits share them. Render: `EDIT=teaser studio/studio.sh render 2026-party-is-over`, then `finish` the same way.

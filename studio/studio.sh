@@ -17,6 +17,8 @@ die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 vdir() { [ -n "${1:-}" ] || die "name a video: studio.sh $CMD <slug> (see studio.sh list)"; local d="$STUDIO/videos/$1"; [ -d "$d" ] || die "no video $1 in $STUDIO/videos"; echo "$d"; }
 meta() { "$PY" -c "import json,sys; print(json.load(open(sys.argv[1]+'/video.json')).get(sys.argv[2]) or '')" "$1" "$2"; }
 fname() { echo "$1" | sed -E 's/[^A-Za-z0-9]+/-/g; s/^-|-$//g'; }
+# which edit (composition) of a video: edit.tsx by default; EDIT=teaser picks teaser.tsx, with its own raw file and outputs
+ED="${EDIT:-edit}"; [ "$ED" = edit ] && RAW=raw.mp4 LOG=render.log SUF="" || RAW="$ED.raw.mp4" LOG="$ED.render.log" SUF="-$(fname "${ED^}")"
 
 CMD="${1:-help}"; shift || true
 case "$CMD" in
@@ -109,30 +111,30 @@ stills) # frames at the given seconds, plus a contact sheet: studio.sh stills <s
   d="$(vdir "${1:-}")"; shift; [ $# -gt 0 ] || die "give the seconds to look at"
   frames="$(for t in "$@"; do "$PY" -c "print(round($t*30))"; done | paste -sd,)"
   out="$d/stills/$(date +%H%M%S)"; mkdir -p "$out"
-  (cd "$d" && raea render edit.tsx -o "$out" --at "$frames" 2>&1 | grep -aiE "^(warn|error) |raea render:")
+  (cd "$d" && raea render "$ED.tsx" -o "$out" --at "$frames" 2>&1 | grep -aiE "^(warn|error) |raea render:")
   "$PY" "$STUDIO/tools/sheet.py" "$out" "$out.png" "$(IFS=,; echo "$*")"
   echo "sheet: $out.png"
   ;;
 
-render) # the whole video (about 12 minutes for 4.5 minutes on a CPU)
+render) # the whole video (about 12 minutes for 4.5 minutes on a CPU); EDIT=teaser renders teaser.tsx instead (also for stills, strip, finish)
   d="$(vdir "${1:-}")"; mkdir -p "$d/out"
-  rm -f "$d/out/raw.mp4"
-  (cd "$d" && raea render edit.tsx -o out/raw.mp4 --quality high > out/render.log 2>&1) || true
+  rm -f "$d/out/$RAW"
+  (cd "$d" && raea render "$ED.tsx" -o "out/$RAW" --quality high > "out/$LOG" 2>&1) || true
   # raea runs its quality check ("floor") after the render; it can exit 1 with the video written fine
-  grep -aq "raea render:" "$d/out/render.log" && [ -s "$d/out/raw.mp4" ] || { tail -20 "$d/out/render.log"; die "render failed"; }
-  grep -aE "^(warn|error) |raea render:" "$d/out/render.log"
-  if grep -aqE "FAILED|^ERROR" "$d/out/render.log"; then
+  grep -aq "raea render:" "$d/out/$LOG" && [ -s "$d/out/$RAW" ] || { tail -20 "$d/out/$LOG"; die "render failed"; }
+  grep -aE "^(warn|error) |raea render:" "$d/out/$LOG"
+  if grep -aqE "FAILED|^ERROR" "$d/out/$LOG"; then
     echo "raea's quality check (floor) flagged things; the video is written. Review them (see the skill's reference.md):"
-    grep -aE "^(ERROR|WARN|FAILED)|reading time|too small" "$d/out/render.log" | cut -c1-200 | head -12
+    grep -aE "^(ERROR|WARN|FAILED)|reading time|too small" "$d/out/$LOG" | cut -c1-200 | head -12
   fi
-  echo "video: $d/out/raw.mp4"
+  echo "video: $d/out/$RAW"
   ;;
 
 strip)  # a motion filmstrip of 2.4 s from the rendered video: studio.sh strip <slug> 33.3 (look before finish)
   d="$(vdir "${1:-}")"; [ -n "${2:-}" ] || die "give a second to start at"; mkdir -p "$d/work"
-  [ -f "$d/out/raw.mp4" ] || die "render first: studio.sh render $1"
-  ffmpeg -loglevel error -y -ss "$2" -t 2.4 -i "$d/out/raw.mp4" -vf "fps=7.5,scale=270:-1,tile=6x3" -frames:v 1 "$d/work/strip-$2.png"
-  echo "strip: $d/work/strip-$2.png"
+  [ -f "$d/out/$RAW" ] || die "render first: studio.sh render $1"
+  ffmpeg -loglevel error -y -ss "$2" -t 2.4 -i "$d/out/$RAW" -vf "fps=7.5,scale=270:-1,tile=6x3" -frames:v 1 "$d/work/strip$SUF-$2.png"
+  echo "strip: $d/work/strip$SUF-$2.png"
   ;;
 
 sprites) # a contact sheet of the generated art: studio.sh sprites <slug> [name prefix, e.g. bg_ or hero_walk]
@@ -141,20 +143,20 @@ sprites) # a contact sheet of the generated art: studio.sh sprites <slug> [name 
   ;;
 
 finish) # loudness to -14 LUFS (YouTube's level), an HQ master, a lighter share copy, the project zip
-  d="$(vdir "${1:-}")"; n="$(fname "$(meta "$d" title)")"
-  [ -f "$d/out/raw.mp4" ] || die "render first: studio.sh render $1"
+  d="$(vdir "${1:-}")"; n="$(fname "$(meta "$d" title)")$SUF"
+  [ -f "$d/out/$RAW" ] || die "render first: studio.sh render $1"
   say "measuring loudness"
-  m="$(ffmpeg -nostats -i "$d/out/raw.mp4" -vn -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')"
+  m="$(ffmpeg -nostats -i "$d/out/$RAW" -vn -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')"
   ln="$("$PY" -c "import json,sys; j=json.loads(sys.argv[1]); print('loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true' % (j['input_i'], j['input_tp'], j['input_lra'], j['input_thresh'], j['target_offset']))" "$m")"
   say "HQ master (CRF 18)"
-  ffmpeg -loglevel error -y -i "$d/out/raw.mp4" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p \
+  ffmpeg -loglevel error -y -i "$d/out/$RAW" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p \
     -af "$ln" -ar 48000 -c:a aac -b:a 256k -movflags +faststart "$d/out/$n-HQ.mp4"
   say "share copy (CRF 23)"
   ffmpeg -loglevel error -y -i "$d/out/$n-HQ.mp4" -c:v libx264 -preset medium -crf 23 -pix_fmt yuv420p -c:a copy -movflags +faststart "$d/out/$n.mp4"
   ffmpeg -nostats -i "$d/out/$n-HQ.mp4" -vn -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
-  (cd "$d" && zip -qr "out/$n-project.zip" edit.tsx lib.tsx video.json NOTES.md art data media/fonts media/song.song.json -x '*/__pycache__/*')
-  if [ "${2:-}" != "--keep-raw" ]; then rm -f "$d/out/raw.mp4"; echo "out/raw.mp4 removed to save space (studio.sh finish <slug> --keep-raw keeps it)"; fi
-  ls -lh "$d/out" | grep -v render.log
+  (cd "$d" && zip -qr "out/$n-project.zip" *.tsx video.json NOTES.md art data media/fonts media/song.song.json -x '*/__pycache__/*')
+  if [ "${2:-}" != "--keep-raw" ]; then rm -f "$d/out/$RAW"; echo "out/$RAW removed to save space (studio.sh finish <slug> --keep-raw keeps it)"; fi
+  ls -lh "$d/out" | grep -v '\.log$'
   ;;
 
 drive)  # archive finals (and the song) to Google Drive / AI Music Videos / <drive_name in video.json, else slug>

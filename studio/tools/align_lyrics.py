@@ -14,7 +14,7 @@ Each line gets: section, text, start, end, sungEnd, words[{w,t}]. Line starts ar
 fuzzy word alignment; unmatched words are interpolated; an overridden line keeps its word
 spacing and is shifted to the new start.
 """
-import difflib, json, re, sys
+import difflib, json, os, re, sys
 
 sheet, words_path, song_path, out_path = sys.argv[1:5]
 over = json.load(open(sys.argv[5])) if len(sys.argv) > 5 else {}
@@ -86,6 +86,22 @@ for i in range(1, len(out)):
         print(f'warning: line {i - 1} "{out[i - 1]["text"]}" runs past the start of line {i}: check both', file=sys.stderr)
     if out[i]["start"] <= out[i - 1]["start"]:
         print(f'warning: line {i} "{out[i]["text"]}" starts before the line above it: add an override', file=sys.stderr)
+# ASR can stamp a lone word (a one-word line) at the start of its listening window, a second or more early, where no
+# line-internal spacing gives it away. With the separated vocals beside words.json, flag a line that starts in silence.
+voc = os.path.join(os.path.dirname(words_path), "vocals.wav")
+if os.path.exists(voc):
+    import wave
+    import numpy as np
+    w = wave.open(voc)
+    sr, ch = w.getframerate(), w.getnchannels()
+    x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, ch).astype(np.float32) / 32768
+    db = lambda a: 20 * np.log10(np.sqrt(np.mean(x[max(0, int(a * sr)):int((a + 0.05) * sr)] ** 2)) + 1e-9)
+    for i, l in enumerate(out):
+        s0 = l["start"]
+        if all(db(s0 + d) < -50 for d in np.arange(-0.1, 0.6, 0.05)):
+            on = next((s0 + d for d in np.arange(0.6, 3.0, 0.05) if db(s0 + d) > -42), None)
+            if on is not None:
+                print(f'warning: line {i} "{l["text"]}" starts at {s0:.2f} in silence; the vocals come in at {on:.2f}: check its override', file=sys.stderr)
 for i, l in enumerate(out):
     nxt = out[i + 1]["start"] if i + 1 < len(out) else duration
     l["sungEnd"] = round(min(nxt, l["words"][-1]["t"] + 0.45), 2)
