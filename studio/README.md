@@ -29,6 +29,11 @@ git add -A && git commit -m "My Song: final" && git push
 The whole loop, with what to look for at each step, is in [docs/WORKFLOW.md](docs/WORKFLOW.md).
 Publishing to YouTube is in [docs/YOUTUBE.md](docs/YOUTUBE.md); running it in a Claude cloud session in [docs/CLOUD-SESSION.md](docs/CLOUD-SESSION.md).
 
+## With Claude
+
+In a Claude Code session on this repo, the **music-video** skill (`.claude/skills/music-video/`) carries the whole
+workflow and the lessons from the first videos. Ask for a new video and it follows these steps.
+
 ## What's here
 
 | Path | What it is |

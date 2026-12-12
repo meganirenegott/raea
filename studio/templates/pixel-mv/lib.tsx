@@ -20,6 +20,8 @@ export const DOWNBEATS: number[] = song.downbeats;
 export const S = (i: number) => LINES[i].start;
 export const E = (i: number) => LINES[i].end;
 export const WT = (i: number, k: number) => LINES[i].words[Math.min(k, LINES[i].words.length - 1)].t;
+/** the time of the first word in line i matching re, e.g. wordT(12, /shoes/i); the line start if none */
+export const wordT = (i: number, re: RegExp) => LINES[i].words.find((w) => re.test(w.w))?.t ?? LINES[i].start;
 
 export function useT() {
   const f = useCurrentFrame();
