@@ -6,8 +6,9 @@ lyrics.txt   one sung line per row, with [SECTION] headers: [V1], [PRE], [CH1], 
 words.json   [{"w": "word", "t": seconds}, ...] from asr_words.py (local) or el_align.py (ElevenLabs)
 overrides    optional hand fixes for line starts, keyed "SECTION.index" (0-based within the section):
              {"CH1.0": 33.3, "V2.4": 57.8}. Listen, fix the few lines that are off, re-run.
-             The whole line shifts when it still ends before the next line; otherwise only the
-             first word is pinned and the rest stay where the vocals put them.
+             The whole line shifts when it still ends before the next line; otherwise, or when the
+             first word sits more than 1.2 s ahead of the second (ASR stamped it at the start of its
+             listening window), only the first word is pinned and the rest stay where the vocals put them.
 
 Each line gets: section, text, start, end, sungEnd, words[{w,t}]. Line starts are matched by
 fuzzy word alignment; unmatched words are interpolated; an overridden line keeps its word
@@ -69,7 +70,8 @@ for i, l in enumerate(lines):
         o = over[key]
         d = o - ws[0]["t"]
         nxt = t[k] if k < len(t) else duration  # where the next line's first word sits
-        if d <= 0 or ws[-1]["t"] + d < nxt:
+        lone = len(ws) > 1 and ws[1]["t"] - ws[0]["t"] > 1.2  # a first word far ahead of the second: ASR stamped it at its window's start
+        if not lone and (d <= 0 or ws[-1]["t"] + d < nxt):
             # the whole line was placed early (or late) and still fits: move it all
             ws = [{"w": w["w"], "t": round(w["t"] + d, 2)} for w in ws]
         else:

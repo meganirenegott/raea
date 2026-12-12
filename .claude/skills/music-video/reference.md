@@ -48,6 +48,13 @@
   - False alarms: `Collage` letters (the check sees the outer box's default 16 px font, not the ~110 px
     letters) and `PText` inside a `Stage` (6–8 px in the pixel world, scaled 6× or more on screen).
   - Stills don't run this check, so "0 errors" in stills doesn't mean the floor passes.
+- **CSS glow is the render budget.** `filter: drop-shadow(...)` (and any filter) costs CPU time in proportion
+  to the filtered box's area, whatever the radius: a full-frame filter adds ~400 ms a frame. Keep filters on small
+  elements; give big ones a wider translucent outline and a screened radial-gradient pool instead
+  (`2026-party-is-over/creatures.tsx`, `Svg`).
+- **Spoken lines: the first word lands early.** The local ASR stamps a line's first word at the start of its
+  listening window, often 2–5 s ahead of the second word. Override those starts; the aligner pins just that word
+  when the gap to the second word is over 1.2 s.
 - Harmless log noise: ALSA "cannot find card", "No audio device found", `symphonia ... underflow`,
   OpenH264 frame-skip warnings.
 

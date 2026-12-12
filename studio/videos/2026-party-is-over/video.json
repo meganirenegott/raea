@@ -1,0 +1,20 @@
+{
+  "slug": "2026-party-is-over",
+  "title": "The Party Is Over",
+  "drive_name": "party-is-over",
+  "subtitle": "Last call at the Abyssal Ballroom",
+  "song": "The Party Is Over (spoken-word whale meditation)",
+  "style": "psychedelic aquatic surrealism: bioluminescent Art Nouveau, Ernst Haeckel plates, generative liquid marbling; live SVG creatures",
+  "format": "1080x1920 (9:16), 30 fps",
+  "composition": "edit.tsx",
+  "art": "art/gen2.py",
+  "status": "draft",
+  "drive": {
+    "folder": null,
+    "files": {}
+  },
+  "youtube": {
+    "status": "not uploaded",
+    "url": null
+  }
+}
