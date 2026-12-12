@@ -2,19 +2,50 @@
 
 usage: python drive.py upload "AI Music Videos/<slug>" FILE [FILE ...]
        python drive.py ls "AI Music Videos/<slug>"
+       python drive.py whoami          (checks the login works; uploads nothing)
 
-Uses the Drive v3 REST API on www.googleapis.com with an OAuth token that may create files
-(scope drive.file or drive). The token comes from GOOGLE_DRIVE_TOKEN; in a Claude cloud session
-it is saved as a network secret for www.googleapis.com and the proxy adds it.
+Uses the Drive v3 REST API on www.googleapis.com, scope drive.file. Two ways to log in:
+
+1. Refresh token (set up once, see docs/DRIVE.md). GOOGLE_DRIVE_REFRESH_TOKEN holds a refresh token made with
+   your own Google OAuth client; each run trades it for a fresh one-hour access token at oauth2.googleapis.com.
+   The client ID and secret go to Google as HTTP Basic auth: in a Claude cloud session they are a network
+   secret for oauth2.googleapis.com that the proxy adds (so this script never sees the secret); on your own
+   machine set GOOGLE_OAUTH_CLIENT_ID and GOOGLE_OAUTH_CLIENT_SECRET instead.
+2. A pasted access token (lasts about an hour): GOOGLE_DRIVE_TOKEN, or in a cloud session a network secret for
+   www.googleapis.com.
+
 Folders are created when missing. A file whose name and size already match is skipped, so
 re-running is safe. Prints one JSON line per file with its Drive id and link.
 """
-import json, os, sys, urllib.parse, urllib.request
+import base64, json, os, sys, urllib.parse, urllib.request
 
 API = "https://www.googleapis.com/drive/v3/files"
 UP = "https://www.googleapis.com/upload/drive/v3/files"
-TOKEN = os.environ.get("GOOGLE_DRIVE_TOKEN", "placeholder-replaced-by-proxy")
+TOKEN_URL = "https://oauth2.googleapis.com/token"
 FOLDER = "application/vnd.google-apps.folder"
+
+
+def access_token():
+    refresh = os.environ.get("GOOGLE_DRIVE_REFRESH_TOKEN", "").strip()
+    if not refresh:
+        return os.environ.get("GOOGLE_DRIVE_TOKEN", "placeholder-replaced-by-proxy")
+    cid, secret = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", ""), os.environ.get("GOOGLE_OAUTH_CLIENT_SECRET", "")
+    basic = base64.b64encode(f"{cid}:{secret}".encode()).decode() if cid and secret else "cHJveHk6aW5qZWN0ZWQ="  # placeholder; the proxy replaces it
+    req = urllib.request.Request(TOKEN_URL, method="POST", data=urllib.parse.urlencode(
+        {"grant_type": "refresh_token", "refresh_token": refresh}).encode(),
+        headers={"Content-Type": "application/x-www-form-urlencoded", "Authorization": f"Basic {basic}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read())["access_token"]
+    except urllib.error.HTTPError as e:
+        body = e.read().decode()[:300]
+        hint = ("the OAuth client ID/secret did not reach Google: save them as a network secret for oauth2.googleapis.com "
+                "(Basic: client ID as username, secret as password)") if "invalid_client" in body or "unauthorized_client" in body else (
+                "the refresh token was refused (revoked, mistyped, or made with a different client): make a new one, see docs/DRIVE.md")
+        sys.exit(f"Google login failed ({e.code}): {hint}\n{body}")
+
+
+TOKEN = access_token()
 
 
 def call(method, url, body=None, headers=None, raw=False):
@@ -73,6 +104,9 @@ def upload(parent, path):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["whoami"]:
+        r = call("GET", "https://www.googleapis.com/drive/v3/about?fields=user(emailAddress,displayName)")
+        sys.exit(print("Drive login works for", r["user"].get("displayName", "?")) or 0)
     cmd, path, files = sys.argv[1], sys.argv[2], sys.argv[3:]
     fid = folder(path)
     if cmd == "ls":
