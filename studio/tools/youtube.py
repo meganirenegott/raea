@@ -14,8 +14,9 @@ def name(sec):
     for k in sorted(NAMES, key=len, reverse=True):
         if sec.startswith(k):
             n = sec[len(k):]
-            return f"{NAMES[k]} {n}".strip()
-    return sec
+            if n.isdigit() or not n:  # a code plus a number (V2, BR); a word that only starts like one (BREATH) is a name
+                return f"{NAMES[k]} {n}".strip()
+    return sec.replace("_", " ").title()
 
 
 def mmss(t):
