@@ -504,5 +504,12 @@ def bigtop():
     return c
 save(bigtop(), "bigtop")
 
+# spotlight cone (drawn translucent in the page)
+c = Canvas(60, 200)
+for y in range(200):
+    half = 6 + int(y * 0.13)
+    c.r(30 - half, y, 30 + half, y, P["cream"])
+save(c, "spotcone")
+
 json.dump(manifest, open(os.path.join(OUT, "manifest.json"), "w"))
 print(len(manifest["sprites"]), "sprites")

@@ -1,0 +1,21 @@
+{
+  "slug": "2026-circus-rococo-punk",
+  "title": "The Greatest Show at 9 AM (Gilded Junk)",
+  "drive_name": "circus gilded junk",
+  "subtitle": "rococo x DIY circus punk remake, full song",
+  "song": "Nine AM at Acting School",
+  "style": "pixel art, rococo x DIY circus punk",
+  "format": "1080x1920 (9:16), 30 fps",
+  "composition": "edit.tsx",
+  "art": "art/gen.py",
+  "status": "draft",
+  "drive": {
+    "folder": null,
+    "files": {}
+  },
+  "youtube": {
+    "status": "not uploaded",
+    "url": null
+  },
+  "duration_s": 264.4
+}

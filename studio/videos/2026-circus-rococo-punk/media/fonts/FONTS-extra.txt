@@ -1,0 +1,4 @@
+Pinyon Script (PinyonScript.ttf), Copyright 2011 Nicole Fally, SIL Open Font License 1.1
+UnifrakturMaguntia (Unifraktur.ttf), Copyright 2010 j. "mach" wust, SIL Open Font License 1.1
+Rubik Wet Paint (WetPaint.ttf), Copyright 2020 The Rubik Filtered Project Authors, SIL Open Font License 1.1
+All from Google Fonts. The licence text is in OFL.txt.
