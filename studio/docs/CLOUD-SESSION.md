@@ -1,8 +1,10 @@
 # Using this from a Claude Code cloud session
 
-1. Start a session with **meganirenegott/raea** selected as the repository.
-2. Ask Claude to run `studio/studio.sh setup --asr` (about 2 minutes). To skip that next time, save it as the
-   environment's setup script: `cd raea/studio && ./studio.sh setup --asr`.
+1. Start a session on the **raea** environment (pick it in the environment menu) with **meganirenegott/raea**
+   selected as the repository. Its setup script runs `studio.sh setup --asr` before Claude starts (about a minute),
+   so the studio is ready. On any other environment, ask Claude to run `studio/studio.sh setup --asr` first.
+2. Check you are in the fork: `git remote -v` shows `meganirenegott/raea` as `origin`; `studio/studio.sh list`
+   shows the videos.
 3. Network secrets the environment needs (saved once, injected by the proxy; never typed into chat):
    - `www.googleapis.com`: a Google OAuth token that can create Drive files, for `studio.sh drive`.
    - `api.elevenlabs.io` (header `xi-api-key`), only for `studio.sh lyrics <slug> --el`.
