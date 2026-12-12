@@ -408,7 +408,7 @@ function Linger({ t }: P) {
         const r = 150 * ramp(t, sw - 0.4, sw + 0.4);
         return (
           <Bubble x={820 - p * 200} y={560 - p * 500} r={r} tint="255,200,240">
-            <div style={{ position: "absolute", left: 0, top: r * 0.78, width: r * 2, textAlign: "center", fontFamily: ROUND, fontSize: 44, lineHeight: "46px", color: CREAM, textShadow: `3px 3px 0 ${MAGENTA}, 6px 6px 0 #2b0f45`, opacity: ramp(t, sw, sw + 0.4) }}>somewhere else</div>
+            <div style={{ position: "absolute", left: 0, top: r * 0.62, width: r * 2, textAlign: "center", fontFamily: ROUND, fontSize: 54, lineHeight: "58px", color: CREAM, textShadow: `3px 3px 0 ${MAGENTA}, 6px 6px 0 #2b0f45`, opacity: ramp(t, sw, sw + 0.4) }}>somewhere else</div>
           </Bubble>
         );
       })()}

@@ -181,21 +181,21 @@ export function lineAt(t: number) {
   return li;
 }
 /** the lyric, poured letter by letter, riding a wave, melting away when it is done */
-export function LiquidLyric({ t, tone = "sunset", y = 1150, hidden = 0, size: forced }: { t: number; tone?: string; y?: number; hidden?: number; size?: number }) {
+export function LiquidLyric({ t, tone = "sunset", y = 1060, hidden = 0, size: forced }: { t: number; tone?: string; y?: number; hidden?: number; size?: number }) {
   const li = lineAt(t);
   if (li < 0 || hidden >= 0.999) return null;
   const L = LINES[li];
   const end = lineEnd(li);
   const c = TONES[tone] ?? TONES.sunset;
   const long = L.text.length > 30;
-  const size = forced ?? (long ? 84 : 104);
+  const size = forced ?? (long ? 80 : 100);
   const sh = Math.max(3, Math.round(size / 28));
   const shadow = `${sh}px ${sh}px 0 ${c.stack[0]}, ${sh * 2}px ${sh * 2}px 0 ${c.stack[1]}, ${sh * 3}px ${sh * 3}px 0 ${c.stack[2]}`;
   const appear = ramp(t, L.start - 0.3, L.start);
   let letterIndex = 0;
   return (
-    <div style={{ position: "absolute", left: 50, top: y, width: 960, opacity: 1 - hidden }}>
-      <Shade x={480} y={size * 0.9} rx={620} ry={size * 2.2} o={0.5 * appear * (1 - ramp(t, end, end + 0.7))} color={c.pool} />
+    <div style={{ position: "absolute", left: 100, top: y, width: 820, opacity: 1 - hidden }}>
+      <Shade x={410} y={size * 0.9} rx={620} ry={size * 2.2} o={0.5 * appear * (1 - ramp(t, end, end + 0.7))} color={c.pool} />
       <div data-raea-role="caption" style={{ position: "relative", fontFamily: RETRO, fontSize: size, lineHeight: `${Math.round(size * 1.18)}px`, color: c.ink, textAlign: "center", fontVariantLigatures: "none" }}>
         {L.words.map((w, wi) => {
           const nextT = L.words[wi + 1]?.t ?? L.sungEnd;
