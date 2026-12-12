@@ -6,6 +6,8 @@ lyrics.txt   one sung line per row, with [SECTION] headers: [V1], [PRE], [CH1], 
 words.json   [{"w": "word", "t": seconds}, ...] from asr_words.py (local) or el_align.py (ElevenLabs)
 overrides    optional hand fixes for line starts, keyed "SECTION.index" (0-based within the section):
              {"CH1.0": 33.3, "V2.4": 57.8}. Listen, fix the few lines that are off, re-run.
+             The whole line shifts when it still ends before the next line; otherwise only the
+             first word is pinned and the rest stay where the vocals put them.
 
 Each line gets: section, text, start, end, sungEnd, words[{w,t}]. Line starts are matched by
 fuzzy word alignment; unmatched words are interpolated; an overridden line keeps its word
@@ -64,10 +66,22 @@ for i, l in enumerate(lines):
     count[l["section"]] = idx + 1
     key = f'{l["section"]}.{idx}'
     if key in over:
-        d = over[key] - ws[0]["t"]
-        ws = [{"w": w["w"], "t": round(w["t"] + d, 2)} for w in ws]
+        o = over[key]
+        d = o - ws[0]["t"]
+        nxt = t[k] if k < len(t) else duration  # where the next line's first word sits
+        if d <= 0 or ws[-1]["t"] + d < nxt:
+            # the whole line was placed early (or late) and still fits: move it all
+            ws = [{"w": w["w"], "t": round(w["t"] + d, 2)} for w in ws]
+        else:
+            # only the first word(s) landed early: pin the start, keep the rest where the vocals put them
+            ws[0]["t"] = round(o, 2)
+            for j in range(1, len(ws)):
+                if ws[j]["t"] <= ws[j - 1]["t"]:
+                    ws[j]["t"] = round(ws[j - 1]["t"] + 0.15, 2)
     out.append({**l, "start": ws[0]["t"], "words": ws})
 for i in range(1, len(out)):
+    if out[i - 1]["words"][-1]["t"] >= out[i]["start"]:
+        print(f'warning: line {i - 1} "{out[i - 1]["text"]}" runs past the start of line {i}: check both', file=sys.stderr)
     if out[i]["start"] <= out[i - 1]["start"]:
         print(f'warning: line {i} "{out[i]["text"]}" starts before the line above it: add an override', file=sys.stderr)
 for i, l in enumerate(out):

@@ -9,6 +9,7 @@
 videos/*/media/px/
 videos/*/out/
 videos/*/work/
+videos/*/review/
 videos/*/stills/
 videos/*/*.render.json
 videos/*/*.check.json

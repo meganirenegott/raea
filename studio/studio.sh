@@ -40,7 +40,7 @@ setup)  # everything a fresh Linux machine or cloud session needs; safe to re-ru
   fi
   say "python tools"
   [ -x "$PY" ] || python3 -m venv "$TOOLS_DIR/venv"
-  "$TOOLS_DIR/venv/bin/pip" install -q --upgrade pip pillow numpy soundfile sherpa-onnx
+  "$PY" -c "import PIL, numpy, soundfile, sherpa_onnx" 2>/dev/null || "$TOOLS_DIR/venv/bin/pip" install -q --upgrade pip pillow numpy soundfile sherpa-onnx
   if [ "${1:-}" = "--asr" ]; then
     say "speech models for local lyric timing (~360 MB)"
     mkdir -p "$STUDIO_MODELS"
@@ -107,28 +107,51 @@ stills) # frames at the given seconds, plus a contact sheet: studio.sh stills <s
   d="$(vdir "${1:-}")"; shift; [ $# -gt 0 ] || die "give the seconds to look at"
   frames="$(for t in "$@"; do "$PY" -c "print(round($t*30))"; done | paste -sd,)"
   out="$d/stills/$(date +%H%M%S)"; mkdir -p "$out"
-  (cd "$d" && raea render edit.tsx -o "$out" --at "$frames" 2>&1 | grep -E "^(warn|error)|raea render:")
+  (cd "$d" && raea render edit.tsx -o "$out" --at "$frames" 2>&1 | grep -aiE "^(warn|error) |raea render:")
   "$PY" "$STUDIO/tools/sheet.py" "$out" "$out.png" "$(IFS=,; echo "$*")"
   echo "sheet: $out.png"
   ;;
 
 render) # the whole video (about 12 minutes for 4.5 minutes on a CPU)
   d="$(vdir "${1:-}")"; mkdir -p "$d/out"
-  (cd "$d" && raea render edit.tsx -o out/raw.mp4 --quality high > out/render.log 2>&1) || { tail -20 "$d/out/render.log"; die "render failed"; }
-  grep -aE "^(warn|error)|raea render:" "$d/out/render.log"
+  rm -f "$d/out/raw.mp4"
+  (cd "$d" && raea render edit.tsx -o out/raw.mp4 --quality high > out/render.log 2>&1) || true
+  # raea runs its quality check ("floor") after the render; it can exit 1 with the video written fine
+  grep -aq "raea render:" "$d/out/render.log" && [ -s "$d/out/raw.mp4" ] || { tail -20 "$d/out/render.log"; die "render failed"; }
+  grep -aE "^(warn|error) |raea render:" "$d/out/render.log"
+  if grep -aqE "FAILED|^ERROR" "$d/out/render.log"; then
+    echo "raea's quality check (floor) flagged things; the video is written. Review them (see the skill's reference.md):"
+    grep -aE "^(ERROR|WARN|FAILED)|reading time|too small" "$d/out/render.log" | cut -c1-200 | head -12
+  fi
+  echo "video: $d/out/raw.mp4"
+  ;;
+
+strip)  # a motion filmstrip of 2.4 s from the rendered video: studio.sh strip <slug> 33.3 (look before finish)
+  d="$(vdir "${1:-}")"; [ -n "${2:-}" ] || die "give a second to start at"; mkdir -p "$d/work"
+  [ -f "$d/out/raw.mp4" ] || die "render first: studio.sh render $1"
+  ffmpeg -loglevel error -y -ss "$2" -t 2.4 -i "$d/out/raw.mp4" -vf "fps=7.5,scale=270:-1,tile=6x3" -frames:v 1 "$d/work/strip-$2.png"
+  echo "strip: $d/work/strip-$2.png"
+  ;;
+
+sprites) # a contact sheet of the generated art: studio.sh sprites <slug> [name prefix, e.g. bg_ or hero_walk]
+  d="$(vdir "${1:-}")"; mkdir -p "$d/work"
+  "$PY" "$STUDIO/tools/sprite_sheet.py" "$d/media/px" "${2:-}" "$d/work/sprites-${2:-all}.png"
   ;;
 
 finish) # loudness to -14 LUFS (YouTube's level), an HQ master, a lighter share copy, the project zip
   d="$(vdir "${1:-}")"; n="$(fname "$(meta "$d" title)")"
   [ -f "$d/out/raw.mp4" ] || die "render first: studio.sh render $1"
+  say "measuring loudness"
+  m="$(ffmpeg -nostats -i "$d/out/raw.mp4" -vn -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')"
+  ln="$("$PY" -c "import json,sys; j=json.loads(sys.argv[1]); print('loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true' % (j['input_i'], j['input_tp'], j['input_lra'], j['input_thresh'], j['target_offset']))" "$m")"
   say "HQ master (CRF 18)"
   ffmpeg -loglevel error -y -i "$d/out/raw.mp4" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p \
-    -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 256k -movflags +faststart "$d/out/$n-HQ.mp4"
+    -af "$ln" -ar 48000 -c:a aac -b:a 256k -movflags +faststart "$d/out/$n-HQ.mp4"
   say "share copy (CRF 23)"
   ffmpeg -loglevel error -y -i "$d/out/$n-HQ.mp4" -c:v libx264 -preset medium -crf 23 -pix_fmt yuv420p -c:a copy -movflags +faststart "$d/out/$n.mp4"
   ffmpeg -nostats -i "$d/out/$n-HQ.mp4" -vn -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
   (cd "$d" && zip -qr "out/$n-project.zip" edit.tsx lib.tsx video.json NOTES.md art data media/fonts media/song.song.json -x '*/__pycache__/*')
-  rm -f "$d/out/raw.mp4"
+  if [ "${2:-}" != "--keep-raw" ]; then rm -f "$d/out/raw.mp4"; echo "out/raw.mp4 removed to save space (studio.sh finish <slug> --keep-raw keeps it)"; fi
   ls -lh "$d/out" | grep -v render.log
   ;;
 

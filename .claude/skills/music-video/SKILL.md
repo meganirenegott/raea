@@ -16,12 +16,14 @@ before designing. The patterns, look and pitfalls learned on them are in [refere
 ```bash
 cd studio && ./studio.sh setup --asr     # raea, ffmpeg, Mesa Vulkan on CPU, Python tools, speech models (~2 min)
 ```
-Skip it if `studio/.tools/raea/bin/raea` already runs.
+Always run it: when everything is already installed it takes seconds. Without `--asr` the local lyric
+timing has no models (`lyrics` stops and says so); `STUDIO_MODELS` points elsewhere if models already exist.
 
 ## 1. Brief and inputs
 - Get from the user: the song file, the full lyrics with sections, the style or mood, the characters.
   If the user says "take full creative control", decide those yourself and say what you chose.
-- Pick a slug `YYYY-short-name`, then `./studio.sh new <slug> "Title"`.
+- Pick a slug `YYYY-short-name`, then `./studio.sh new <slug> "Title"`. Ask what the Drive folder should be
+  called (a short friendly name like "circus") and put it in `video.json` as `drive_name`.
 - Song to `videos/<slug>/media/song.mp3`. Lyrics to `data/lyrics.txt`: one sung line per row,
   `[V1] [PRE] [CH1] [V2] [BR] [SPOKEN]` headers (choruses start with `CH`).
 - Write `NOTES.md` first: what the song is really about in one sentence, the arc, the look, and the
@@ -30,11 +32,14 @@ Skip it if `studio/.tools/raea/bin/raea` already runs.
 ## 2. Prep: `./studio.sh prep <slug>`
 - Beats: `media/song.song.json`. Look at `work/song-map.png` for builds, drops, instrumentals, silences.
 - Lyrics: the table it prints is the plan for every cut. Lines after a long gap often land early.
-  Check the outliers by ear or by the beat map, fix them in `data/overrides.json`
-  (`{"V5.0": 205.6}`: section, 0-based line within it, true start), re-run `./studio.sh lyrics <slug>`.
+  The first line and lines after an instrumental are the usual suspects. Check the outliers against the beat
+  map and the words around them, fix them in `data/overrides.json` (`{"V5.0": 205.6}`: section, 0-based line
+  within it, true start), re-run `./studio.sh lyrics <slug>`. The tool moves the whole line when it still fits
+  before the next one, otherwise it pins only the first word; it warns when a line runs into the next.
   `--el` uses ElevenLabs forced alignment instead, if that key is set up.
 - Art: edit `art/gen2.py` (palette, people, outfits, props, backgrounds), then `./studio.sh art <slug>`.
-  Make a contact sheet of new sprites and backgrounds and look at it before using them.
+  Look before using them: `./studio.sh sprites <slug> bg_` (or `hero_`, a prop name, nothing for all)
+  writes `work/sprites-*.png`.
 
 ## 3. Write the edit
 - One scene component per section, every beat of the story timed to a lyric: `S(i)` line start,
@@ -42,23 +47,27 @@ Skip it if `studio/.tools/raea/bin/raea` already runs.
 - Energy on the music: `hop` and squash on beats, `pulse` for light and zoom punches, tilt on `DOWNBEATS`,
   bursts, confetti, Collage words, stamps and sticky notes. Quiet moments get stillness on purpose.
 - Use `cam(zoom, x)` so feet land above the lyric card; minimum zoom 1.38.
+- The template's `lib.tsx` is written for the Nine AM song: rewrite the `Hud` labels (tuition, dignity,
+  layers) for this song's running state, and the `SPEAKER` labels on the lyric card for its sections.
 
 ## 4. Iterate on stills: at least three rounds
 `./studio.sh stills <slug> 2 24 33.3 50 ...` (seconds) renders frames plus a contact sheet. Look at the
 sheet with the Read tool. Every round, cover every section, list what is wrong, fix it, look again.
 Check for: feet or props hidden by the lyric card, anything behind the HUD tags (top 220 px), text in the
-right 140 px or bottom 420 px, lyric ideas not shown, scenes that read as static. The render must print
+right 140 px or bottom 420 px, lyric ideas not shown, scenes that read as static. Stills must print
 `0 errors, 0 warns`; fix every warning (they name the frame and the text).
 
 ## 5. Render, check motion, finish
-- `./studio.sh render <slug>` takes about 12 minutes for 4.5 minutes of video. Run it in the background
-  and wait for `out/render.log` to contain `raea render:`; never start a second render at once.
-- Check motion on the real video with filmstrips at the high-energy points and anything that looked
-  static in stills:
-  `ffmpeg -ss 33 -t 2.4 -i out/raw.mp4 -vf "fps=7.5,scale=270:-1,tile=6x3" -frames:v 1 strip.png`.
-  Fix and re-render if needed.
+- `./studio.sh render <slug>` takes about 12 minutes for 4.5 minutes of video (~125 ms a frame). Run it in
+  the background and wait for the command to exit, not for a log line; never start a second render at once.
+  After rendering, raea runs its own quality check ("floor"), which may print `FAILED`: the video is still
+  written, and `studio.sh render` lists the findings. Fix the real ones (text under 40 px on screen, lines
+  on screen too briefly to read); see reference.md for the ones that are false alarms.
+- Check motion on the real video at the high-energy points and anything that looked static in stills:
+  `./studio.sh strip <slug> 33.3` writes `work/strip-33.3.png` (2.4 s as 18 frames). Fix and re-render if needed.
+  Do this before `finish`, which deletes `out/raw.mp4` (`--keep-raw` keeps it).
 - `./studio.sh finish <slug>` makes the −14 LUFS `<Title>-HQ.mp4` (CRF 18, for YouTube), `<Title>.mp4`
-  (CRF 23, to share) and the project zip. Confirm loudness about −14 to −13 LUFS and the full duration.
+  (CRF 23, to share) and the project zip, with two-pass loudness. Confirm −14 LUFS (±0.5) and the full duration.
 - `./studio.sh youtube <slug>` writes `out/chapters.txt` and the `.srt` captions.
 
 ## 6. Deliver, archive, publish

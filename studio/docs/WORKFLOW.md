@@ -18,7 +18,8 @@ are worked examples: read their `NOTES.md` and `edit.tsx` when starting somethin
   `{"V1.8": 18.2, "V5.0": 205.6}` (section, 0-based line within it, the true start). Then run
   `studio.sh lyrics <slug>` again. `--el` uses ElevenLabs forced alignment instead (needs the key, below).
 - **Art**: `art/gen2.py` draws every sprite and background into `media/px` (seconds). Change the
-  palette, outfits, props and places there, then run `studio.sh art <slug>`.
+  palette, outfits, props and places there, then run `studio.sh art <slug>`; look at them with
+  `studio.sh sprites <slug> bg_` (any name prefix) before building scenes.
 
 ## 3. Build the edit (`edit.tsx`)
 - One scene component per section, timed with `S(i)` (line i's start) and `WT(i, k)` (word k's time).
@@ -33,9 +34,10 @@ are worked examples: read their `NOTES.md` and `edit.tsx` when starting somethin
 - The render prints `warn`/`error` lines for text in unsafe zones; fix them all.
 
 ## 5. Render and finish
-- `studio.sh render <slug>` (about 12 minutes for 4.5 minutes of video on a CPU; `out/render.log`).
-- Watch motion with filmstrips, e.g.
-  `ffmpeg -ss 33 -t 2.4 -i out/raw.mp4 -vf "fps=7.5,scale=270:-1,tile=6x3" -frames:v 1 strip.png`.
+- `studio.sh render <slug>` (about 12–17 minutes for 4.5 minutes of video on a CPU; `out/render.log`).
+  raea then runs its quality check; `FAILED` there still leaves a good video, and the findings are listed
+  (text too small, lines too brief to read; some are false alarms, see the skill's reference.md).
+- Watch motion with filmstrips: `studio.sh strip <slug> 33.3` (before `finish`, which deletes `out/raw.mp4`).
 - `studio.sh finish <slug>`: loudness to −14 LUFS / −1.5 dBTP (YouTube's level), `<Title>-HQ.mp4`
   (CRF 18, the master for YouTube), `<Title>.mp4` (CRF 23, for phones and sharing), `<Title>-project.zip`.
 

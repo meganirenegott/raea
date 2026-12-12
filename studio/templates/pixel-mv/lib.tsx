@@ -221,18 +221,18 @@ export function Hud({ t, day, tuition, dignity, layers, hidden = 0, mood = "warm
       <div style={{ position: "absolute", left: 66, top: 236, width: 400, transform: `rotate(${-1.6 + wob}deg)` }}>
         <div style={{ background: c.paper, padding: "22px 26px 18px", boxShadow: "8px 10px 0 rgba(43,27,41,0.35)", color: c.ink, fontFamily: PIX, fontWeight: 700 }}>
           <div style={{ fontSize: 40, lineHeight: 1 }}>{day} <span style={{ color: c.accent }}>·</span> {clock}</div>
-          <div style={{ fontFamily: HAND, fontSize: 38, lineHeight: 1.1, marginTop: 8 }}>tuition: <span style={{ color: c.accent, display: "inline-block", transform: `scale(${1 + bump * 0.06})` }}>${Math.floor(tuition).toLocaleString("en-US")}</span></div>
+          <div style={{ fontFamily: HAND, fontSize: 40, lineHeight: 1.1, marginTop: 8 }}>tuition: <span style={{ color: c.accent, display: "inline-block", transform: `scale(${1 + bump * 0.06})` }}>${Math.floor(tuition).toLocaleString("en-US")}</span></div>
         </div>
         <Tape x={200} y={-14} rot={-3} />
       </div>
       <div style={{ position: "absolute", left: 540, top: 240, width: 390, transform: `rotate(${1.4 - wob}deg)` }}>
         <div style={{ background: c.paper, padding: "18px 24px 16px", boxShadow: "8px 10px 0 rgba(43,27,41,0.35)", color: c.ink }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontFamily: HAND, fontSize: 34, width: 130 }}>dignity</span>
+            <span style={{ fontFamily: HAND, fontSize: 40, width: 130 }}>dignity</span>
             {[0, 1, 2, 3, 4].map((i) => <img key={i} src={staticFile("px/heart.png")} style={{ width: 40, height: 36, imageRendering: "pixelated", opacity: i < dignity ? 1 : 0.18, filter: i < dignity ? undefined : "grayscale(1)" }} />)}
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 8 }}>
-            <span style={{ fontFamily: HAND, fontSize: 34, width: 130 }}>layers</span>
+            <span style={{ fontFamily: HAND, fontSize: 40, width: 130 }}>layers</span>
             {[0, 1, 2, 3, 4].map((i) => <div key={i} style={{ width: 34, height: 34, borderRadius: 17, border: `5px solid ${c.ink}`, background: i < layers ? c.accent : "transparent", opacity: i < layers ? 1 : 0.35, marginLeft: 3 }} />)}
           </div>
         </div>

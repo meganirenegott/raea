@@ -41,10 +41,17 @@
 - **Static scenes**: close-ups and dream sequences read as frozen in stills and in motion; add a tremble,
   a beat push (`0.12 * pulse(t)`), bobbing walkers.
 - Lyric alignment is off after long instrumental gaps and at the very first line; always check those.
+- **raea's quality check ("floor")** runs after the full render and reads every text box:
+  - Real: HUD labels under 40 px (the template's are 40 now; keep custom labels at 40+), and lyric lines on
+    screen for less than about 1.8 s ("reading time"). Short lines are the song's own pace: keep them unless a
+    line is unreadable, and give quick lines bigger, simpler text.
+  - False alarms: `Collage` letters (the check sees the outer box's default 16 px font, not the ~110 px
+    letters) and `PText` inside a `Stage` (6–8 px in the pixel world, scaled 6× or more on screen).
+  - Stills don't run this check, so "0 errors" in stills doesn't mean the floor passes.
 - Harmless log noise: ALSA "cannot find card", "No audio device found", `symphonia ... underflow`,
   OpenH264 frame-skip warnings.
 
 ## Numbers
-- 1080×1920, 30 fps. Render ≈ 87–120 ms a frame on CPU (a 4:24 song ≈ 12 min). Stills: a few seconds a batch.
+- 1080×1920, 30 fps. Render ≈ 90–130 ms a frame on CPU (a 4:24 song ≈ 12–17 min). Stills: ~10 s a batch.
 - Finished size: HQ (CRF 18) ≈ 240 MB, share copy (CRF 23) ≈ 135 MB for 4:24 with grain.
-- Loudness: the render's own mix plus `finish` lands about −13 to −14 LUFS.
+- Loudness: `finish` measures, then normalises in a second pass to −14 LUFS, −1.5 dBTP.
