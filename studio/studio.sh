@@ -25,8 +25,10 @@ setup)  # everything a fresh Linux machine or cloud session needs; safe to re-ru
   say "system packages (Vulkan on the CPU through Mesa, ffmpeg, fonts)"
   if command -v apt-get >/dev/null; then
     SUDO=""; [ "$(id -u)" = 0 ] || SUDO=sudo
-    $SUDO apt-get install -y -qq mesa-vulkan-drivers libvulkan1 libasound2t64 libfontconfig1 ffmpeg zip >/dev/null 2>&1 ||
-      { $SUDO apt-get update -qq >/dev/null && $SUDO apt-get install -y -qq mesa-vulkan-drivers libvulkan1 libasound2 libfontconfig1 ffmpeg zip >/dev/null; }
+    pk="mesa-vulkan-drivers libvulkan1 libfontconfig1 ffmpeg zip"  # ALSA is libasound2t64 from Ubuntu 24.04 and Debian 13, libasound2 before
+    alsa() { apt-cache show libasound2t64 >/dev/null 2>&1 && echo libasound2t64 || echo libasound2; }
+    $SUDO apt-get install -y -qq $pk "$(alsa)" >/dev/null 2>&1 ||
+      { $SUDO apt-get update -qq >/dev/null && $SUDO apt-get install -y -qq $pk "$(alsa)" >/dev/null; }
   fi
   mkdir -p "$TOOLS_DIR"
   if ! "$TOOLS_DIR/raea/bin/raea" --version 2>/dev/null | grep -q "$RAEA_VERSION"; then
