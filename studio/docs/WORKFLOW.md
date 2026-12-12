@@ -47,7 +47,8 @@ are worked examples: read their `NOTES.md` and `edit.tsx` when starting somethin
 - Upload the HQ master to YouTube: [YOUTUBE.md](YOUTUBE.md). Put the YouTube link in `video.json`.
 
 ## Credentials (never in files or chat)
-- **Google Drive** (`studio.sh drive`): an OAuth access token that can create files, as `GOOGLE_DRIVE_TOKEN`
-  in the shell. In a Claude cloud session it is saved as a network secret for `www.googleapis.com`.
+- **Google Drive** (`studio.sh drive`): set up once with a refresh token from your own Google OAuth app,
+  see [DRIVE.md](DRIVE.md). The fallback is a one-hour access token as `GOOGLE_DRIVE_TOKEN`, or a network
+  secret for `www.googleapis.com`.
 - **ElevenLabs** (optional, `lyrics --el`): `ELEVENLABS_API_KEY`, or a network secret for `api.elevenlabs.io`.
   The key needs the forced-alignment permission.
