@@ -74,12 +74,12 @@ right 140 px or bottom 420 px, lyric ideas not shown, scenes that read as static
 - Send the user the share `.mp4` and `NOTES.md` (SendUserFile), with what you made and why.
 - `./studio.sh drive <slug>` uploads to Google Drive / AI Music Videos / <drive_name> (set a short friendly
   name in `video.json` first, e.g. "circus"; ask the user what to call it) and records links in
-  `video.json`. Login: on the raea environment it uses the refresh-token setup in `studio/docs/DRIVE.md`
-  (`GOOGLE_DRIVE_REFRESH_TOKEN` plus a Basic network secret for `oauth2.googleapis.com`), so uploads just work;
-  check with `studio/.tools/venv/bin/python studio/tools/drive.py whoami`. If that isn't set up, it falls back
-  to a one-hour token as a network secret for `www.googleapis.com` (request_credential; the user makes it at
-  developers.google.com/oauthplayground, scope `https://www.googleapis.com/auth/drive.file`). If login fails,
-  follow the error message and DRIVE.md. Never ask for secrets in chat.
+  `video.json`. Login is a one-hour access token, by the user's choice: right before uploading, check it with
+  `studio/.tools/venv/bin/python studio/tools/drive.py whoami`; on a 401, ask for a fresh one with
+  request_credential for `www.googleapis.com`. Tell the user how to make it: at developers.google.com/oauthplayground,
+  scope `https://www.googleapis.com/auth/drive.file`, Authorize APIs, Exchange authorization code for tokens, then
+  copy the whole Access token (starts `ya29.`, without "Bearer"). Never ask for secrets in chat.
+  (`studio/docs/DRIVE.md` describes an optional refresh-token setup the user chose not to use for now.)
 - Set `status` to `final` in `video.json`, then commit code, `video.json` and `NOTES.md`, and push to
   `origin` (the user's fork). Large files are git-ignored by design: never force-add them.
 - YouTube upload is the user's step; point them at `studio/docs/YOUTUBE.md` and the chapters file.

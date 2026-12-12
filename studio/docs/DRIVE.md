@@ -1,4 +1,6 @@
-# Google Drive uploads without a new token every time
+# Optional: Google Drive uploads without a new token every time
+
+_Not in use: you chose the one-hour token. This is here in case that changes._
 
 `studio.sh drive` can log in by itself with a **refresh token** made from your own Google OAuth app. You set this up
 once, which takes about 15 minutes. After that, every upload gets its own one-hour access token automatically.
