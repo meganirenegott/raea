@@ -7,7 +7,7 @@
    shows the videos.
 3. Network secrets the environment needs (saved once, injected by the proxy; never typed into chat):
    - `www.googleapis.com`: a one-hour Google Drive access token for `studio.sh drive`. Claude asks for a fresh one
-     right before uploading; you make it at developers.google.com/oauthplayground (scope `.../auth/drive.file`).
+     right before uploading; you make it at developers.google.com/oauthplayground (scope `https://www.googleapis.com/auth/drive.file`, typed in full).
      [DRIVE.md](DRIVE.md) describes an optional setup that avoids making tokens.
    - `api.elevenlabs.io` (header `xi-api-key`), only for `studio.sh lyrics <slug> --el`.
 4. Bring the song in by uploading it in chat, or put it in the video's Drive folder and ask Claude to fetch it.
