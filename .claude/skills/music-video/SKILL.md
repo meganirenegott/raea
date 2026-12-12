@@ -63,7 +63,8 @@ right 140 px or bottom 420 px, lyric ideas not shown, scenes that read as static
 
 ## 6. Deliver, archive, publish
 - Send the user the share `.mp4` and `NOTES.md` (SendUserFile), with what you made and why.
-- `./studio.sh drive <slug>` uploads to Google Drive / AI Music Videos / <slug> and records links in
+- `./studio.sh drive <slug>` uploads to Google Drive / AI Music Videos / <drive_name> (set a short friendly
+  name in `video.json` first, e.g. "circus"; ask the user what to call it) and records links in
   `video.json`. It needs a Drive token as a network secret for `www.googleapis.com`; if uploads get 401,
   ask for a fresh one with request_credential (the user makes it at developers.google.com/oauthplayground,
   scope `https://www.googleapis.com/auth/drive.file`). Never ask for secrets in chat.

@@ -132,8 +132,8 @@ finish) # loudness to -14 LUFS (YouTube's level), an HQ master, a lighter share 
   ls -lh "$d/out" | grep -v render.log
   ;;
 
-drive)  # archive finals (and the song) to Google Drive / AI Music Videos / <slug>
-  d="$(vdir "${1:-}")"; s="$(basename "$d")"
+drive)  # archive finals (and the song) to Google Drive / AI Music Videos / <drive_name in video.json, else slug>
+  d="$(vdir "${1:-}")"; s="$(meta "$d" drive_name)"; [ -n "$s" ] || s="$(basename "$d")"
   files=("$d"/out/*.mp4 "$d"/out/*.zip); [ -f "$d/media/song.mp3" ] && files+=("$d/media/song.mp3")
   "$PY" "$STUDIO/tools/drive.py" upload "$DRIVE_ROOT/$s" "${files[@]}" | tee "$d/out/drive.jsonl"
   "$PY" - "$d" <<'EOF'
@@ -150,7 +150,7 @@ youtube) # chapters for the description and lyric captions (.srt) in out/
   ;;
 
 fetch)  # get a video's song and finals back from Drive (fresh machine): studio.sh fetch <slug>
-  d="$(vdir "${1:-}")"; s="$(basename "$d")"
+  d="$(vdir "${1:-}")"; s="$(meta "$d" drive_name)"; [ -n "$s" ] || s="$(basename "$d")"
   "$PY" "$STUDIO/tools/drive.py" ls "$DRIVE_ROOT/$s"
   echo "Download what you need from the folder link in video.json; put the song at media/song.mp3."
   ;;

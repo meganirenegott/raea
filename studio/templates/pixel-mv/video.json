@@ -1,6 +1,7 @@
 {
   "slug": "",
   "title": "",
+  "drive_name": "",
   "subtitle": "",
   "song": "",
   "style": "",
@@ -8,6 +9,12 @@
   "composition": "edit.tsx",
   "art": "art/gen2.py",
   "status": "draft",
-  "drive": {"folder": null, "files": {}},
-  "youtube": {"status": "not uploaded", "url": null}
+  "drive": {
+    "folder": null,
+    "files": {}
+  },
+  "youtube": {
+    "status": "not uploaded",
+    "url": null
+  }
 }

@@ -3,7 +3,7 @@
 A workspace for making pixel-art music videos with [raea](https://github.com/shinyobjectz/raea)
 (this repository is a fork of it; everything added lives in `studio/`).
 Code, art generators and lyrics live in git. Songs and finished videos are too big for git:
-they live in Google Drive under **My Drive / AI Music Videos / <video>/**.
+they live in Google Drive under **My Drive / AI Music Videos / <drive_name>/** (e.g. `circus`, `the school version`).
 
 ## Start (any Linux machine or a Claude cloud session)
 

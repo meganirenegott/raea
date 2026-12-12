@@ -1,6 +1,7 @@
 {
   "slug": "2026-greatest-show-at-9am",
   "title": "The Greatest Show at 9 AM",
+  "drive_name": "circus",
   "subtitle": "circus version, full song",
   "style": "pixel circus, wild and fast",
   "art": "art/gen.py",

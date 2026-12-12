@@ -40,7 +40,7 @@ are worked examples: read their `NOTES.md` and `edit.tsx` when starting somethin
   (CRF 18, the master for YouTube), `<Title>.mp4` (CRF 23, for phones and sharing), `<Title>-project.zip`.
 
 ## 6. Archive and publish
-- `studio.sh drive <slug>` uploads `out/*` and the song to **AI Music Videos/<slug>/** and writes the links into `video.json`.
+- `studio.sh drive <slug>` uploads `out/*` and the song to **AI Music Videos/<drive_name>/** (the friendly name in `video.json`, e.g. "circus"; the slug if empty) and writes the links into `video.json`.
 - Commit and push (`video.json`, `NOTES.md`, code). Large files never go to git (`.gitignore` blocks them).
 - Upload the HQ master to YouTube: [YOUTUBE.md](YOUTUBE.md). Put the YouTube link in `video.json`.
 
