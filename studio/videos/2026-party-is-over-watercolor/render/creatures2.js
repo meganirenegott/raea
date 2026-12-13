@@ -260,39 +260,6 @@ function mola(o) {
 
 // ======================= A WHALE THAT CARRIES A TOWN =======================
 // draw after whale(); uses the same spine as whale() to sit on its back
-function whaleTown(o) {
-  const { x, y, len, t, dir = 1, a = 1, ph = 0, tilt = 0, lights = 1, beam = 1 } = o; if (a <= .003) return;
-  push(x, y, tilt, dir * len, a, len);
-  const w = t * .85 + ph;
-  const sp = u => (.005 + .05 * Math.pow(u, 2.4)) * Math.sin(w - u * 3.2);
-  const pr = u => (u < .3 ? .42 + .58 * Math.sin(u / .3 * PI / 2) : 1) * (u < .3 ? 1 : Math.pow(clamp(1 - (u - .3) / .62), 1.2));
-  const topY = u => sp(u) - (.074 * pr(u) + .011);
-  // kelp forest on the back
-  for (let i = 0; i < 9; i++) { const u = .3 + i * .045, by = topY(u); const pts = []; for (let k = 0; k <= 8; k++) { const v = k / 8; pts.push([u - .5 + Math.sin(t * .8 + i + v * 3) * .01 * v, by - v * (.05 + .03 * hash1(i))]); } lline(pts, '#2a5a4a', .9, .004); }
-  // little houses
-  const hs = [[.36, .028], [.43, .034], [.5, .024], [.56, .03], [.63, .022]];
-  hs.forEach(([u, hh], i) => {
-    const bx = u - .5, by = topY(u) + .004, hw = .02;
-    const hp = polyPath([[bx - hw, by], [bx - hw, by - hh], [bx, by - hh - .015], [bx + hw, by - hh], [bx + hw, by]]);
-    wash(hp, ['#d8a070', '#c87a8a', '#7aa0c8', '#e0c070', '#9a7ac8'][i], 1, .001, '#2a1a10', 1 / len);
-    const on = lights * (hash1(i + 3) < .8 ? 1 : .5 + .5 * Math.sin(t * .7 + i));
-    edot(bx - .006, by - hh * .55, .0045, [255, 210, 130], on); edot(bx + .007, by - hh * .55, .0045, [255, 210, 130], on * .8);
-  });
-  // lighthouse at the head with a slowly turning beam
-  const lu = .2, lb = topY(lu) + .004; const lx = lu - .5;
-  wash(polyPath([[lx - .009, lb], [lx - .006, lb - .07], [lx + .006, lb - .07], [lx + .009, lb]]), '#f2ece0', 1, .001, '#4a3a30', 1 / len);
-  for (let k = 0; k < 3; k++) wash(polyPath([[lx - .0085 + k * .001, lb - .015 - k * .02], [lx + .0085 - k * .001, lb - .015 - k * .02], [lx + .008 - k * .001, lb - .025 - k * .02], [lx - .008 + k * .001, lb - .025 - k * .02]]), '#c84a3a', 1, .0005);
-  const ba = t * .6; const ly = lb - .078;
-  edot(lx, ly, .007, [255, 240, 190], beam);
-  if (beam > .02) {
-    const sx = Math.cos(ba);
-    E.save(); E.globalCompositeOperation = 'lighter'; E.globalAlpha = clamp(A() * .22 * beam * Math.abs(sx));
-    const g = E.createLinearGradient(lx, ly, lx - sx * .5, ly); g.addColorStop(0, 'rgba(255,240,200,1)'); g.addColorStop(1, 'rgba(255,240,200,0)');
-    E.fillStyle = g; E.beginPath(); E.moveTo(lx, ly); E.lineTo(lx - sx * .5, ly - .05); E.lineTo(lx - sx * .5, ly + .05); E.fill(); E.restore();
-  }
-  pop();
-}
-
 // ======================= OCTOPUS WEARING ITS COAT (arms through sleeves, buttoned, hat) =======================
 function octoDressed(o) {
   const { x, y, s, t, a = 1, hue = 335, sleeve = 1, buttons = 3, hat = 1, walk = 0, look = 0, tip = 0 } = o; if (a <= .003) return;

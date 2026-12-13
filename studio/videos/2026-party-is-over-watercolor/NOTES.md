@@ -112,6 +112,40 @@ slow roll through the universe, a push into the door at the end of the processio
   `out/raw.mp4`, then `studio.sh finish`, `youtube`, `drive` as for the other videos.
 - Font: Cormorant Garamond (OFL), in `render/fonts/`.
 
+## Fourth pass: the town on the whale, and the guests who won't leave
+
+`render/creatures4.js`. Direction from the user: more texture, more animation, more whimsy; a hermit crab with a house on its
+shell, bunny nudibranchs, a nautilus; more creatures who want to stay or are confused about leaving; architecture on the
+whales more detailed and mystical (after Kyler Martz's lighthouse whales, kept in our style); coral keys; more interiors
+like the fridge and houseplants.
+
+- **Storybook architecture** (`archHouse`, `lightTower`, `ropeBridge`, `lightString`, `bunting`, `windmill`, `barnacle`,
+  `coralTree`): clapboard and pen hatching, scale-shingled roofs (gable, cone, mansard, onion, dome), arched windows lit warm
+  with curtains and shutters, chimneys breathing bubbles, balconies with flower lights, a clock gable. Line widths go through
+  `PX()` so the same house works on a whale, on a crab, or far away.
+- **The whale's town** (`whaleTown`, rewritten): barnacle crust with cirri, a striped stone lighthouse (gallery, glass
+  lantern room, verdigris dome, fish weathervane, sweeping beam, fish circling it), a village on stilts with a rope ladder down
+  the flank, a crooked stack of three houses, an onion-domed chapel, a windmill, a coral terrace, kelp garden, rope bridges
+  hung with lanterns, bunting, string lights and a balloon lantern.
+- **The hermit crab's manor** (`hermitHouse`): a whelk shell with a turret, a two-storey house, a mansard attic with an
+  anemone roof garden, a lighthouse on the spire, a spiral stair, string lights, and a bunny nudibranch on the balcony.
+  On "Gather your belongings" the belongings arrive on its washing line.
+- **Bunny nudibranchs** (`bunnyNudi`): fuzz, speckles, black-tipped twitching ears, a gill-tuft tail, teacups, party hats.
+  They take tea on the parlour sofa, sleep on the bed, live on the hermit's balcony, and hop in the procession.
+- **The guests who would rather stay**: a mirrored disco-ball jellyfish that stops spinning at "And now..."; a pufferfish in
+  a party hat that puffs up at "nothing more for you here"; a cuttlefish whose skin spells *one more? / new chat? / stack
+  chairs? / ...fine.*; a conga line of crabs in party hats that goes the wrong way and gets confused at "By leaving".
+- **The parlour** (`parlour`, Linger 120–143): a sitting room inside a whale's ribcage, with damask wallpaper, rib rafters,
+  wainscot, two windows where town-whales pass, a bookshelf (a book swims off like a fish), a jellyfish chandelier, a fireplace
+  whose fire is tiny jellyfish, a nautilus mantel clock, candles, and a painting of a lighthouse whale. The anglerfish
+  reads in the armchair by its own lure. At "Have them somewhere else" the guests are swept out and the fire dies down.
+- **Coral keys** (`coralKeys`, `coralKey`): a braided brain-coral ring sprouting little coral trees and anemones, with fish
+  swimming through it. The keys hang on chain links of different lengths, and their bows are brain coral, staghorn, sea fan,
+  organ-pipe and mushroom coral. Their shafts are ridged coral bone with polyps that open and close, and their teeth are coral
+  branches. On "would like to lock up" the brain-coral key swims down to the door.
+- More texture: the nautilus has iridescence, ocelli and a jet of bubbles. The far neighbourhoods are storybook houses with a
+  lighthouse, and a lighthouse now stands beside home in the ending.
+
 ## Teasers (15 s, 9:16): `data/teaser-<name>.json`, `tools/teaser.sh`
 
 Two promos that share no scene and no part of the song. Each cut list is the single source for both the
