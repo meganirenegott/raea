@@ -1,0 +1,1247 @@
+[
+ {
+  "section": "ARRIVAL",
+  "text": "You have reached the end of your journey.",
+  "start": 4.0,
+  "words": [
+   {
+    "w": "You",
+    "t": 4.0
+   },
+   {
+    "w": "have",
+    "t": 4.14
+   },
+   {
+    "w": "reached",
+    "t": 4.34
+   },
+   {
+    "w": "the",
+    "t": 4.72
+   },
+   {
+    "w": "end",
+    "t": 4.88
+   },
+   {
+    "w": "of",
+    "t": 5.14
+   },
+   {
+    "w": "your",
+    "t": 5.3
+   },
+   {
+    "w": "journey.",
+    "t": 5.52
+   }
+  ],
+  "sungEnd": 5.98,
+  "end": 7.58
+ },
+ {
+  "section": "ARRIVAL",
+  "text": "Take a moment to appreciate the memories",
+  "start": 12.18,
+  "words": [
+   {
+    "w": "Take",
+    "t": 12.18
+   },
+   {
+    "w": "a",
+    "t": 12.42
+   },
+   {
+    "w": "moment",
+    "t": 12.54
+   },
+   {
+    "w": "to",
+    "t": 13.74
+   },
+   {
+    "w": "appreciate",
+    "t": 13.86
+   },
+   {
+    "w": "the",
+    "t": 14.66
+   },
+   {
+    "w": "memories",
+    "t": 14.82
+   }
+  ],
+  "sungEnd": 15.5,
+  "end": 17.1
+ },
+ {
+  "section": "ARRIVAL",
+  "text": "you have made this evening.",
+  "start": 19.6,
+  "words": [
+   {
+    "w": "you",
+    "t": 19.6
+   },
+   {
+    "w": "have",
+    "t": 19.7
+   },
+   {
+    "w": "made",
+    "t": 19.9
+   },
+   {
+    "w": "this",
+    "t": 20.18
+   },
+   {
+    "w": "evening.",
+    "t": 20.48
+   }
+  ],
+  "sungEnd": 20.98,
+  "end": 22.58
+ },
+ {
+  "section": "ARRIVAL",
+  "text": "And now...",
+  "start": 25.46,
+  "words": [
+   {
+    "w": "And",
+    "t": 25.46
+   },
+   {
+    "w": "now,",
+    "t": 25.68
+   }
+  ],
+  "sungEnd": 26.02,
+  "end": 27.62
+ },
+ {
+  "section": "ARRIVAL",
+  "text": "go home.",
+  "start": 31.98,
+  "words": [
+   {
+    "w": "go",
+    "t": 31.98
+   },
+   {
+    "w": "home.",
+    "t": 32.26
+   }
+  ],
+  "sungEnd": 32.64,
+  "end": 34.24
+ },
+ {
+  "section": "MIGRATION",
+  "text": "Like the majestic humpback whale,",
+  "start": 43.68,
+  "words": [
+   {
+    "w": "Like",
+    "t": 43.68
+   },
+   {
+    "w": "the",
+    "t": 43.88
+   },
+   {
+    "w": "majestic",
+    "t": 44.02
+   },
+   {
+    "w": "humpback",
+    "t": 44.68
+   },
+   {
+    "w": "whale,",
+    "t": 45.26
+   }
+  ],
+  "sungEnd": 45.58,
+  "end": 47.18
+ },
+ {
+  "section": "MIGRATION",
+  "text": "it is time to begin your migration.",
+  "start": 48.2,
+  "words": [
+   {
+    "w": "it",
+    "t": 48.2
+   },
+   {
+    "w": "is",
+    "t": 48.34
+   },
+   {
+    "w": "time",
+    "t": 48.58
+   },
+   {
+    "w": "to",
+    "t": 49.08
+   },
+   {
+    "w": "begin",
+    "t": 49.22
+   },
+   {
+    "w": "your",
+    "t": 49.62
+   },
+   {
+    "w": "migration.",
+    "t": 49.8
+   }
+  ],
+  "sungEnd": 50.68,
+  "end": 52.28
+ },
+ {
+  "section": "MIGRATION",
+  "text": "Gather your belongings.",
+  "start": 54.5,
+  "words": [
+   {
+    "w": "Gather",
+    "t": 54.5
+   },
+   {
+    "w": "your",
+    "t": 54.88
+   },
+   {
+    "w": "belongings,",
+    "t": 55.04
+   }
+  ],
+  "sungEnd": 55.8,
+  "end": 57.27
+ },
+ {
+  "section": "MIGRATION",
+  "text": "Locate your companions.",
+  "start": 57.32,
+  "words": [
+   {
+    "w": "locate",
+    "t": 57.32
+   },
+   {
+    "w": "your",
+    "t": 57.84
+   },
+   {
+    "w": "companions,",
+    "t": 58.0
+   }
+  ],
+  "sungEnd": 58.82,
+  "end": 60.42
+ },
+ {
+  "section": "MIGRATION",
+  "text": "Find your coat.",
+  "start": 61.1,
+  "words": [
+   {
+    "w": "find",
+    "t": 61.1
+   },
+   {
+    "w": "your",
+    "t": 61.4
+   },
+   {
+    "w": "coat.",
+    "t": 61.6
+   }
+  ],
+  "sungEnd": 62.04,
+  "end": 63.64
+ },
+ {
+  "section": "MIGRATION",
+  "text": "The ocean is vast.",
+  "start": 65.9,
+  "words": [
+   {
+    "w": "The",
+    "t": 65.9
+   },
+   {
+    "w": "ocean",
+    "t": 66.12
+   },
+   {
+    "w": "is",
+    "t": 66.6
+   },
+   {
+    "w": "vast,",
+    "t": 66.88
+   }
+  ],
+  "sungEnd": 67.5,
+  "end": 69.1
+ },
+ {
+  "section": "MIGRATION",
+  "text": "But this establishment is closing.",
+  "start": 70.98,
+  "words": [
+   {
+    "w": "but",
+    "t": 70.98
+   },
+   {
+    "w": "this",
+    "t": 71.16
+   },
+   {
+    "w": "establishment",
+    "t": 71.38
+   },
+   {
+    "w": "is",
+    "t": 72.46
+   },
+   {
+    "w": "closing.",
+    "t": 72.7
+   }
+  ],
+  "sungEnd": 73.28,
+  "end": 74.88
+ },
+ {
+  "section": "RELEASE",
+  "text": "Release your attachment to this location.",
+  "start": 81.98,
+  "words": [
+   {
+    "w": "Release",
+    "t": 81.98
+   },
+   {
+    "w": "your",
+    "t": 82.54
+   },
+   {
+    "w": "attachment",
+    "t": 82.7
+   },
+   {
+    "w": "to",
+    "t": 83.4
+   },
+   {
+    "w": "this",
+    "t": 83.54
+   },
+   {
+    "w": "location.",
+    "t": 83.76
+   }
+  ],
+  "sungEnd": 84.54,
+  "end": 86.14
+ },
+ {
+  "section": "RELEASE",
+  "text": "There is nothing more for you here.",
+  "start": 87.38,
+  "words": [
+   {
+    "w": "There",
+    "t": 87.38
+   },
+   {
+    "w": "is",
+    "t": 87.54
+   },
+   {
+    "w": "nothing",
+    "t": 87.72
+   },
+   {
+    "w": "more",
+    "t": 88.16
+   },
+   {
+    "w": "for",
+    "t": 88.52
+   },
+   {
+    "w": "you",
+    "t": 88.72
+   },
+   {
+    "w": "here.",
+    "t": 88.96
+   }
+  ],
+  "sungEnd": 89.26,
+  "end": 90.86
+ },
+ {
+  "section": "RELEASE",
+  "text": "You are free to leave.",
+  "start": 93.06,
+  "words": [
+   {
+    "w": "You",
+    "t": 93.06
+   },
+   {
+    "w": "are",
+    "t": 93.2
+   },
+   {
+    "w": "free",
+    "t": 93.48
+   },
+   {
+    "w": "to",
+    "t": 93.86
+   },
+   {
+    "w": "leave.",
+    "t": 94.0
+   }
+  ],
+  "sungEnd": 94.46,
+  "end": 96.06
+ },
+ {
+  "section": "RELEASE",
+  "text": "In fact, we encourage it.",
+  "start": 97.52,
+  "words": [
+   {
+    "w": "In",
+    "t": 97.52
+   },
+   {
+    "w": "fact,",
+    "t": 97.76
+   },
+   {
+    "w": "we",
+    "t": 99.78
+   },
+   {
+    "w": "encourage",
+    "t": 99.9
+   },
+   {
+    "w": "it.",
+    "t": 100.5
+   }
+  ],
+  "sungEnd": 100.7,
+  "end": 102.3
+ },
+ {
+  "section": "BREATH",
+  "text": "Breathe in.",
+  "start": 107.24,
+  "words": [
+   {
+    "w": "Breathe",
+    "t": 107.24
+   },
+   {
+    "w": "in,",
+    "t": 107.64
+   }
+  ],
+  "sungEnd": 107.82,
+  "end": 109.42
+ },
+ {
+  "section": "BREATH",
+  "text": "Breathe out.",
+  "start": 111.26,
+  "words": [
+   {
+    "w": "breathe",
+    "t": 111.26
+   },
+   {
+    "w": "out.",
+    "t": 111.64
+   }
+  ],
+  "sungEnd": 112.08,
+  "end": 113.68
+ },
+ {
+  "section": "BREATH",
+  "text": "Move toward the exit.",
+  "start": 114.9,
+  "words": [
+   {
+    "w": "Move",
+    "t": 114.9
+   },
+   {
+    "w": "toward",
+    "t": 115.5
+   },
+   {
+    "w": "the",
+    "t": 115.86
+   },
+   {
+    "w": "exit.",
+    "t": 116.02
+   }
+  ],
+  "sungEnd": 116.62,
+  "end": 118.22
+ },
+ {
+  "section": "LINGER",
+  "text": "Perhaps you feel there is one more story to tell.",
+  "start": 121.98,
+  "words": [
+   {
+    "w": "Perhaps",
+    "t": 121.98
+   },
+   {
+    "w": "you",
+    "t": 122.48
+   },
+   {
+    "w": "feel",
+    "t": 122.7
+   },
+   {
+    "w": "there",
+    "t": 124.06
+   },
+   {
+    "w": "is",
+    "t": 124.22
+   },
+   {
+    "w": "one",
+    "t": 124.44
+   },
+   {
+    "w": "more",
+    "t": 124.68
+   },
+   {
+    "w": "story",
+    "t": 124.98
+   },
+   {
+    "w": "to",
+    "t": 125.34
+   },
+   {
+    "w": "tell.",
+    "t": 125.54
+   }
+  ],
+  "sungEnd": 125.84,
+  "end": 127.44
+ },
+ {
+  "section": "LINGER",
+  "text": "Perhaps you feel there is one more conversation to have.",
+  "start": 128.62,
+  "words": [
+   {
+    "w": "Perhaps",
+    "t": 128.62
+   },
+   {
+    "w": "you",
+    "t": 129.1
+   },
+   {
+    "w": "feel",
+    "t": 129.34
+   },
+   {
+    "w": "there",
+    "t": 129.68
+   },
+   {
+    "w": "is",
+    "t": 129.86
+   },
+   {
+    "w": "one",
+    "t": 130.1
+   },
+   {
+    "w": "more",
+    "t": 130.36
+   },
+   {
+    "w": "conversation",
+    "t": 130.78
+   },
+   {
+    "w": "to",
+    "t": 131.6
+   },
+   {
+    "w": "have.",
+    "t": 131.78
+   }
+  ],
+  "sungEnd": 132.14,
+  "end": 133.74
+ },
+ {
+  "section": "LINGER",
+  "text": "These are natural feelings.",
+  "start": 135.16,
+  "words": [
+   {
+    "w": "These",
+    "t": 135.16
+   },
+   {
+    "w": "are",
+    "t": 135.46
+   },
+   {
+    "w": "natural",
+    "t": 135.66
+   },
+   {
+    "w": "feelings.",
+    "t": 136.22
+   }
+  ],
+  "sungEnd": 136.84,
+  "end": 138.44
+ },
+ {
+  "section": "LINGER",
+  "text": "Have them somewhere else.",
+  "start": 138.92,
+  "words": [
+   {
+    "w": "Have",
+    "t": 138.92
+   },
+   {
+    "w": "them",
+    "t": 139.14
+   },
+   {
+    "w": "somewhere",
+    "t": 139.4
+   },
+   {
+    "w": "else.",
+    "t": 139.78
+   }
+  ],
+  "sungEnd": 140.2,
+  "end": 141.8
+ },
+ {
+  "section": "HABITAT",
+  "text": "Your bed awaits you.",
+  "start": 144.9,
+  "words": [
+   {
+    "w": "Your",
+    "t": 144.9
+   },
+   {
+    "w": "bed",
+    "t": 145.1
+   },
+   {
+    "w": "awaits",
+    "t": 145.32
+   },
+   {
+    "w": "you.",
+    "t": 145.82
+   }
+  ],
+  "sungEnd": 146.02,
+  "end": 147.62
+ },
+ {
+  "section": "HABITAT",
+  "text": "Your refrigerator misses you.",
+  "start": 148.04,
+  "words": [
+   {
+    "w": "Your",
+    "t": 148.04
+   },
+   {
+    "w": "refrigerator",
+    "t": 148.18
+   },
+   {
+    "w": "misses",
+    "t": 149.0
+   },
+   {
+    "w": "you.",
+    "t": 149.48
+   }
+  ],
+  "sungEnd": 149.66,
+  "end": 151.26
+ },
+ {
+  "section": "HABITAT",
+  "text": "Your houseplants wonder where you have been.",
+  "start": 151.9,
+  "words": [
+   {
+    "w": "Your",
+    "t": 151.9
+   },
+   {
+    "w": "houseplants",
+    "t": 152.06
+   },
+   {
+    "w": "wonder",
+    "t": 152.84
+   },
+   {
+    "w": "where",
+    "t": 153.22
+   },
+   {
+    "w": "you",
+    "t": 153.48
+   },
+   {
+    "w": "have",
+    "t": 153.6
+   },
+   {
+    "w": "been.",
+    "t": 153.84
+   }
+  ],
+  "sungEnd": 154.18,
+  "end": 155.78
+ },
+ {
+  "section": "HABITAT",
+  "text": "Return to your natural habitat.",
+  "start": 156.46,
+  "words": [
+   {
+    "w": "Return",
+    "t": 156.46
+   },
+   {
+    "w": "to",
+    "t": 157.54
+   },
+   {
+    "w": "your",
+    "t": 157.66
+   },
+   {
+    "w": "natural",
+    "t": 157.86
+   },
+   {
+    "w": "habitat.",
+    "t": 158.32
+   }
+  ],
+  "sungEnd": 158.98,
+  "end": 160.58
+ },
+ {
+  "section": "CLEANERS",
+  "text": "Notice the people cleaning around you.",
+  "start": 165.5,
+  "words": [
+   {
+    "w": "Notice",
+    "t": 165.5
+   },
+   {
+    "w": "the",
+    "t": 165.92
+   },
+   {
+    "w": "people",
+    "t": 166.08
+   },
+   {
+    "w": "cleaning",
+    "t": 166.5
+   },
+   {
+    "w": "around",
+    "t": 166.88
+   },
+   {
+    "w": "you.",
+    "t": 167.34
+   }
+  ],
+  "sungEnd": 167.6,
+  "end": 169.2
+ },
+ {
+  "section": "CLEANERS",
+  "text": "They, too, dream of returning home.",
+  "start": 169.66,
+  "words": [
+   {
+    "w": "They",
+    "t": 169.66
+   },
+   {
+    "w": "too",
+    "t": 169.96
+   },
+   {
+    "w": "dream",
+    "t": 171.46
+   },
+   {
+    "w": "of",
+    "t": 171.82
+   },
+   {
+    "w": "returning",
+    "t": 171.94
+   },
+   {
+    "w": "home.",
+    "t": 172.5
+   }
+  ],
+  "sungEnd": 172.88,
+  "end": 174.48
+ },
+ {
+  "section": "CLEANERS",
+  "text": "Help them fulfill this dream.",
+  "start": 176.88,
+  "words": [
+   {
+    "w": "Help",
+    "t": 176.88
+   },
+   {
+    "w": "them",
+    "t": 177.16
+   },
+   {
+    "w": "fulfill",
+    "t": 177.4
+   },
+   {
+    "w": "this",
+    "t": 177.92
+   },
+   {
+    "w": "dream",
+    "t": 178.24
+   }
+  ],
+  "sungEnd": 178.56,
+  "end": 180.16
+ },
+ {
+  "section": "CLEANERS",
+  "text": "By leaving.",
+  "start": 182.46,
+  "words": [
+   {
+    "w": "by",
+    "t": 182.46
+   },
+   {
+    "w": "leaving.",
+    "t": 182.68
+   }
+  ],
+  "sungEnd": 183.12,
+  "end": 184.72
+ },
+ {
+  "section": "NEEDS",
+  "text": "You do not need another drink.",
+  "start": 198.14,
+  "words": [
+   {
+    "w": "You",
+    "t": 198.14
+   },
+   {
+    "w": "do",
+    "t": 198.28
+   },
+   {
+    "w": "not",
+    "t": 198.44
+   },
+   {
+    "w": "need",
+    "t": 198.7
+   },
+   {
+    "w": "another",
+    "t": 198.96
+   },
+   {
+    "w": "drink.",
+    "t": 199.34
+   }
+  ],
+  "sungEnd": 199.68,
+  "end": 201.28
+ },
+ {
+  "section": "NEEDS",
+  "text": "You do not need to start a new conversation.",
+  "start": 202.84,
+  "words": [
+   {
+    "w": "You",
+    "t": 202.84
+   },
+   {
+    "w": "do",
+    "t": 202.96
+   },
+   {
+    "w": "not",
+    "t": 203.12
+   },
+   {
+    "w": "need",
+    "t": 203.38
+   },
+   {
+    "w": "to",
+    "t": 203.64
+   },
+   {
+    "w": "start",
+    "t": 203.82
+   },
+   {
+    "w": "a",
+    "t": 204.08
+   },
+   {
+    "w": "new",
+    "t": 204.18
+   },
+   {
+    "w": "conversation.",
+    "t": 204.42
+   }
+  ],
+  "sungEnd": 205.32,
+  "end": 206.92
+ },
+ {
+  "section": "NEEDS",
+  "text": "You do not need to help stack the chairs.",
+  "start": 208.4,
+  "words": [
+   {
+    "w": "You",
+    "t": 208.4
+   },
+   {
+    "w": "do",
+    "t": 208.52
+   },
+   {
+    "w": "not",
+    "t": 208.68
+   },
+   {
+    "w": "need",
+    "t": 208.94
+   },
+   {
+    "w": "to",
+    "t": 209.22
+   },
+   {
+    "w": "help",
+    "t": 209.3
+   },
+   {
+    "w": "stack",
+    "t": 209.78
+   },
+   {
+    "w": "the",
+    "t": 210.08
+   },
+   {
+    "w": "chairs,",
+    "t": 210.28
+   }
+  ],
+  "sungEnd": 210.86,
+  "end": 212.46
+ },
+ {
+  "section": "NEEDS",
+  "text": "Unless specifically requested.",
+  "start": 213.48,
+  "words": [
+   {
+    "w": "unless",
+    "t": 213.48
+   },
+   {
+    "w": "specifically",
+    "t": 215.26
+   },
+   {
+    "w": "requested.",
+    "t": 216.02
+   }
+  ],
+  "sungEnd": 216.76,
+  "end": 218.36
+ },
+ {
+  "section": "UNIVERSE",
+  "text": "The universe is gently guiding you",
+  "start": 221.12,
+  "words": [
+   {
+    "w": "The",
+    "t": 221.12
+   },
+   {
+    "w": "universe",
+    "t": 221.3
+   },
+   {
+    "w": "is",
+    "t": 221.94
+   },
+   {
+    "w": "gently",
+    "t": 222.16
+   },
+   {
+    "w": "guiding",
+    "t": 222.6
+   },
+   {
+    "w": "you",
+    "t": 223.08
+   }
+  ],
+  "sungEnd": 223.26,
+  "end": 223.93
+ },
+ {
+  "section": "UNIVERSE",
+  "text": "toward the door.",
+  "start": 223.98,
+  "words": [
+   {
+    "w": "toward",
+    "t": 223.98
+   },
+   {
+    "w": "the",
+    "t": 224.3
+   },
+   {
+    "w": "door.",
+    "t": 224.46
+   }
+  ],
+  "sungEnd": 224.82,
+  "end": 226.42
+ },
+ {
+  "section": "UNIVERSE",
+  "text": "Trust the universe.",
+  "start": 227.54,
+  "words": [
+   {
+    "w": "Trust",
+    "t": 227.54
+   },
+   {
+    "w": "the",
+    "t": 227.96
+   },
+   {
+    "w": "universe.",
+    "t": 228.12
+   }
+  ],
+  "sungEnd": 228.88,
+  "end": 230.48
+ },
+ {
+  "section": "UNIVERSE",
+  "text": "The universe has keys",
+  "start": 231.9,
+  "words": [
+   {
+    "w": "The",
+    "t": 231.9
+   },
+   {
+    "w": "universe",
+    "t": 232.08
+   },
+   {
+    "w": "has",
+    "t": 232.66
+   },
+   {
+    "w": "keys",
+    "t": 233.0
+   }
+  ],
+  "sungEnd": 233.56,
+  "end": 235.16
+ },
+ {
+  "section": "UNIVERSE",
+  "text": "and would like to lock up.",
+  "start": 235.32,
+  "words": [
+   {
+    "w": "and",
+    "t": 235.32
+   },
+   {
+    "w": "would",
+    "t": 235.5
+   },
+   {
+    "w": "like",
+    "t": 235.74
+   },
+   {
+    "w": "to",
+    "t": 237.04
+   },
+   {
+    "w": "lock",
+    "t": 237.2
+   },
+   {
+    "w": "up.",
+    "t": 237.5
+   }
+  ],
+  "sungEnd": 237.6,
+  "end": 239.2
+ },
+ {
+  "section": "FORTH",
+  "text": "Go forth.",
+  "start": 243.1,
+  "words": [
+   {
+    "w": "Go",
+    "t": 243.1
+   },
+   {
+    "w": "forth.",
+    "t": 243.42
+   }
+  ],
+  "sungEnd": 243.9,
+  "end": 245.5
+ },
+ {
+  "section": "FORTH",
+  "text": "Be well.",
+  "start": 247.14,
+  "words": [
+   {
+    "w": "Be",
+    "t": 247.14
+   },
+   {
+    "w": "well.",
+    "t": 247.34
+   }
+  ],
+  "sungEnd": 247.66,
+  "end": 249.26
+ },
+ {
+  "section": "FORTH",
+  "text": "Be elsewhere.",
+  "start": 251.58,
+  "words": [
+   {
+    "w": "Be",
+    "t": 251.58
+   },
+   {
+    "w": "elsewhere.",
+    "t": 251.78
+   }
+  ],
+  "sungEnd": 252.44,
+  "end": 254.04
+ },
+ {
+  "section": "CODA",
+  "text": "Seriously.",
+  "start": 259.92,
+  "words": [
+   {
+    "w": "Seriously,",
+    "t": 259.92
+   }
+  ],
+  "sungEnd": 260.72,
+  "end": 262.32
+ },
+ {
+  "section": "CODA",
+  "text": "Go home.",
+  "start": 266.78,
+  "words": [
+   {
+    "w": "go",
+    "t": 266.78
+   },
+   {
+    "w": "home.",
+    "t": 267.06
+   }
+  ],
+  "sungEnd": 267.34,
+  "end": 268.94
+ }
+]
