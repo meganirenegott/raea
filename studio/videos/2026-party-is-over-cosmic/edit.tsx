@@ -605,7 +605,7 @@ function Coda({ t }: P) {
         <>
           <GalaxyWhale x={lerp(-500, 1500, whaleUp)} y={lerp(1000, 200, whaleUp)} len={1000} t={t} rot={-24} o={party} />
           {Array.from({ length: 8 }).map((_, i) => (
-            <LavaJelly key={i} x={90 + i * 130} y={900 - ((t * (40 + i * 7) + i * 140) % 700)} size={80 + (i % 3) * 30} t={t} hue={i % 5} seed={i} hat={i % 3 === 0} o={party} rate={2} />
+            <LavaJelly key={i} x={90 + i * 130} y={1010 - ((t * (40 + i * 7) + i * 140) % 430)} size={80 + (i % 3) * 30} t={t} hue={i % 5} seed={i} hat={i % 3 === 0} o={party} rate={2} />
           ))}
           <DiscoUrchin x={190} y={480 + Math.sin(t * 2) * 30} r={70} t={t} o={party} />
           <Fish x={(t * 200) % 1500 - 200} y={740} s={0.9} t={t} pom color={MUSTARD} o={party} />
