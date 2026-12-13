@@ -13,23 +13,23 @@ function buildLines(words) {
     ln.alt = 0;
     Object.assign(ln, styleFor(ln, i));
   });
-  for (let i = 1; i < LINES.length; i++) { const a = LINES[i - 1], b = LINES[i]; if (b.start - a.end < 2.6 && !b.final && a.size === b.size && !a.alt) { b.alt = 1; b.y += (b.y > 540 ? -1 : 1) * b.size * 1.25; } }
+  for (let i = 1; i < LINES.length; i++) { const a = LINES[i - 1], b = LINES[i]; if (b.start - a.end < 2.6 && !b.final && a.size === b.size && !a.alt) { b.alt = 1; b.y = b.y > 960 ? a.y - rowsOf(b) * b.size * 1.08 - b.size * .3 : a.y + rowsOf(a) * a.size * 1.08 + a.size * .3; } }
 }
+function rowsOf(ln) { T.font = `italic 500 ${ln.size}px Corm`; let rows = 1, w = 0; const sp = T.measureText(' ').width; ln.words.forEach(x => { const ww = T.measureText(x.text).width; if (w + ww > 900 && w > 0) { rows++; w = 0; } w += ww + sp; }); return rows; }
 function styleFor(ln, i) {
-  const s = { size: 66, y: 170, x: 960, track: 0, mode: 'normal', hold: 0 };
+  const s = { size: 72, y: 300, x: 540, track: 0, mode: 'normal', hold: 0 };
   const t = ln.start, txt = ln.text;
-  if (t < 30) { s.y = 880; }
-  else if (t < 40) { s.size = 128; s.y = 190; s.outT = 41; }
-  else if (t < 106) { s.y = 160; }
-  else if (t < 121) { s.y = 860; s.size = txt.startsWith('Move') ? 66 : 104; if (/[Bb]reathe/.test(txt)) s.mode = txt.includes('in') ? 'inhale' : 'exhale'; }
-  else if (t < 142) { s.y = 900; }
-  else if (t < 163) { s.y = 150; }
-  else if (t < 197) { s.y = 175; }
-  else if (t < 220) { s.y = 160; }
-  else if (t < 242) { s.y = 160; }
-  else if (t < 258) { s.y = 210; s.size = 96; if (txt.startsWith('Be elsewhere')) s.mode = 'scatter'; }
-  else if (txt.startsWith('Seriously')) { s.y = 210; s.size = 112; }
-  else { s.y = 200; s.size = 150; s.final = true; }
+  if (t < 30) { s.y = 1560; }
+  else if (t < 40) { s.size = 140; s.y = 1500; s.outT = 41; }
+  else if (t < 104) { s.y = 300; }
+  else if (t < 121) { s.y = 1580; s.size = txt.startsWith('Move') ? 74 : 112; if (/[Bb]reathe/.test(txt)) s.mode = txt.includes('in') ? 'inhale' : 'exhale'; }
+  else if (t < 143) { s.y = 290; }
+  else if (t < 163) { s.y = t < 147 ? 215 : 1730; s.size = 76; }
+  else if (t < 197) { s.y = 290; }
+  else if (t < 242) { s.y = 290; }
+  else if (t < 258) { s.y = 1480; s.size = 104; if (txt.startsWith('Be elsewhere')) s.mode = 'scatter'; }
+  else if (txt.startsWith('Seriously')) { s.y = 1260; s.size = 118; }
+  else { s.y = 1240; s.size = 156; s.final = true; }
   if (txt === 'go home.' && t < 40) s.outTOverride = 41.5;
   if (s.final) s.outTOverride = 287;
   return s;
@@ -37,7 +37,7 @@ function styleFor(ln, i) {
 function layoutLine(ln) {
   if (ln.layout) return ln.layout;
   T.font = `italic 500 ${ln.size}px Corm`;
-  const maxW = 1350;
+  const maxW = 900;
   const rows = [[]]; let wsum = 0; const space = T.measureText(' ').width;
   ln.words.forEach(w => { const ww = T.measureText(w.text).width; if (wsum + ww > maxW && rows[rows.length - 1].length) { rows.push([]); wsum = 0; } rows[rows.length - 1].push(w); wsum += ww + space; });
   const chars = [];

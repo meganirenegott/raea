@@ -47,6 +47,31 @@ wavy painted bands. Even the whale has scales.
 - Bed, refrigerator, potted plants with eyes, cottage; cleaner shrimp and wrasse; a crab whose stool stack
   spirals eight high.
 
+## Third pass: 9:16, "the light left on"
+The sea is a magical place you are reluctant to leave; home calls you back gently with warm light.
+- **Format:** portrait 1080x1920 (design space in `render/lib.js`: `DW`, `DH`). Compositions are stacked vertically:
+  things rise and dive, the camera travels up and down through the water.
+- **Depth layers:** `onLayer('far' | 'near', fn)` draws onto half-resolution canvases. The shader fogs the far
+  layer toward the water colour and softens it; the near layer is heavily out of focus (bokeh, dark fronds,
+  huge passers-by) and sits in front of everything. The camera moves each layer at its own rate (far .4x,
+  near 1.8x), so every move has parallax.
+- **Two lights:** cool bioluminescence is the sea; warm amber is home. `homeLight()` registers warm sources
+  (windows, lamps, doors); the shader blooms the two strongest and fans warm rays from them. `WARMK` warms the
+  light shafts as home gets closer.
+- **Home, expanded:** a tiny house lit at the surface far above from the first frame; the firefly-squid house
+  has warm windows; lamp posts light the way to the exit; the habitat is a cut-away dollhouse in the deep
+  (quilt turns itself down, jellyfish floor lamps click on, fridge opens and fish drift into its light, kettle
+  on, plants turn to look, slippers walk off) with a sunken lit neighbourhood behind it; glass squid with warm
+  lanterns inside become more common through the film.
+- **New cast:** dumbo octopus (free to leave), chambered nautilus (and the universe as a nautilus galaxy),
+  pyrosomes (tubes of travelling light), a gulper eel (one more conversation), sea pigs mopping the seafloor
+  (the cleaners), glass squid. Plainer sprites got painterly skins: shrimp, wrasse, sea star, clam, anemone,
+  plants, fridge, bed, cottage, stools, door.
+- **Ending:** the camera rises to the surface. The house stands on a rock above the waterline under a night
+  sky (`surfaceAt()` and `uSurf` in the shader); the swarm's arrow points up to it, the swarm-house shrinks
+  into the front door, the door shuts, the sign flips to closed, the windows go dark one by one, and the porch
+  light is left on, mirrored in the water, while the town-whale dives into the deep.
+
 ## No narrator
 There is no narrator or host character: the voice stays off-screen, and the sea itself answers each line
 (currents carry things away, doors open on their own, lamps go out). The firefly-squid house is the bookend.
@@ -82,7 +107,7 @@ slow roll through the universe, a push into the door at the end of the processio
 - Lyric timing: ElevenLabs speech-to-text word timestamps (`data/words.json`), mapped onto `data/lyrics.txt`
   to make `data/lyrics.json` (for captions and chapters). The renderer reads `data/words.json` directly.
 - `data/energy.json`: the song's smoothed loudness at 30 fps (only a gentle glow).
-- Stills: `node tools/stills.js stills/<round> 1920 1080 8 50 108 ...` (Playwright + the preinstalled Chromium).
+- Stills: `node tools/stills.js stills/<round> 1080 1920 8 50 108 ...` (Playwright + the preinstalled Chromium).
 - Render: `tools/render.sh` (about 1.1 s a frame per worker with SwiftShader; 4 workers ≈ 45 min), writes
   `out/raw.mp4`, then `studio.sh finish`, `youtube`, `drive` as for the other videos.
 - Font: Cormorant Garamond (OFL), in `render/fonts/`.

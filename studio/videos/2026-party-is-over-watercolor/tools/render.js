@@ -4,7 +4,7 @@ const FPS = 30, DUR = 297.98, N = Math.ceil(DUR * FPS);
 (async () => {
   const k = +process.argv[2], K = +process.argv[3], CH = 300, NC = Math.ceil(N / CH);
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('pageerror', e => console.log('[err]', e.message));
   await page.goto('file://' + path.join(ROOT, 'render/index.html'));
   const data = { words: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/words.json'))), env: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/energy.json'))) };

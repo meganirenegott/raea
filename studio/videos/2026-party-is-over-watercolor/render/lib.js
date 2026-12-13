@@ -1,10 +1,18 @@
 // ---------- shared helpers ----------
-const W = (window.CFG && CFG.W) || 1920, H = (window.CFG && CFG.H) || 1080;
-const SC = W / 1920; // scale factor for all pixel sizes
+// design space is portrait 1080x1920 (9:16)
+const DW = 1080, DH = 1920;
+const W = (window.CFG && CFG.W) || 1080, H = (window.CFG && CFG.H) || 1920;
+const SC = W / DW; // scale factor for all pixel sizes
 const PI = Math.PI, TAU = Math.PI * 2;
-const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
+const mk = (w = W, h = H) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const Lc = mk(), Ec = mk(), Tc = mk();
-const L = Lc.getContext('2d'), E = Ec.getContext('2d'), T = Tc.getContext('2d');
+// far and near depth layers render at half resolution: the shader blurs them anyway
+const FLc = mk(W >> 1, H >> 1), FEc = mk(W >> 1, H >> 1), NLc = mk(W >> 1, H >> 1), NEc = mk(W >> 1, H >> 1);
+const Lm = Lc.getContext('2d'), Em = Ec.getContext('2d'), T = Tc.getContext('2d');
+const LAYERS = { mid: [Lm, Em, SC], far: [FLc.getContext('2d'), FEc.getContext('2d'), SC / 2], near: [NLc.getContext('2d'), NEc.getContext('2d'), SC / 2] };
+let L = Lm, E = Em, LSC = SC, LAYER = 'mid';
+// draw fn() on another depth layer (far: fogged + soft; near: out of focus, in front)
+function onLayer(name, fn) { const p = [L, E, LSC, LAYER]; [L, E, LSC] = LAYERS[name]; LAYER = name; try { fn(); } finally { [L, E, LSC, LAYER] = p; } }
 
 function hash1(i) { i = Math.imul((i | 0) ^ 0x27d4eb2d, 0x165667b1); i ^= i >>> 15; i = Math.imul(i, 0x85ebca6b); i ^= i >>> 13; i = Math.imul(i, 0xc2b2ae35); i ^= i >>> 16; return (i >>> 0) / 4294967296; }
 const lerp = (a, b, u) => a + (b - a) * u;

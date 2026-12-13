@@ -224,7 +224,7 @@ function bubble(x, y, r, a = 1, glyph = null, t = 0) {
   push(x, y, 0, 1, a);
   const p = new Path2D(); p.arc(0, 0, r, 0, TAU);
   L.save(); L.globalAlpha = A() * .12; L.fillStyle = '#cfefff'; L.fill(p); L.restore();
-  const px = 1 / Math.max(1e-6, Math.hypot(E.getTransform().a, E.getTransform().b) / SC);
+  const px = 1 / Math.max(1e-6, Math.hypot(E.getTransform().a, E.getTransform().b) / LSC);
   E.save(); E.globalCompositeOperation = 'lighter'; E.globalAlpha = clamp(A() * .5); E.strokeStyle = 'rgb(190,235,255)'; E.lineWidth = Math.max(px, r * .05); E.beginPath(); E.arc(0, 0, r, 0, TAU); E.stroke();
   E.globalAlpha = clamp(A() * .8); E.lineWidth = Math.max(1.5 * px, r * .08); E.beginPath(); E.arc(0, 0, r * .75, PI * 1.1, PI * 1.45); E.stroke(); E.restore();
   if (glyph) { E.save(); E.globalCompositeOperation = 'lighter'; glyph(r, t); E.restore(); }
@@ -384,6 +384,7 @@ function clam(o) {
     m.lineTo(.95, .05); m.lineTo(-.95, .05); m.closePath();
     const g = L.createLinearGradient(0, -mh, 0, 0); g.addColorStop(0, '#36c6c0'); g.addColorStop(1, '#1d5f8a');
     wash(m, g, 1, .01);
+    skin(m, [-.95, -mh - .06, .95, .05], { t, seed: 5, rings: 14, ringR: .04, ringCol: 'rgb(200,255,250)', hue: 170, dots: 20, dotR: .015, dotCol: [140, 255, 230], iri: .6 });
     for (let i = 0; i < 26; i++) { const u = hash1(i), v = hash1(i + 40); glow(-.85 + 1.7 * u, -mh * Math.sin(PI * u) * v * .9, .05, [120, 255, 235], .6 * op * (.6 + .4 * Math.sin(t * 1.5 + i))); }
     glow(0, -mh * .3, .25, [230, 240, 255], .5 * op);
   }
@@ -403,9 +404,11 @@ function clam(o) {
   for (let i = 0; i <= 14; i++) { const u = i / 14; ush.lineTo(-1 + 2 * u, (i % 2 ? -.06 : .06)); }
   ush.quadraticCurveTo(.85, -.8, 0, -.85); ush.quadraticCurveTo(-.85, -.8, -1, .05); ush.closePath();
   wash(ush, '#8e7fb0', 1, .01, '#3a2f5c', 2 / s);
+  skin(ush, [-1, -.85, 1, .06], { t, seed: 2, bands: 5, bandCol: 'rgb(230,210,255)', bandA: .14, stip: 60, dotR: .015, dots: 10, dotR: .02, dotCol: [190, 160, 255], sc: .12, scCol: 'rgb(60,40,110)', scA: .2, lw: .01 });
   for (let k = 0; k < 5; k++) lline([[(k - 2) * .38, -.05], [(k - 2) * .2, -.7]], '#c9bce0', .4, .02);
   pop();
   wash(lower, '#7d6ea6', 1, .01, '#2f2550', 2 / s);
+  skin(lower, [-1, -.05, 1, .75], { t, seed: 3, bands: 4, bandCol: 'rgb(230,210,255)', bandA: .14, stip: 50, dotR: .015, sc: .12, scCol: 'rgb(60,40,110)', scA: .2, lw: .01 });
   for (let k = 0; k < 5; k++) lline([[(k - 2) * .38, .05], [(k - 2) * .2, .62]], '#c9bce0', .4, .02);
   pop();
 }
@@ -418,6 +421,7 @@ function anemone(o) {
   const stalkH = .6 * (1 - .4 * retract);
   const st = smoothPath([[-.25, 0], [-.18, -stalkH], [.18, -stalkH], [.25, 0]], true);
   wash(st, hsla(hue, 40, 45, 1), 1, .01, hsla(hue, 40, 25, 1), 1.5 / s);
+  skin(st, [-.25, -stalkH, .25, 0], { t, seed: hue, bands: 4, bandCol: hsla(hue + 40, 80, 75, 1), bandA: .3, dots: 6, dotR: .025, dotCol: hsl2rgb(hue + 60, 90, 75), stip: 20, dotR: .02 });
   const ext = 1 - retract;
   for (let i = 0; i < n; i++) {
     const an = -PI / 2 + (i / (n - 1) - .5) * 2.4 * (0.5 + .5 * ext); const pts = []; const Ln = (.4 + .3 * hash1(i)) * (.15 + .85 * ext);
@@ -437,6 +441,7 @@ function seastar(o) {
   for (let i = 0; i < 10; i++) { const an = -PI / 2 + i * PI / 5; const r = i % 2 ? .38 : 1 * (1 - .25 * (lift[i / 2] || 0)); const curlA = i % 2 ? 0 : (lift[i / 2] || 0) * .3; pts.push([Math.cos(an + curlA) * r, Math.sin(an + curlA) * r]); }
   const p = smoothPath(pts, true);
   wash(p, hsla(hue, 75, 58, 1), 1, .02, hsla(hue, 70, 28, 1), 2 / s);
+  skin(p, [-1, -1, 1, 1], { t, seed: 11, stip: 140, dotR: .03, stipCol: hsla(hue, 70, 25, 1), rings: 12, ringR: .06, ringCol: hsla(hue + 30, 90, 85, 1), hue: hue + 180, dots: 20, dotR: .025, dotCol: hsl2rgb(hue + 190, 90, 75), bands: 2, bandCol: hsla(hue + 20, 90, 75, 1), bandA: .2 });
   for (let i = 0; i < 5; i++) { const an = -PI / 2 + i * TAU / 5; for (let k = 1; k < 5; k++) glow(Math.cos(an) * k * .18, Math.sin(an) * k * .18, .05, hsl2rgb(hue + 20, 95, 75), .5); }
   pop();
 }
@@ -477,6 +482,7 @@ function door(o) {
     L.save(); L.translate(-.5, 0); L.scale(lw, 1); L.translate(.5, 0);
     const lg = L.createLinearGradient(-.5, 0, .5, 0); lg.addColorStop(0, '#2b3a5c'); lg.addColorStop(1, '#1a2440');
     L.globalAlpha = A() * .95; L.fillStyle = lg; L.fill(leaf);
+    L.restore(); push(-.5, 0, 0, lw, 1, 1); push(.5, 0); skin(leaf, [-.5, -1.5, .5, 0], { t, seed: 17, sc: .12, lw: .008, scCol: 'rgb(140,170,230)', scA: .3, hue: 210, shim: .7, dots: 6, dotR: .02, dotCol: GOLD }); pop(); pop(); L.save(); L.translate(-.5, 0); L.scale(lw, 1); L.translate(.5, 0);
     L.globalAlpha = A() * .4; L.strokeStyle = '#8aa0c8'; L.lineWidth = .015;
     for (let k = 0; k < 4; k++) { L.beginPath(); L.moveTo(-.4 + k * .27, -.05); L.lineTo(-.4 + k * .27, -1.1 - Math.sin((k + .5) / 4 * PI) * .3); L.stroke(); }
     L.restore();
@@ -508,7 +514,7 @@ function door(o) {
 
 // ======================= HOME PROPS =======================
 function bed(o) {
-  const { x, y, s, t, a = 1 } = o; if (a <= .003) return;
+  const { x, y, s, t, a = 1, turn = 0 } = o; if (a <= .003) return;
   push(x, y + Math.sin(t * .6) * 8, Math.sin(t * .4) * .03, s, a);
   // legs & frame
   wash(polyPath([[-1, -.1], [-.92, -.1], [-.92, .35], [-1, .35]]), '#6a4630', 1, .01);
@@ -516,14 +522,17 @@ function bed(o) {
   wash(smoothPath([[-1.05, -.15], [-1.05, -.75], [-.9, -.85], [-.78, -.75], [-.78, -.15]], true), '#7a5236', 1, .01, '#3a2414', 1.5 / s); // headboard
   wash(polyPath([[-1, -.1], [1, -.1], [1, .1], [-1, .1]]), '#80583a', 1, .01, '#3a2414', 1.5 / s);
   // mattress + quilt
-  wash(smoothPath([[-.92, -.35], [.95, -.35], [1.0, -.1], [-.92, -.1]], true), '#efe8dc', 1, .01);
+  wash(smoothPath([[-.92, -.35], [.95, -.35], [1.0, -.1], [-.92, -.1]], true), '#cfc4b4', 1, .01);
   const q = smoothPath([[-.45, -.42], [.98, -.4], [1.05, -.05], [.9, .08], [-.45, .02]], true);
   wash(q, '#4f6fa8', 1, .015, '#22365e', 1.5 / s);
+  skin(q, [-.45, -.45, 1.05, .1], { t, seed: 8, sc: .1, lw: .007, scCol: 'rgb(200,215,255)', scA: .35, hue: 210, shim: 1, rings: 10, ringR: .035, ringCol: 'rgb(230,240,255)', dots: 10, dotR: .015, dotCol: [255, 214, 150], bands: 2, bandCol: 'rgb(255,220,170)', bandA: .1 });
   L.save(); L.clip(q); for (let k = 0; k < 6; k++) lline(spiralPts(-.2 + k * .25, -.18, .09, 1.6, 1, t * .1 + k), '#c8d8ff', .5, .012); L.restore();
-  // folded corner glowing invitingly
-  const fc = smoothPath([[-.45, -.42], [-.15, -.42], [-.3, -.15], [-.45, -.12]], true);
-  wash(fc, '#f5efe4', 1, .005);
-  glow(-.3, -.35, .6, [255, 220, 170], .35);
+  // the quilt corner folds back, glowing invitingly
+  const tw = .15 + .45 * turn;
+  const fc = smoothPath([[-.45, -.42], [-.45 + tw * 1.6, -.42], [-.45 + tw * .9, -.1 + tw * .1], [-.45, -.12]], true);
+  wash(fc, '#d8c8b0', 1, .005, '#8a7860', 1 / s);
+  glow(-.45 + tw * .8, -.3, .45 + turn * .15, [255, 210, 150], .14 + .1 * turn);
+  for (let k = 0; k < 3; k++) eline(spiralPts(-.95 + k * .085, -.55 - k * .06, .05, 1.5, 1, t * .2 + k), [255, 220, 170], .4, .01);
   // jellyfish pillow
   const pl = smoothPath([[-.9, -.38], [-.85, -.58], [-.55, -.62], [-.5, -.4]], true);
   wash(pl, '#f4d8ec', 1, .01, '#a07090', 1 / s); glow(-.7, -.5, .3, PINK, .35);
@@ -536,12 +545,14 @@ function fridge(o) {
   push(x, y + Math.sin(t * .5 + 2) * 10, Math.sin(t * .35 + 1) * .05, s, a);
   const b = smoothPath([[-.4, -1], [.4, -1], [.45, -.9], [.45, .9], [.4, 1], [-.4, 1], [-.45, .9], [-.45, -.9]], true);
   wash(b, '#bfe3d6', 1, .01, '#4e7a70', 2 / s);
+  skin(b, [-.45, -1, .45, 1], { t, seed: 6, sc: .1, lw: .008, scCol: 'rgb(90,150,140)', scA: .25, hue: 170, shim: .7, stip: 40, dotR: .015, dots: 8, dotR: .02, dotCol: [180, 255, 240] });
   // light spilling from the gap
   const gap = .04 + ajar * .25;
-  E.save(); E.globalCompositeOperation = 'lighter'; E.globalAlpha = clamp(A() * .2);
-  const g = E.createLinearGradient(.45, 0, 1.6, 0); g.addColorStop(0, 'rgba(210,240,255,1)'); g.addColorStop(1, 'rgba(210,240,255,0)');
-  E.fillStyle = g; E.beginPath(); E.moveTo(.45, -.95); E.lineTo(1.8, -1.5); E.lineTo(1.8, 1.5); E.lineTo(.45, .95); E.fill(); E.restore();
-  glow(.45, 0, .5, [200, 235, 255], .25);
+  E.save(); E.globalCompositeOperation = 'lighter'; E.globalAlpha = clamp(A() * (.05 + .08 * ajar));
+  const g = E.createLinearGradient(.45, 0, 2.4, 0); g.addColorStop(0, 'rgba(255,236,200,1)'); g.addColorStop(1, 'rgba(210,240,255,0)');
+  E.fillStyle = g; E.beginPath(); E.moveTo(.45, -.95); E.lineTo(2.5, -1.9); E.lineTo(2.5, 1.9); E.lineTo(.45, .95); E.fill(); E.restore();
+  glow(.45, 0, .6, [255, 235, 200], .12 + .1 * ajar);
+  for (let i = 0; i < 14; i++) { const u = (t * .04 + hash1(i + 3)) % 1; const xx = .5 + u * 1.9, yy = (hash1(i + 9) - .5) * (.9 + u * 1.8); edot(xx, yy + Math.sin(t + i) * .03, .012, [255, 240, 210], .7 * Math.sin(u * PI) * (.3 + ajar)); }
   // door (slightly open)
   L.save(); L.translate(-.45, 0); L.scale(1 - ajar * .35, 1); L.translate(.45, 0);
   const d = smoothPath([[-.43, -.98], [.43 + gap, -.97], [.47 + gap, -.88], [.47 + gap, .88], [.43 + gap, .97], [-.43, .98]], true);
@@ -550,7 +561,7 @@ function fridge(o) {
   L.beginPath(); L.moveTo(-.43, -.25); L.lineTo(.47, -.25); L.stroke();
   L.restore();
   // magnets
-  dot(L, -.15, -.6, .06, '#e07a7a', 1); dot(L, .05, -.45, .05, '#e8c070', 1);
+  dot(L, -.15, -.6, .06, '#e07a7a', 1); dot(L, .05, -.45, .05, '#e8c070', 1); edot(-.15, -.6, .025, CORAL, .7); edot(.05, -.45, .02, GOLD, .7);
   const hp = new Path2D(); hp.moveTo(-.1, .35); hp.bezierCurveTo(-.22, .22, -.15, .1, -.1, .18); hp.bezierCurveTo(-.05, .1, .02, .22, -.1, .35); L.save(); L.globalAlpha = A(); L.fillStyle = '#e0607a'; L.fill(hp); L.restore();
   // a little face, missing you
   for (const sx of [-1, 1]) lline([[sx * .12 - .06, -.02], [sx * .12, .01], [sx * .12 + .06, -.02]], '#2e4a44', .8, .018);
@@ -567,9 +578,11 @@ function plant(o) {
     const lf = smoothPath([[0, -.3], [tip[0] * .5 - .12, tip[1] * .55 - .1], tip, [tip[0] * .5 + .12, tip[1] * .55 - .1]], true);
     wash(lf, hsla(hue + i * 4, 45, 42, 1), 1, .01, hsla(hue, 40, 20, 1), 1 / s);
     lline([[0, -.3], tip], hsla(hue, 50, 65, 1), .4, .01);
+    skin(lf, [Math.min(0, tip[0]) - .2, Math.min(-.3, tip[1]) - .1, Math.max(0, tip[0]) + .2, -.2], { t, seed: i + seed * 9, stip: 14, dotR: .02, dots: 4, dotR: .018, dotCol: hsl2rgb(hue + 60, 90, 75), sc: .07, lw: .006, scCol: hsla(hue, 50, 25, 1), scA: .25, hue: hue + 40, shim: .7 });
   }
   const pot = polyPath([[-.32, -.32], [.32, -.32], [.24, .25], [-.24, .25]]);
   wash(pot, '#c8774a', 1, .01, '#6a3018', 1.5 / s);
+  skin(pot, [-.32, -.32, .32, .25], { t, seed: seed + 4, bands: 3, bandCol: 'rgb(255,230,190)', bandA: .3, rings: 4, ringR: .04, ringCol: 'rgb(255,240,220)', hue: 30, stip: 30, dotR: .015 });
   L.save(); L.globalAlpha = A() * .8; L.fillStyle = '#b0623a'; L.fillRect(-.36, -.38, .72, .1); L.restore();
   if (eyes > .01) { for (const sx of [-1, 1]) { dot(L, sx * .09 + turn * .03, -.08, .055 * eyes, '#fff8ee', 1); dot(L, sx * .09 + turn * .05, -.07, .028 * eyes, '#2a1208', 1); } }
   pop();
@@ -579,6 +592,7 @@ function cottage(o) {
   push(x, y, 0, s, a);
   wash(polyPath([[-.6, 0], [-.6, -.55], [0, -1.0], [.6, -.55], [.6, 0]]), '#3a4a6a', 1, .01, '#141c30', 2 / s);
   wash(polyPath([[-.72, -.5], [0, -1.08], [.72, -.5], [.62, -.44], [0, -.92], [-.62, -.44]]), '#5a4a7a', 1, .01);
+  skin(polyPath([[-.6, 0], [-.6, -.55], [0, -1.0], [.6, -.55], [.6, 0]]), [-.6, -1, .6, 0], { t, seed: 13, sc: .09, lw: .007, scCol: 'rgb(200,190,255)', scA: .3, hue: 260, shim: .8, dots: 6, dotR: .015, dotCol: HONEY });
   wash(polyPath([[.3, -.85], [.42, -.85], [.42, -1.05], [.3, -1.05]]), '#3a3a5a', 1, .005);
   const wn = polyPath([[-.35, -.45], [-.1, -.45], [-.1, -.22], [-.35, -.22]]);
   E.save(); E.globalCompositeOperation = 'lighter'; E.globalAlpha = clamp(A() * .9); E.fillStyle = 'rgb(255,200,120)'; E.fill(wn); E.restore();
@@ -606,6 +620,7 @@ function shrimp(o) {
     const r = .17 * (1 - i / 9);
     const p = new Path2D(); p.ellipse(segs[i][0], segs[i][1], r * 1.1, r, .3, 0, TAU);
     wash(p, i % 2 ? '#f4efe8' : '#d8402e', 1, .005, '#6a1a10', 1 / s);
+    skin(p, [segs[i][0] - r * 1.2, segs[i][1] - r, segs[i][0] + r * 1.2, segs[i][1] + r], { t, seed: i + seed * 10, sc: .07, lw: .008, scCol: i % 2 ? 'rgb(200,60,50)' : 'rgb(255,220,200)', scA: .35, hue: i % 2 ? 10 : 190, shim: 1, dots: 3, dotR: .025, dotCol: i % 2 ? [255, 120, 100] : [140, 240, 255] });
   }
   wash(smoothPath([[.6, .35], [.85, .2], [.9, .5], [.7, .55]], true), '#d8402e', 1, .005);
   // antennae
@@ -620,7 +635,9 @@ function wrasse(o) {
   const wag = Math.sin(t * 6) * .1;
   const p = smoothPath([[.6, 0], [.3, -.2], [-.3, -.17], [-.55, -.05], [-.75, -.22 + wag], [-.7, 0], [-.75, .22 + wag], [-.55, .05], [-.3, .17], [.3, .18]], true);
   wash(p, '#7ab4e8', 1, .01, '#1a3a6a', 1.5 / s);
+  skin(p, [-.75, -.22, .6, .2], { t, seed: 3, sc: .09, lw: .01, scCol: 'rgb(220,240,255)', scA: .35, hue: 200, shim: 1.2, dots: 10, dotR: .02, dotCol: [180, 255, 240], bands: 2, bandCol: 'rgb(255,230,120)', bandA: .3 });
   lline([[.55, 0], [-.6, 0]], '#101830', .9, .07);
+  for (let i = 0; i < 8; i++) edot(.45 - i * .14, 0, .018, [120, 200, 255], .7 * Math.max(0, Math.sin(i * .8 - t * 3)));
   // a tiny cleaning cloth
   wash(smoothPath([[.62, .02], [.85, .15 + Math.sin(t * 3) * .05], [.8, .35], [.6, .2]], true), '#f0e4f8', 1, .005);
   dot(L, .38, -.05, .04, '#0a0a14', 1); glow(.37, -.065, .015, [255, 255, 255], 1);
@@ -643,7 +660,9 @@ function coupe(o) {
 }
 function stool(x, y, s, rot, a = 1) {
   push(x, y, rot, s, a);
-  wash(smoothPath([[-.45, -.1], [.45, -.1], [.4, .05], [-.4, .05]], true), '#e07a52', 1, .01, '#6a2a14', 1.2 / s);
+  const seat = smoothPath([[-.45, -.1], [.45, -.1], [.4, .05], [-.4, .05]], true);
+  wash(seat, '#e07a52', 1, .01, '#6a2a14', 1.2 / s);
+  skin(seat, [-.45, -.12, .45, .06], { t: 0, seed: s, dots: 5, dotR: .02, dotCol: [255, 200, 160], stip: 20, dotR: .015, rings: 2, ringR: .03, ringCol: 'rgb(255,230,200)', hue: 20 });
   lline([[-.3, .05], [-.4, .7]], '#7a5236', 1, .05); lline([[.3, .05], [.4, .7]], '#7a5236', 1, .05); lline([[0, .05], [0, .7]], '#7a5236', 1, .05);
   lline([[-.35, .45], [.35, .45]], '#7a5236', .8, .03);
   glow(0, -.05, .3, CORAL, .15);
