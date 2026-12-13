@@ -87,3 +87,18 @@ line is the tide, gently, absurdly, insistently, moving one stubborn guest towar
 | 259.6 | Seriously. | the colour drains to flat grey; the Moon deadpan |
 | 266.6 | Go home. | Shelly goes into its shell; the window lights; the whale rises through the surface into the stars |
 | 289 | (outro) | the Moon closes its eyes and sets into the sea; goodnight |
+
+## How it was made, and what changed on the way
+
+- Four rounds of stills (about 120 frames), then three full renders.
+- Round 1: the poured letters fell from more than a line above and landed on the row above, so wrapped lines
+  jumbled. They now drop from half a letter height, fading in as they fall, and melt less far.
+- Round 1: the chair tower was too thin to read; the chairs are bigger and the Moon moves up to meet it. The Moon
+  and Shelly overlapped on "Seriously."; the Moon sits higher. The kelp tumbleweed was hidden behind the lyric.
+- Round 2–3: party jellies drifted across the Moon's face; they stay below it now. The door to the universe sat
+  under the Moon; it moved down.
+- Render 1: the floor check found the lyric box (50–1010 px) inside the right 140 px and melting letters under
+  1500 px; the box is now 100–920 px at y 1060. "somewhere else" went from 44 to 54 px.
+- Render 2: the finale's jellies crossed the Moon's face for 20 s; kept below it.
+- The floor's raw-file true peak (−0.8 dBTP) is fixed by finish: the masters peak at −1.4 dB, −13.9 LUFS.
+- The floor also notes blocky near-blacks in the raw render; it comes from the grain over the dark posterized bands.
