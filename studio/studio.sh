@@ -154,7 +154,7 @@ finish) # loudness to -14 LUFS (YouTube's level), an HQ master, a lighter share 
   say "share copy (CRF 23)"
   ffmpeg -loglevel error -y -i "$d/out/$n-HQ.mp4" -c:v libx264 -preset medium -crf 23 -pix_fmt yuv420p -c:a copy -movflags +faststart "$d/out/$n.mp4"
   ffmpeg -nostats -i "$d/out/$n-HQ.mp4" -vn -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
-  (cd "$d" && zip -qr "out/$n-project.zip" *.tsx video.json NOTES.md art data media/fonts media/song.song.json -x '*/__pycache__/*')
+  (cd "$d" && shopt -s nullglob && src=(*.tsx video.json NOTES.md art data render tools media/fonts media/song.song.json) && zip -qr "out/$n-project.zip" $(ls -d "${src[@]}" 2>/dev/null) -x '*/__pycache__/*')
   if [ "${2:-}" != "--keep-raw" ]; then rm -f "$d/out/$RAW"; echo "out/$RAW removed to save space (studio.sh finish <slug> --keep-raw keeps it)"; fi
   ls -lh "$d/out" | grep -v '\.log$'
   ;;

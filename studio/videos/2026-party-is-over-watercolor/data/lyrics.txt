@@ -1,0 +1,56 @@
+[ARRIVAL]
+You have reached the end of your journey.
+Take a moment to appreciate the memories
+you have made this evening.
+And now...
+go home.
+[MIGRATION]
+Like the majestic humpback whale,
+it is time to begin your migration.
+Gather your belongings.
+Locate your companions.
+Find your coat.
+The ocean is vast.
+But this establishment is closing.
+[RELEASE]
+Release your attachment to this location.
+There is nothing more for you here.
+You are free to leave.
+In fact, we encourage it.
+[BREATH]
+Breathe in.
+Breathe out.
+Move toward the exit.
+[LINGER]
+Perhaps you feel there is one more story to tell.
+Perhaps you feel there is one more conversation to have.
+These are natural feelings.
+Have them somewhere else.
+[HABITAT]
+Your bed awaits you.
+Your refrigerator misses you.
+Your houseplants wonder where you have been.
+Return to your natural habitat.
+[CLEANERS]
+Notice the people cleaning around you.
+They, too, dream of returning home.
+Help them fulfill this dream.
+By leaving.
+[NEEDS]
+You do not need another drink.
+You do not need to start a new conversation.
+You do not need to help stack the chairs.
+Unless specifically requested.
+[UNIVERSE]
+The universe is gently guiding you
+toward the door.
+Trust the universe.
+The universe has keys
+and would like to lock up.
+[FORTH]
+Go forth.
+Be well.
+Be elsewhere.
+[CODA]
+Seriously.
+Go home.
