@@ -8,7 +8,8 @@ uniform vec2 uRes; uniform float uTime;
 uniform vec3 uTop, uMid, uDeep;
 uniform float uShaft, uCosmos, uEnergy, uFade, uTextWarp, uWash, uLines;
 uniform vec4 uDoor; uniform vec3 uDoorCol;
-uniform sampler2D uL, uE, uT;
+uniform vec4 uHome; uniform float uWarm, uSurf, uFar, uNear;
+uniform sampler2D uL, uE, uT, uFL, uFE, uNL, uNE;
 in vec2 vUv; out vec4 o;
 
 float h21(vec2 p){ p = fract(p*vec2(233.34, 851.73)); p += dot(p, p+23.45); return fract(p.x*p.y); }
@@ -73,7 +74,8 @@ void main(){
   float s = p.x + p.y*.42;
   float sh = pow(vn(vec2(s*5.5 + t*.03, t*.04)), 3.) * .8 + pow(vn(vec2(s*13. - t*.02, 3.+t*.03)), 4.)*.6;
   sh *= smoothstep(-.55, .55, p.y) * (.6 + .4*fbm3(p*2. + t*.05));
-  col += vec3(.55,.80,.85) * sh * uShaft * .32;
+  vec3 shc = mix(vec3(.55,.80,.85), vec3(1.0,.72,.42), uWarm);
+  col += shc * sh * uShaft * .32;
   // caustic shimmer near the top
   float c = pow(abs(sin(fbm3(p*3.5 + vec2(t*.07,-t*.05))*13.)), 9.) * smoothstep(.05,.5,p.y);
   col += vec3(.6,.85,.9) * c * uShaft * .10;
@@ -102,8 +104,28 @@ void main(){
     col += uDoorCol * uDoor.w * (exp(-d/uDoor.z)*.55 + exp(-d/(uDoor.z*4.))*.25);
   }
 
+  // home light: a warm source that calls (window, porch light, the house above)
+  if (uHome.w > 0.001) {
+    vec2 hp = (uv - uHome.xy)*vec2(asp,1.);
+    float d = length(hp);
+    float flick = .94 + .06*vn(vec2(t*1.3, 4.));
+    col += vec3(1.0,.70,.38) * uHome.w * flick * (exp(-d/uHome.z)*.5 + exp(-d/(uHome.z*5.))*.22);
+    float an = atan(hp.x, -hp.y);
+    float ray = pow(vn(vec2(an*9. + t*.05, t*.07)), 3.) * smoothstep(0., .1, -hp.y) * exp(-d*1.2);
+    col += vec3(1.,.75,.45) * ray * uHome.w * .35;
+  }
   // gentle breathing with the music
   col *= .96 + uEnergy*.06;
+
+  // --- far layer: soft, fogged toward the water colour (aerial perspective) ---
+  vec3 fog = mix(uMid, uTop, .55) * 1.05;
+  vec2 fuv = uv + (vec2(fbm3(uv*vec2(4.,3.)+t*.05), fbm3(uv*vec2(4.,3.)+5.-t*.04))-.5)*.008;
+  vec4 F0 = textureLod(uFL, fuv, 1.2);
+  vec3 frgb = mix(F0.rgb, fog*F0.a, .55);
+  col = col*(1. - F0.a*.78*uFar) + frgb*.78*uFar;
+  vec3 FE0 = textureLod(uFE, fuv, .8).rgb, FE1 = textureLod(uFE, fuv, 2.5).rgb, FE2 = textureLod(uFE, fuv, 4.).rgb;
+  col += (FE0*.55 + FE1*.6 + FE2*.6) * mix(vec3(1.), fog*2.2, .25) * uFar;
+  vec3 colBehind = col;
 
   // --- creature layer (watercolor bodies) ---
   vec2 wob = (vec2(vn(uv*vec2(70.,40.)+t*.25), vn(uv*vec2(70.,40.)+17.-t*.22))-.5)*.0022;
@@ -129,6 +151,28 @@ void main(){
   vec3 em = E0*.95 + E1*.55 + E2*.65 + E3*.6;
   col += em;
 
+  // --- the surface (end): night sky above a wavy waterline ---
+  if (uSurf < 1.1) {
+    float wl = uSurf + .006*sin(uv.x*28. + t*1.3) + .004*sin(uv.x*61. - t*2.1) + .003*fbm3(vec2(uv.x*9., t*.4));
+    float above = smoothstep(wl-.002, wl+.002, uv.y);
+    vec3 sky = mix(vec3(.06,.08,.18), vec3(.015,.02,.06), smoothstep(wl, 1., uv.y));
+    vec2 gp = p*90.; vec2 gi = floor(gp); float hs = h21(gi+17.);
+    float st = step(.987, hs) * smoothstep(.2, 0., length(fract(gp)-.5)) * (.6+.4*sin(t*(.7+hs)+hs*50.));
+    sky += vec3(1.,.95,.85)*st*.8;
+    sky += vec3(.9,.92,1.)*(exp(-length((uv-vec2(.2,.93))*vec2(asp,1.))/.025)*.6 + exp(-length((uv-vec2(.2,.93))*vec2(asp,1.))/.15)*.12);
+    col = mix(col, sky*(1.-Lc.a) + lrgb + em, above);
+    float under = smoothstep(wl-.09, wl, uv.y) * (1.-above);
+    float rip = pow(abs(sin(fbm3(vec2(uv.x*14., uv.y*40.) + vec2(t*.3, 0.))*12.)), 8.);
+    col += (vec3(.30,.48,.55) + vec3(.5,.32,.12)*uWarm) * under * (.15 + .45*rip);
+    col += vec3(.85,.95,1.) * smoothstep(.004, 0., abs(uv.y - wl)) * .35;
+  }
+
+  // --- near layer: out of focus, in front of everything ---
+  vec4 N0 = textureLod(uNL, uv, 2.6);
+  col = col*(1. - N0.a*.9*uNear) + N0.rgb*.9*uNear;
+  vec3 NE0 = textureLod(uNE, uv, 1.8).rgb, NE1 = textureLod(uNE, uv, 3.5).rgb;
+  col += (NE0*.7 + NE1*.8) * uNear;
+
   // --- liquid text ---
   vec2 tw = (vec2(fbm3(uv*vec2(9.,5.)+vec2(t*.22,0.)), fbm3(uv*vec2(9.,5.)+vec2(3.,t*.19)))-.5);
   vec2 tw2 = vec2(sin(uv.y*38. + t*1.1), cos(uv.x*21. + t*.8))*.0012;
@@ -147,7 +191,7 @@ void main(){
   col *= paper;
   // soft deckle vignette
   vec2 vv = uv-.5;
-  float vig = smoothstep(.95, .25, length(vv*vec2(1.,1.15)) + (fbm3(uv*5.)-.5)*.18);
+  float vig = smoothstep(.98, .3, length(vv*vec2(1.25,.95)) + (fbm3(uv*5.)-.5)*.18);
   col *= mix(.55, 1., vig);
   // grain
   col += (h21(uv*uRes + fract(t)*91.)-.5)*.018;

@@ -68,11 +68,11 @@ const SHAPES = {};
 function samplePolys(polys, n) {
   // polys: array of polylines; returns n points spread along them by length
   const segs = []; let tot = 0;
-  polys.forEach(pl => { for (let i = 0; i < pl.length - 1; i++) { const l = Math.hypot(pl[i + 1][0] - pl[i][0], pl[i + 1][1] - pl[i][1]); segs.push([pl[i], pl[i + 1], l]); tot += l; } });
+  polys.forEach((pl, pi) => { for (let i = 0; i < pl.length - 1; i++) { const l = Math.hypot(pl[i + 1][0] - pl[i][0], pl[i + 1][1] - pl[i][1]); segs.push([pl[i], pl[i + 1], l, pi]); tot += l; } });
   const out = [];
   for (let k = 0; k < n; k++) {
     let d = (k + .5) / n * tot;
-    for (const [a, b, l] of segs) { if (d <= l) { const u = d / l; out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); break; } d -= l; }
+    for (const [a, b, l, pi] of segs) { if (d <= l) { const u = d / l; out.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, pi]); break; } d -= l; }
     if (out.length <= k) out.push(segs[segs.length - 1][1]);
   }
   // shuffle deterministically so each particle travels a different way
@@ -84,6 +84,7 @@ function shape(name, n) {
   let polys;
   if (name === 'house') polys = [[[-1, .9], [-1, -.1], [0, -1], [1, -.1], [1, .9], [-1, .9]], [[-.62, .05], [-.2, .05], [-.2, .42], [-.62, .42], [-.62, .05]], [[.2, .9], [.2, .3], [.55, .3], [.55, .9]], [[.5, -.6], [.5, -.95], [.72, -.95], [.72, -.38]]];
   if (name === 'arrow') polys = [[[-1, .25], [.6, -.05]], [[.25, -.45], [.7, -.06], [.32, .32]], [[-1, .15], [-.85, .2], [-1, .3]]];
+  if (name === 'arrowUp') polys = [[[-.25, 1], [.05, -.6]], [[.45, -.25], [.06, -.7], [-.32, -.32]], [[-.15, 1], [-.2, .85], [-.3, 1]]];
   if (name === 'heart') { const pl = []; for (let i = 0; i <= 60; i++) { const a = i / 60 * TAU; pl.push([.9 * Math.pow(Math.sin(a), 3), -(.75 * Math.cos(a) - .3 * Math.cos(2 * a) - .12 * Math.cos(3 * a) - .05 * Math.cos(4 * a))]); } polys = [pl]; }
   return (SHAPES[key] = samplePolys(polys, n));
 }
@@ -102,8 +103,11 @@ function swarm(t, a, keys, n = 170, seed = 3, center = tt => [960, 520]) {
     const from = pos(Kp === K ? K : Kp), to = pos(K);
     const p = k0 === 0 && t < K[0] ? free : [lerp(from[0], to[0], u) + Math.sin(u * PI) * (r3 - .5) * 160, lerp(from[1], to[1], u) + Math.sin(u * PI) * (r1 - .5) * 160];
     const tw = .55 + .45 * Math.sin(t * (1.2 + r3) + i);
-    const col = i % 7 === 0 ? [255, 200, 120] : i % 3 === 0 ? [120, 200, 255] : [90, 160, 255];
-    edot(p[0], p[1], 2.6 + 1.8 * r3, col, a * tw);
+    let col = i % 7 === 0 ? [255, 200, 120] : i % 3 === 0 ? [120, 200, 255] : [90, 160, 255];
+    // the house's window and door are lit warm, like a home at night
+    const tp = K[1] === 'house' ? shape('house', n)[i] : null, wm = tp && tp[2] >= 1 ? clamp(u) : 0;
+    if (wm > 0) col = col.map((v, k) => lerp(v, WARM[k], wm));
+    edot(p[0], p[1], (2.6 + 1.8 * r3) * (1 + wm * .6) * 1.25, col, a * Math.max(tw, wm));
     if (i % 4 === 0) { push(p[0], p[1], r1 * TAU + t * .3, 7, a * .55); const sq = new Path2D(); sq.ellipse(0, 0, 1, .4, 0, 0, TAU); L.save(); L.globalAlpha = clamp(A() * .5); L.fillStyle = '#1a2850'; L.fill(sq); L.restore(); pop(); }
   }
 }
