@@ -238,64 +238,6 @@ const GLYPHS = {
   note(r) { E.globalAlpha = clamp(A() * .85); E.fillStyle = 'rgb(220,240,255)'; E.beginPath(); E.ellipse(-r * .1, r * .2, r * .14, r * .1, -.4, 0, TAU); E.fill(); E.fillRect(r * .02, -r * .35, r * .06, r * .55); },
 };
 
-// ======================= THE USHER (me: a small coral-glow starburst creature) =======================
-function usher(o) {
-  const { x, y, s, t, a = 1, look = [0, 0], keys = 0, lantern = 0, brow = 0, dim = 1, blinkSeed = 0, wave = 0, smile = .5 } = o;
-  if (a <= .003) return;
-  push(x, y, Math.sin(t * .6) * .08, s, a);
-  const nR = 11;
-  // rays
-  for (let i = 0; i < nR; i++) {
-    const an = -PI / 2 + i / nR * TAU + Math.sin(t * .5 + i) * .05;
-    let ln = 1.05 + .22 * Math.sin(t * 1.3 + i * 1.9) + .1 * hash1(i);
-    if (wave > 0 && i === 2) ln += .35 * wave * (.5 + .5 * Math.sin(t * 6));
-    const wdt = .22;
-    const ca = Math.cos(an), sa = Math.sin(an), cx = -sa, cy = ca;
-    const p = new Path2D();
-    p.moveTo(ca * .3 + cx * wdt, sa * .3 + cy * wdt);
-    p.quadraticCurveTo(ca * (ln * .7) + cx * wdt * .9, sa * (ln * .7) + cy * wdt * .9, ca * ln, sa * ln);
-    p.quadraticCurveTo(ca * (ln * .7) - cx * wdt * .9, sa * (ln * .7) - cy * wdt * .9, ca * .3 - cx * wdt, sa * .3 - cy * wdt);
-    p.closePath();
-    wash(p, '#d9774f', 1, .015, '#7a2f1d', 1.6 / s);
-    glow(ca * ln * .92, sa * ln * .92, .14, [255, 170, 110], .55 * dim);
-  }
-  const core = new Path2D(); core.arc(0, 0, .52, 0, TAU);
-  const g = L.createRadialGradient(-.15, -.18, .05, 0, 0, .6); g.addColorStop(0, '#ffc59a'); g.addColorStop(1, '#de7a52');
-  wash(core, g, 1, .01, '#8a3a22', 1.6 / s);
-  glow(0, 0, 1.9, [255, 150, 90], .38 * dim);
-  glow(0, 0, .6, [255, 200, 150], .35 * dim);
-  // face
-  const bl = (() => { const ph = (t * .31 + blinkSeed) % 1; return ph < .03 ? .12 : 1; })();
-  const ex = .17, lx = look[0] * .07, ly = look[1] * .06;
-  for (const sx of [-1, 1]) { L.save(); L.globalAlpha = A(); L.fillStyle = '#2a1008'; L.beginPath(); L.ellipse(sx * ex + lx, -.05 + ly, .055, .085 * bl, 0, 0, TAU); L.fill(); L.restore(); if (bl > .5) glow(sx * ex + lx + .015, -.08 + ly, .025, [255, 255, 255], .9); }
-  // brows (one raised for "Seriously.")
-  if (brow > 0.01) {
-    lline([[-ex - .08, -.2 - brow * .03], [-ex + .07, -.19 - brow * .02]], '#5a1f0f', brow, .035);
-    lline([[ex - .07, -.19 - brow * .1], [ex + .08, -.24 - brow * .16]], '#5a1f0f', brow, .035);
-  }
-  // mouth
-  const mp = new Path2D(); mp.moveTo(-.09, .14); mp.quadraticCurveTo(0, .14 + .09 * smile, .09, .14);
-  L.save(); L.globalAlpha = A(); L.strokeStyle = '#5a1f0f'; L.lineWidth = .03; L.lineCap = 'round'; L.stroke(mp); L.restore();
-  // keys
-  if (keys > .01) {
-    push(.8, .9, Math.sin(t * 1.4) * .35, 1, keys);
-    L.save(); L.globalAlpha = A(); L.strokeStyle = '#e8c070'; L.lineWidth = .05; L.beginPath(); L.arc(0, 0, .2, 0, TAU); L.stroke(); L.restore();
-    for (let k = 0; k < 3; k++) {
-      push(0, .18, (k - 1) * .45 + Math.sin(t * 2.1 + k) * .15, 1, 1);
-      const kp = new Path2D(); kp.arc(0, .12, .08, 0, TAU); kp.rect(-.02, .18, .04, .38); kp.rect(.02, .42, .08, .04); kp.rect(.02, .5, .06, .04);
-      wash(kp, '#f0cf80', 1, .005, '#8a6020', 1 / s); glow(0, .3, .25, GOLD, .25);
-      pop();
-    }
-    pop();
-  }
-  if (lantern > .01) {
-    const lx = -1.1, ly = -1.2 + Math.sin(t * 1.1) * .05;
-    lline([[-.35, -.35], [-.8, -1.2], [lx, ly]], '#9a4a2a', lantern, .05);
-    glow(lx, ly, 1.0, [255, 210, 140], .45 * lantern * dim); glow(lx, ly, .18, [255, 250, 220], lantern * dim);
-  }
-  pop();
-}
-
 // ======================= COAT (swimming like a ray) =======================
 function coat(o) {
   const { x, y, s, t, a = 1, flap = 1, rot = 0 } = o;
