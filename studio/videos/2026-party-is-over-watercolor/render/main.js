@@ -79,12 +79,15 @@ function applyCam(c, sc, t, depth, cw, ch) {
   c.translate(-540 + fn1(t * .03, 79) * 20 * k * depth, -960 + fn1(t * .025, 80) * 26 * k * depth);
   c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
 }
+// CUT is set by a teaser (tools/teaser.js): {lines: [lo, hi] song seconds whose lyric lines may show, fade, card}
+let CUT = null;
 function renderAt(t) {
   CALM = env(t, 259, 400, 3, 1);
   for (const [name, depth] of [['mid', 1], ['far', .4], ['near', 1.8]]) { const [cl, ce, sc] = LAYERS[name]; for (const c of [cl, ce]) applyCam(c, sc, t, depth, c.canvas.width, c.canvas.height); }
   AS.length = 1; HOMEL = []; SURF = null;
   drawScenes(t);
   const warp = drawText(t);
+  if (CUT && CUT.card) drawCard(CUT.card);
   upload(0, Lc); upload(1, Ec); upload(2, Tc); upload(3, FLc); upload(4, FEc); upload(5, NLc); upload(6, NEc);
   const p = keyed(PAL, t).map(v => v / 255);
   gl.viewport(0, 0, W, H);
@@ -94,7 +97,7 @@ function renderAt(t) {
   gl.uniform1f(U.uWash, keyed(WASH, t)); gl.uniform1f(U.uLines, keyed(LINES_K, t)); gl.uniform1f(U.uWarm, keyed(WARMK, t));
   gl.uniform1f(U.uFar, 1); gl.uniform1f(U.uNear, 1);
   const fade = Math.min(ease(t / 3.5), 1 - ease((t - 289) / 8.5));
-  gl.uniform1f(U.uFade, fade); gl.uniform1f(U.uTextWarp, warp);
+  gl.uniform1f(U.uFade, CUT && CUT.fade != null ? CUT.fade : fade); gl.uniform1f(U.uTextWarp, warp);
   HOMEL.sort((a, b) => b[3] - a[3]);
   const h0 = HOMEL[0] || [0, 0, .1, 0], h1 = HOMEL[1] || [0, 0, .1, 0];
   gl.uniform4fv(U.uHome, h0); gl.uniform4fv(U.uDoor, h1); gl.uniform3f(U.uDoorCol, 1.0, .74, .45);
@@ -107,5 +110,5 @@ window.setup = async (data) => {
   buildLines(data.words.words); initGL();
   return LINES.length;
 };
-window.frameJPEG = (t, q = .93) => { renderAt(t); return document.getElementById('gl').toDataURL('image/jpeg', q); };
+window.frameJPEG = (t, q = .93, cut = null) => { CUT = cut; renderAt(t); return document.getElementById('gl').toDataURL('image/jpeg', q); };
 window.framePNG = (t) => { renderAt(t); return document.getElementById('gl').toDataURL('image/png'); };

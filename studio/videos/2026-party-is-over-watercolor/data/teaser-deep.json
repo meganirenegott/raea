@@ -1,0 +1,10 @@
+{
+  "about": "Teaser 'deep': the strange, vast sea. The town-whale migration as the hook, 'The ocean is vast.' over the deep cast, then the star whale and galaxy on 'Trust the universe.' with the title. Same format as teaser-home.json.",
+  "end": 15.0, "xf": 0.4, "fade_in": 0.6, "fade_out": 0.9,
+  "card": {"at": 12.0, "y": 1520, "title": "The Party Is Over", "sub": "a watercolor music video"},
+  "shots": [
+    {"name": "migration", "at": 0.0, "vis": 43.3},
+    {"name": "ocean is vast", "at": 7.8, "vis": 65.6},
+    {"name": "universe", "at": 11.0, "vis": 227.3}
+  ]
+}
