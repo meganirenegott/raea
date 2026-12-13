@@ -244,7 +244,7 @@ export function Plate({ x, y, fig, latin, o = 1, w = 900, color = CREAM, accent 
   if (o <= 0.01) return null;
   return (
     <div style={{ position: "absolute", left: align === "center" ? x - w / 2 : x, top: y, width: w, textAlign: align, opacity: o }}>
-      <div style={{ fontFamily: DISPLAY, fontSize: size, letterSpacing: 3, color: accent, textShadow: "0 0 14px rgba(0,0,0,0.9), 0 0 4px rgba(0,0,0,0.9)" }}>{fig}</div>
+      <div style={{ fontFamily: DISPLAY, fontSize: size, letterSpacing: 3, color: accent, textShadow: "0 0 14px rgba(0,0,0,0.9), 0 0 4px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,1)" }}>{fig}</div>
       {latin && <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 600, fontSize: size * 1.05, color, lineHeight: 1.1, textShadow: "0 0 14px rgba(0,0,0,0.9), 0 0 4px rgba(0,0,0,0.9)" }}>{latin}</div>}
     </div>
   );

@@ -519,7 +519,7 @@ const NewConvo: SceneFn = ({ t }) => {
   );
 };
 const Chairs: SceneFn = ({ t }) => {
-  const n = 1 + Math.floor(ramp(t, S(L.chairs) + 0.2, 214) * 15);
+  const n = 1 + Math.floor(ramp(t, S(L.chairs) + 0.2, S(L.unless) - 0.2) * 15);
   const wob = Math.sin(t * 2.2) * (n / 15);
   return (
     <>
@@ -528,7 +528,7 @@ const Chairs: SceneFn = ({ t }) => {
         return <Chair key={i} x={540 + Math.sin(i * 0.5) * 40 * (i / 15) + wob * i * 3} y={1080 - h} s={1.0} rot={Math.sin(i * 0.5) * 10 + wob * 3} />;
       })}
       <Shrimp x={850} y={1060} s={0.9} t={t} tool="none" dir={-1} seed={5} />
-      <Plate x={250} y={600} w={360} fig="FIG. 27" latin="Cathedra infinita" o={env(t, WT(L.chairs, 8) + 0.3, 214, 0.5, 0.4)} />
+      <Plate x={250} y={600} w={360} fig="FIG. 27" latin="Cathedra infinita" o={env(t, WT(L.chairs, 8) + 0.3, S(L.unless), 0.5, 0.4)} />
       <Snow t={t} n={30} />
     </>
   );

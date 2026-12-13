@@ -86,22 +86,41 @@ for i in range(1, len(out)):
         print(f'warning: line {i - 1} "{out[i - 1]["text"]}" runs past the start of line {i}: check both', file=sys.stderr)
     if out[i]["start"] <= out[i - 1]["start"]:
         print(f'warning: line {i} "{out[i]["text"]}" starts before the line above it: add an override', file=sys.stderr)
-# ASR can stamp a lone word (a one-word line) at the start of its listening window, a second or more early, where no
-# line-internal spacing gives it away. With the separated vocals beside words.json, flag a line that starts in silence.
-voc = os.path.join(os.path.dirname(words_path), "vocals.wav")
-if os.path.exists(voc):
+# ASR can stamp a word that follows a pause at the start of its listening window or of the pause, a second or more off,
+# and a hand override can be off too. With the separated vocals beside words.json, flag a line that starts where nobody
+# speaks: no frame in the 0.7 s after its start where the voice band of the vocals stands above the music's.
+voc, mix = (os.path.join(os.path.dirname(words_path), f) for f in ("vocals.wav", "song44.wav"))
+if os.path.exists(voc) and os.path.exists(mix):
     import wave
     import numpy as np
-    w = wave.open(voc)
-    sr, ch = w.getframerate(), w.getnchannels()
-    x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, ch).astype(np.float32) / 32768
-    db = lambda a: 20 * np.log10(np.sqrt(np.mean(x[max(0, int(a * sr)):int((a + 0.05) * sr)] ** 2)) + 1e-9)
+
+    def mono(path):
+        w = wave.open(path)
+        x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).mean(1) / 32768
+        return x.astype(np.float32), w.getframerate()
+
+    v, sr = mono(voc)
+    m = mono(mix)[0][: len(v)]
+    m = m - v[: len(m)]
+
+    def band(x, t):  # speech-band energy (dB) of a 0.1 s frame
+        f = x[max(0, int(t * sr)): int((t + 0.1) * sr)]
+        if len(f) < 16:
+            return -120.0
+        spec = np.abs(np.fft.rfft(f * np.hanning(len(f)))) ** 2
+        fr = np.fft.rfftfreq(len(f), 1 / sr)
+        return 10 * np.log10(spec[(fr > 300) & (fr < 3400)].sum() + 1e-12)
+
+    voiced = lambda t: band(v, t) > max(15.0, band(m, t) - 3)
     for i, l in enumerate(out):
         s0 = l["start"]
-        if all(db(s0 + d) < -50 for d in np.arange(-0.1, 0.6, 0.05)):
-            on = next((s0 + d for d in np.arange(0.6, 3.0, 0.05) if db(s0 + d) > -42), None)
-            if on is not None:
-                print(f'warning: line {i} "{l["text"]}" starts at {s0:.2f} in silence; the vocals come in at {on:.2f}: check its override', file=sys.stderr)
+        if not any(voiced(s0 + d) for d in np.arange(0, 0.7, 0.1)):
+            on = next((s0 + d for d in np.arange(0.7, 3.0, 0.1) if voiced(s0 + d)), None)
+            before = next((s0 - d for d in np.arange(0.1, 2.5, 0.1) if voiced(s0 - d)), None)
+            where = f"the voice comes in at {on:.2f}" if on is not None else "no voice for 3 s"
+            if before is not None and (on is None or s0 - before < on - s0):
+                where = f"the voice is already going at {before:.2f}"
+            print(f'warning: line {i} "{l["text"]}" starts at {s0:.2f} where nobody speaks; {where}: check its override', file=sys.stderr)
 for i, l in enumerate(out):
     nxt = out[i + 1]["start"] if i + 1 < len(out) else duration
     l["sungEnd"] = round(min(nxt, l["words"][-1]["t"] + 0.45), 2)

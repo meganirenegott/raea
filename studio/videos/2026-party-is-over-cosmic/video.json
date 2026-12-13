@@ -1,0 +1,20 @@
+{
+  "slug": "2026-party-is-over-cosmic",
+  "title": "The Party Is Over (Cosmic Tide)",
+  "drive_name": "party-is-over-cosmic",
+  "subtitle": "The tide comes in for you",
+  "song": "The Party Is Over (spoken-word whale meditation)",
+  "style": "cosmic ocean dreamscape + retro aquatic psychedelia: posterized 70s liquid ground, flat poster characters, liquid typography; the Moon (Claude) narrates",
+  "format": "1080x1920 (9:16), 30 fps",
+  "composition": "edit.tsx",
+  "art": "art/gen2.py",
+  "status": "final",
+  "drive": {
+    "folder": null,
+    "files": {}
+  },
+  "youtube": {
+    "status": "not uploaded",
+    "url": null
+  }
+}
