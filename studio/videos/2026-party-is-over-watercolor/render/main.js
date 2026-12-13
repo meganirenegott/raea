@@ -20,6 +20,15 @@ const SHAFT = [[0, .12], [30, .2], [42, .7], [66, .85], [80, .45], [104, .35], [
 const COSMOS = [[0, 0], [216, 0], [226, 1], [256, 1], [268, .45], [298, .3]];
 const WASH = [[0, .8], [100, 1], [298, 1]];
 const LINES_K = [[0, .6], [40, 1], [216, 1], [226, .5], [262, .8], [298, .5]];
+// camera: [t, zoom, panX, panY, rotation]; the painted layers move, the wash behind stays (parallax)
+const CAM = [[0, 1.18, 0, 40, 0], [26, 1.0, 0, 0, 0], [31.5, 1.0, 0, 0, 0], [34, 1.14, 0, -10, -.02], [40, 1.0, 0, 0, 0],
+  [46, 1.2, -140, 20, .02], [55, 1.05, 0, 60, 0], [60, 1.12, 100, 120, -.015], [66, 1.28, 0, 120, 0], [73, .96, 0, 0, 0],
+  [82, 1.08, 0, 60, .015], [94, 1.0, 0, -40, -.02], [104, 1.0, 0, 0, 0], [108.5, 1.16, 0, -20, .035], [112.5, .97, 0, 0, -.035], [117, 1.08, 200, 40, 0],
+  [121, 1.16, -200, 20, 0], [132, 1.06, 150, -60, .02], [142, 1.0, 0, 0, 0], [160, 1.08, 0, 0, 0], [165, 1.15, -60, 120, 0], [178, 1.04, 200, 60, 0],
+  [184, 1.2, 0, 0, -.03], [196, 1.0, 0, 0, .04], [199, 1.12, -260, 40, 0], [207, 1.02, 0, 0, 0], [212, 1.18, 300, 60, .03], [219, 1.0, 0, 0, 0],
+  [222, 1.0, 0, 0, 0], [240, 1.12, 0, -20, .14], [243, 1.0, 0, 0, 0], [255.5, 1.45, 420, 200, 0], [258.5, 1.0, 0, 0, 0],
+  [260, 1.06, 0, 0, 0], [266, 1.0, 0, 0, 0], [270, 1.12, 300, 120, 0], [290, 1.22, 420, 240, 0]];
+const CAMK = CAM.map(([t, ...v]) => [t, v]);
 let DATA = null;
 function ENV(t) { return DATA ? (DATA.env.rms[Math.min(DATA.env.rms.length - 1, Math.max(0, Math.round(t * 30)))] || 0) : 0; }
 function doorUniform(t) {
@@ -28,7 +37,7 @@ function doorUniform(t) {
   const k = Math.max(env(t, 114, 122, 2, 2), env(t, 176, 186, 2, 2));
   if (t > 113 && t < 123) return [1600 / 1920, 1 - 580 / 1080, .12, .5 * k];
   if (t > 175 && t < 187) return [1600 / 1920, 1 - 720 / 1080, .13, .5 * k];
-  if (t > 220 && t < 296) { const i = env(t, 220.5, 296, 3, 6) * (1 - .75 * ease((t - 272.5) / 5)) * (1 - env(t, 257, 271.5, 2, 3)); return [1500 / 1920, 1 - 760 / 1080, .14, .38 * i]; }
+  if (t > 220 && t < 296) { const i = env(t, 220.5, 296, 3, 6) * (1 - .75 * ease((t - 272.5) / 5)); return [1500 / 1920, 1 - 760 / 1080, .14, .38 * i]; }
   return [0, 0, .1, 0];
 }
 
@@ -51,7 +60,7 @@ function initGL() {
 function upload(i, canvas) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, texs[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas); gl.generateMipmap(gl.TEXTURE_2D); }
 
 function renderAt(t) {
-  for (const c of [L, E]) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.setTransform(SC, 0, 0, SC, 0, 0); c.translate(960, 540); const cz = 1.02 + .025 * fn1(t * .02, 77); c.scale(cz, cz); c.rotate(fn1(t * .015, 78) * .012); c.translate(-960 + fn1(t * .03, 79) * 22, -540 + fn1(t * .025, 80) * 14); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
+  for (const c of [L, E]) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.setTransform(SC, 0, 0, SC, 0, 0); const ck = keyed(CAMK, t); c.translate(960, 540); c.scale(ck[0], ck[0]); c.rotate(ck[3]); c.translate(-ck[1], -ck[2]); const cz = 1.02 + .025 * fn1(t * .02, 77); c.scale(cz, cz); c.rotate(fn1(t * .015, 78) * .012); c.translate(-960 + fn1(t * .03, 79) * 22, -540 + fn1(t * .025, 80) * 14); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }
   AS.length = 1;
   drawScenes(t);
   const warp = drawText(t);

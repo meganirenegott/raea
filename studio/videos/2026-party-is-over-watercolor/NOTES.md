@@ -7,7 +7,7 @@ this is a new video with a new cast and a new look.
 ## The idea: a watercolor migration home
 The whole sea is the venue, painted. The humpback is the example everyone is asked to follow; everyone else
 is a guest who has stayed too long. Each spoken line gets its own small, literal-but-surreal picture, and the
-film drifts from the deep (memories, a giant eye) through a reef that closes like a bar, into the cosmos, and
+film drifts from the deep (memories, a house built of light) through a reef that closes like a bar, into the cosmos, and
 back to a single door that closes.
 
 **Motion rule:** high motion density, low motion intensity. Everything breathes, drifts and sways; no
@@ -25,24 +25,35 @@ flashing, no beat-slamming. The song's loudness only nudges the wash's brightnes
 - **Palette arc:** deep indigo → teal with light shafts → blue-violet (breath) → teal (story) → warm teal
   (home) → sea green (cleaners, whale solo) → indigo (the bar closing) → cosmic violet → dark water.
 
-## Cast
-- The humpback (ornamental flank spirals, photophore spots), a migration line, a mother and calf in the solo,
-  a constellation whale in the universe.
-- Hermit crab with belongings stacked on its shell (pearl, teacup, lantern, sock); two seahorses who find
-  each other; a trench coat that swims like a manta ray and settles onto an octopus.
-- A giant clam and anemones that close up for the night; jellyfish lamps that go out one by one.
-- A sea star that lets go of its rock arm by arm; manta rays that are free to leave.
-- A friendly anglerfish with one more story (bubbles with tiny pictures in them).
-- A floating bed with a jellyfish pillow, a refrigerator that misses you, potted plants with eyes, a cottage
-  whose chimney breathes bubbles.
-- Cleaner shrimp with brooms and a wrasse with a duster, dreaming of houses.
-- A crab stacking bar stools who freezes at "unless specifically requested".
-- Siphonophores, comb jellies and small drifting jellies throughout.
+## Cast (second pass: stranger, more bioluminescent, more painted)
+Every body gets a painterly skin (`skin()` in `render/creatures2.js`): overlapping scales with a travelling
+iridescent shimmer, ocelli (painted rings with glowing cores), photophore dots lit by slow waves, stippling,
+wavy painted bands. Even the whale has scales.
+- The humpback carries a whole town on its back: kelp, little lit houses, a lighthouse with a turning beam.
+  A migration line of whales each carries a lantern. The calf follows in the solo.
+- A painted ocean sunfish drifts through the opening dark; the party's disco ball was a radiolarian.
+- Firefly squid: a swarm of light that builds shapes: a house at the first "go home.", a heart in the whale
+  solo, an arrow at the door at "Seriously.", the house again at "Go home." that shrinks and floats through
+  the door.
+- The coat swims like a manta ray, then the octopus actually puts it on: arms through the sleeves, buttons
+  done up one by one, a hat lands and is tipped, and it strolls off on its remaining arms (and wears it in the
+  procession).
+- Hermit crab with belongings stacked on its patterned shell; seahorses who find each other.
+- Nudibranchs (frilly glowing cerata, polka dots), a vampire squid whose cloak opens like an umbrella, two
+  barreleyes with transparent heads swivelling their green tube eyes during "one more conversation", a
+  dragonfish with a lit barbel, radiolarians, sea angels, siphonophores, comb jellies.
+- Clam and anemones close; the jellyfish lamps go out and then float up and away like released lanterns.
+- The sea star lets go of its rock and turns into a star.
+- Bed, refrigerator, potted plants with eyes, cottage; cleaner shrimp and wrasse; a crab whose stool stack
+  spirals eight high.
 
 ## No narrator
 There is no narrator or host character: the voice stays off-screen, and the sea itself answers each line
-(currents carry things away, doors open on their own, lamps go out). The whale's giant eye opens at the
-first "go home." and comes back as the bookend: a skeptical brow fold at "Seriously.", then it closes.
+(currents carry things away, doors open on their own, lamps go out). The firefly-squid house is the bookend.
+
+**Camera:** keyframed moves on the painted layers (`CAM` in `render/main.js`) over a wash that stays put, so
+everything has parallax: push-ins on the whale, a pull-out at "The ocean is vast", a sway with the breath, a
+slow roll through the universe, a push into the door at the end of the procession.
 
 ## Running state
 - Jellyfish lamps: lit at the reef bar, out one by one at "this establishment is closing", and again in the
@@ -53,8 +64,8 @@ first "go home." and comes back as the bookend: a skeptical brow fold at "Seriou
 ## Scenes (times from data/lyrics.json)
 | section | time | scene |
 |---|---|---|
-| ARRIVAL | 0–43 | Deep water, siphonophores; memory bubbles (string lights, a toast, a note) pop at "And now…"; the dark was a whale: a giant eye opens at "go home." |
-| MIGRATION | 40–68 | The majestic humpback glides past; a migration line of whales; hermit crab gathers belongings; seahorses find each other; the coat swims onto an octopus |
+| ARRIVAL | 0–43 | Deep water, a painted sunfish, a radiolarian disco ball; memory bubbles pop at "And now…"; firefly squid build a house at "go home." |
+| MIGRATION | 40–68 | The humpback glides past carrying its town; whales with lanterns migrate; hermit crab gathers belongings; seahorses find each other; the coat swims in and the octopus puts it on |
 | CLOSING | 64–84 | The ocean is vast (huge space, tiny distant whale); jellyfish lamps go out, anemones retract, the giant clam closes |
 | RELEASE | 80–106 | A sea star lets go and drifts up; jellies untether; manta rays leave; a lanternfish school streams out after them |
 | BREATH | 104–122 | A giant jelly breathes in and out with ripples; a path of plankton lights to a distant door |
@@ -65,7 +76,7 @@ first "go home." and comes back as the bookend: a skeptical brow fold at "Seriou
 | NEEDS | 197–220 | The drink slides away, a conversation doesn't start, the stool stack; the crab freezes |
 | UNIVERSE | 217–244 | The sea becomes space: constellation whale, a door of light, a keyring of stars |
 | FORTH | 241–260 | The procession: every creature swims into the light; "Be elsewhere" scatters into motes |
-| CODA | 256–298 | The giant eye returns: "Seriously." one brow fold raised; "Go home." it closes; the door's sign flips to closed, the door shuts, the last lamp goes out, a last whale dives, fade to dark |
+| CODA | 256–298 | "Seriously." the swarm becomes an arrow at the door; "Go home." it becomes the house and floats through the door; the sign flips to closed, the door shuts, the last lamp goes out, the town-whale dives with its lights going off, fade to dark |
 
 ## How to make it
 - Lyric timing: ElevenLabs speech-to-text word timestamps (`data/words.json`), mapped onto `data/lyrics.txt`
