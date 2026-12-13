@@ -51,6 +51,8 @@ function whale(o) {
   // far fin behind body (darker)
   wash(fin, '#9fb9da', 1, .003, '#25406f', 2 / len);
   wash(body, gb, 1, .004, '#080d28', 2.6 / len);
+  skin(body, [-.52, -.1, .42, .13], { t, seed: ph * 7, sc: .026, scCol: 'rgb(150,190,240)', scA: .16, hue: 190, shim: .7 * spot, stip: 140, dotR: .006, rings: 9, ringR: .009, ringCol: 'rgb(200,225,255)', iri: .7 * spot, bands: 3, bandCol: 'rgb(180,210,255)', bandA: .07 });
+  skin(flPath, [.3, -.2, .6, .2], { t, seed: 3, dots: 12, dotR: .006, dotCol: CYAN, sc: .03, scA: .2, scCol: 'rgb(150,190,240)' });
   // throat grooves
   for (let k = 0; k < 6; k++) {
     const pts = []; const kk = .45 + k * .09;
@@ -117,14 +119,15 @@ function jelly(o) {
   const g = L.createRadialGradient(0, -bh * .5, r * .05, 0, -bh * .2, r * 1.1);
   g.addColorStop(0, hsla(hue, 70, 82, .55)); g.addColorStop(.6, hsla(hue, 60, 60, .28)); g.addColorStop(1, hsla(hue + 20, 60, 45, .15));
   wash(bell, g, 1, r * .02, hsla(hue, 50, 35, .8), 2);
-  E.save(); E.globalCompositeOperation = 'lighter'; E.globalAlpha = clamp(A() * .16 * bright); E.fillStyle = rgba(col, 1); E.fill(bell); E.globalAlpha = clamp(A() * .55 * bright); E.strokeStyle = rgba(col, 1); E.lineWidth = 1.5; E.stroke(bell); E.restore();
+  skin(bell, [-r, -r, r, r * .15], { t, seed, dots: 16, dotR: r * .035, dotCol: col2, rings: 4, ringR: r * .09, ringCol: hsla(hue + 60, 90, 85, 1), hue, iri: .9 * bright, stip: 30, bands: 2, bandCol: hsla(hue + 40, 90, 80, 1), bandA: .12 });
+  E.save(); E.globalCompositeOperation = 'lighter'; E.globalAlpha = clamp(A() * .08 * Math.min(bright, 1)); E.fillStyle = rgba(col, 1); E.fill(bell); E.globalAlpha = clamp(A() * .55 * bright); E.strokeStyle = rgba(col, 1); E.lineWidth = 1.5; E.stroke(bell); E.restore();
   // gonad petals
   for (let i = 0; i < 4; i++) {
     const an = -PI / 2 + (i - 1.5) * .55; const pts = [];
     for (let k = 0; k <= 16; k++) { const v = k / 16 * TAU; pts.push([Math.cos(an) * bw * .3 + Math.cos(v) * bw * .16, -bh * .45 + Math.sin(an) * bh * .1 + Math.sin(v) * bh * .12]); }
     eline(pts, col2, .35 * bright, 1.4);
   }
-  glow(0, -bh * .4, r * 1.2, col, .28 * bright);
+  glow(0, -bh * .4, r * 1.2, col, .2 * Math.min(bright, 1.1));
   // rim lights
   for (let i = 0; i < 12; i++) { const u = i / 11; glow((u - .5) * 2 * bw * .95, r * .07, r * .06, col2, .7 * bright * (.6 + .4 * Math.sin(t * 2 + i))); }
   pop();
@@ -160,7 +163,8 @@ function fish(x, y, ang, len, col = '#1d3157', light = CYAN, a = 1, t = 0, seed 
   const p = new Path2D();
   p.moveTo(.5, 0); p.quadraticCurveTo(.3, -.2, -.25, -.06); p.lineTo(-.5, -.18 + wag); p.lineTo(-.43, 0 + wag * .5); p.lineTo(-.5, .18 + wag); p.lineTo(-.25, .06); p.quadraticCurveTo(.3, .22, .5, 0); p.closePath();
   wash(p, col, 1, .02);
-  for (let i = 0; i < 4; i++) glow(.3 - i * .17, .09, .045, light, .8);
+  skin(p, [-.5, -.22, .5, .22], { t, seed, sc: .11, lw: .012, scCol: 'rgb(170,200,255)', scA: .3, hue: 170 + seed * 23, shim: 1 });
+  for (let i = 0; i < 4; i++) edot(.3 - i * .17, .09, .035, light, .9);
   glow(.38, -.04, .03, [240, 250, 255], .9);
   pop();
 }
@@ -193,6 +197,7 @@ function angler(o) {
   const body = smoothPath([[-1, -.1], [-.7, -.75], [0, -.95], [.7, -.6], [.95, 0], [.7, .55], [0, .8], [-.7, .6], [-1.02, .15]], true);
   const g = L.createRadialGradient(-.2, -.4, .1, 0, 0, 1.1); g.addColorStop(0, '#6a5a8c'); g.addColorStop(.7, '#3a2b5a'); g.addColorStop(1, '#241a3e');
   wash(body, g, 1, .02, '#120a24', 2.5 / s);
+  skin(body, [-1, -1, 1, .85], { t, seed: 2, sc: .16, lw: .012, scCol: 'rgb(170,150,220)', scA: .22, hue: 260, stip: 90, dotR: .04, rings: 6, ringR: .07, ringCol: 'rgb(220,200,255)', dots: 14, dotCol: [160, 255, 210] });
   // speckles
   for (let i = 0; i < 18; i++) { const an = hash1(i) * TAU, rr = Math.sqrt(hash1(i + 50)) * .7; dot(L, Math.cos(an) * rr, Math.sin(an) * rr * .8, .03, '#9b8cc0', .4); }
   // little pectoral fin
@@ -252,6 +257,7 @@ function coat(o) {
     wash(sl, '#a87444', 1, .02, '#4e2d14', 2 / s);
   }
   wash(body, g, 1, .02, '#4e2d14', 2.2 / s);
+  skin(body, [-.6, -1, .6, 1], { t, seed: 7, bands: 3, bandCol: 'rgb(255,220,160)', bandA: .1, stip: 50, dotR: .02 });
   // lapels + belt + buttons
   lline([[-.35, -.95], [-.05, -.2], [.0, .95]], '#5a3519', .55, .03);
   lline([[.35, -.95], [.05, -.2]], '#5a3519', .55, .03);
@@ -283,6 +289,7 @@ function octopus(o) {
   const mantle = smoothPath([[-.42, .35], [-.5, -.1], [-.3, -.6], [0, -.72], [.3, -.6], [.5, -.1], [.42, .35], [0, .45]], true);
   const g = L.createRadialGradient(-.1, -.3, .05, 0, 0, .7); g.addColorStop(0, hsla(hue, 70, 75, 1)); g.addColorStop(1, c1);
   wash(mantle, g, 1, .015, c2, 2 / s);
+  skin(mantle, [-.5, -.75, .5, .45], { t, seed: 5, rings: 9, ringR: .05, ringCol: hsla(hue + 40, 90, 85, 1), hue: hue + 30, stip: 30, dotR: .02, iri: .8 });
   for (let i = 0; i < 10; i++) glow((hash1(i) - .5) * .7, -.5 + hash1(i + 3) * .7, .04, hsl2rgb(hue + 20, 90, 80), .5);
   for (const sx of [-1, 1]) { dot(L, sx * .18, .05, .085, '#fff6ea', 1); dot(L, sx * .18 + look * .03, .07, .045, '#1a0a14', 1); }
   pop();
@@ -302,6 +309,7 @@ function hermit(o) {
   const sh = smoothPath([[-.6, .35], [-.75, -.2], [-.4, -.7], [.15, -.75], [.6, -.35], [.65, .2], [.2, .42]], true);
   const g = L.createRadialGradient(-.1, -.3, .1, 0, 0, .9); g.addColorStop(0, '#f6dcc0'); g.addColorStop(1, '#b98a6e');
   wash(sh, g, 1, .02, '#5c3a2a', 2 / s);
+  skin(sh, [-.8, -.8, .7, .45], { t, seed: 9, bands: 4, bandCol: 'rgb(200,120,90)', bandA: .25, rings: 7, ringR: .06, ringCol: 'rgb(255,230,210)', hue: 20, stip: 40, dotR: .02 });
   lline(spiralPts(.05, -.18, .42, 2.3, 1, 0, 80), '#7a4c38', .6, .035);
   eline(spiralPts(.05, -.18, .42, 2.3, 1, 0, 80), [255, 200, 160], .12, .03);
   // claw + eyestalks
@@ -344,7 +352,9 @@ function seahorse(o) {
     left.push([p[0] + nx * w, p[1] + ny * w]); right.push([p[0] - nx * w, p[1] - ny * w]);
   }
   const col = hsla(hue, 70, 58, 1);
-  wash(smoothPath([...left, ...right.reverse()], true), col, 1, .015, hsla(hue, 60, 28, 1), 2 / s);
+  const shb = smoothPath([...left, ...right.reverse()], true);
+  wash(shb, col, 1, .015, hsla(hue, 60, 28, 1), 2 / s);
+  skin(shb, [-.4, -1, .4, .8], { t, seed: hue, sc: .09, lw: .012, scCol: hsla(hue, 60, 25, 1), scA: .4, hue: hue + 40, dots: 12, dotR: .025, dotCol: hsl2rgb(hue + 150, 90, 75) });
   // head + snout + coronet
   wash(smoothPath([[.05, -1.02], [.3, -.98], [.62, -.86], [.64, -.78], [.3, -.76], [.15, -.65], [-.05, -.8]], true), col, 1, .01, hsla(hue, 60, 28, 1), 2 / s);
   wash(smoothPath([[.02, -1.0], [.05, -1.18], [.12, -1.1], [.15, -1.2], [.18, -1.0]], true), hsla(hue, 70, 70, 1), 1, .005);
@@ -440,6 +450,7 @@ function manta(o) {
   const p = smoothPath([[.9, 0], [.6, -.18], [.1, -.35], [-.15, -1.1 - f * .3], [-.3, -1.15 - f * .4], [-.35, -.35], [-.55, -.08], [-.55, .08], [-.35, .35], [-.3, 1.15 + f * .4], [-.15, 1.1 + f * .3], [.1, .35], [.6, .18]], true);
   const g = L.createLinearGradient(-.3, -1, -.3, 1); g.addColorStop(0, '#1c2a52'); g.addColorStop(.5, '#2d4880'); g.addColorStop(1, '#1c2a52');
   wash(p, g, 1, .015, '#0a1230', 2 / s);
+  skin(p, [-.6, -1.2, .95, 1.2], { t, seed, bands: 5, bandCol: 'rgb(150,190,255)', bandA: .12, dots: 24, dotR: .025, dotCol: [140, 230, 255], iri: .8, hue: 200, stip: 60 });
   lline([[-.5, 0], [-1.6, Math.sin(t * 1.5 + seed) * .1]], '#1c2a52', .8, .03);
   for (const sy of [-1, 1]) wash(smoothPath([[.85, sy * .05], [1.1, sy * .14], [1.05, sy * .22], [.8, sy * .15]], true), '#2d4880', 1, .01);
   for (let i = 0; i < 14; i++) { const u = hash1(i + seed * 20); const v = (hash1(i + 33) - .5) * 1.6; glow(.4 - u * .7, v * (1 - u * .2) * .7, .03, PALE, .5); }
@@ -644,6 +655,7 @@ function crab(o) {
   for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { const ph = t * 6 * walk + i * 2 + (sx > 0 ? 1 : 0); lline([[sx * .3, .05], [sx * (.6 + i * .1), -.05 + Math.sin(ph) * .06 * walk], [sx * (.7 + i * .1), .35]], '#c84a2a', 1, .06); }
   const b = smoothPath([[-.55, 0], [-.4, -.3], [0, -.38], [.4, -.3], [.55, 0], [.3, .15], [-.3, .15]], true);
   wash(b, '#e0603a', 1, .01, '#6a1a08', 1.5 / s);
+  skin(b, [-.55, -.4, .55, .15], { t, seed: 4, stip: 50, dotR: .03, rings: 5, ringR: .05, ringCol: 'rgb(255,220,190)', hue: 30, dots: 8, dotR: .02, dotCol: [255, 200, 150] });
   for (let i = 0; i < 8; i++) glow(-.35 + i * .1, -.1 - Math.sin(i / 7 * PI) * .15, .04, [255, 180, 140], .4);
   // claws raised (holding)
   for (const sx of [-1, 1]) {
