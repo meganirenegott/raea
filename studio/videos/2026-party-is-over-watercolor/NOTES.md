@@ -111,3 +111,19 @@ slow roll through the universe, a push into the door at the end of the processio
 - Render: `tools/render.sh` (about 1.1 s a frame per worker with SwiftShader; 4 workers ≈ 45 min), writes
   `out/raw.mp4`, then `studio.sh finish`, `youtube`, `drive` as for the other videos.
 - Font: Cormorant Garamond (OFL), in `render/fonts/`.
+
+## Teasers (15 s, 9:16): `data/teaser-<name>.json`, `tools/teaser.sh`
+
+Two promos that share no scene and no part of the song. Each cut list is the single source for both the
+picture (`tools/teaser.js` replays the renderer at `vis + (teaser time - at)` with `CUT` set, showing only the
+shot's own lyric lines and the title card) and the sound (`tools/teaser_audio.py`, the same song seconds with equal-power
+crossfades). Shots dissolve over 0.4 s.
+
+- **home**, the light left on: the dollhouse ("Your bed awaits you. / Your refrigerator misses you."), then the
+  surface house on "Seriously." and "Go home.", with the title over the final swell.
+- **deep**, the vast strange sea: the town-whale on "Like the majestic humpback whale, / it is time to begin your
+  migration.", the dressed octopus, clam and anemones on "The ocean is vast.", then the nautilus galaxy and the
+  door on "Trust the universe.", with the title.
+
+Render: `tools/teaser.sh home stills 1 6.9 14` to look, then `tools/teaser.sh home 4`, then
+`EDIT=teaser-home studio/studio.sh finish 2026-party-is-over-watercolor`. Method: the `teaser` skill.

@@ -1,0 +1,10 @@
+{
+  "about": "Teaser 'home': the warm light left on. The dollhouse (bed, refrigerator) as the hook, then the surface house on 'Seriously.' and 'Go home.' with the title on the final swell. Read by tools/teaser.js (pictures) and tools/teaser_audio.py (sound): each shot runs from `at` (teaser seconds) to the next shot's `at` and plays the song from `vis`; shots dissolve over `xf` seconds.",
+  "end": 15.0, "xf": 0.4, "fade_in": 0.6, "fade_out": 0.9,
+  "card": {"at": 11.8, "y": 1600, "title": "The Party Is Over", "sub": "a watercolor music video"},
+  "shots": [
+    {"name": "dollhouse", "at": 0.0, "vis": 144.5},
+    {"name": "seriously", "at": 6.9, "vis": 259.6},
+    {"name": "go home", "at": 9.8, "vis": 266.3}
+  ]
+}

@@ -66,6 +66,7 @@ function drawText(t) {
   for (const ln of LINES) {
     const outT = ln.outTOverride || ln.outT;
     if (t < ln.inT - .5 || t > outT + 2.5) continue;
+    if (CUT && (ln.start < CUT.lines[0] || ln.start > CUT.lines[1])) continue; // a teaser shot shows only its own lines
     const chars = layoutLine(ln);
     T.font = `italic 500 ${ln.size}px Corm`;
     T.textAlign = 'center'; T.textBaseline = 'alphabetic';
@@ -109,3 +110,36 @@ function drawText(t) {
   T.setTransform(1, 0, 0, 1, 0, 0);
   return warp;
 }
+
+// a teaser's title card: the title blooms in letter by letter like a lyric surfacing, a small line under it.
+// c = {e: seconds since it began, y, title, sub}
+function drawCard(c) {
+  T.setTransform(SC, 0, 0, SC, 0, 0); T.textAlign = 'center'; T.textBaseline = 'alphabetic';
+  const rows = [[c.title, 128, 600, 0], [c.sub || '', 50, 500, .6]];
+  const titleRows = rowsCount(c.title);
+  rows.forEach(([txt, size, wt, delay], ri) => {
+    if (!txt) return;
+    T.font = `italic ${wt} ${size}px Corm`;
+    const words = txt.split(' '), lines = [[]]; let w = 0;
+    words.forEach(x => { const ww = T.measureText(x + ' ').width; if (w + ww > 920 && w > 0) { lines.push([]); w = 0; } lines[lines.length - 1].push(x); w += ww; });
+    const y0 = c.y + (ri ? 92 + (titleRows - 1) * 128 * 1.02 : 0);
+    lines.forEach((ws, li) => {
+      const s = ws.join(' '), full = T.measureText(s).width; let x = 540 - full / 2;
+      [...s].forEach((ch, i) => {
+        const cw = T.measureText(ch).width, r = hash1(i * 13 + ri * 7 + li * 3);
+        const ap = clamp((c.e - delay - (i + li * 6) * (ri ? .025 : .045) - r * .15) / (ri ? .8 : 1.1)), ae = easeOut(ap);
+        if (ap > 0) {
+          T.save(); T.translate(x + cw / 2, y0 + li * size * 1.02 + (1 - ae) * 40 + Math.sin(c.e * 1.1 + i * .45) * 3);
+          T.rotate((1 - ae) * (r - .5) * .5); T.globalAlpha = ae * (ri ? .85 : 1);
+          const g = T.createLinearGradient(0, -size * .75, 0, size * .1);
+          g.addColorStop(0, ri ? 'rgb(255,236,200)' : 'rgb(255,248,228)'); g.addColorStop(1, ri ? 'rgb(255,196,140)' : 'rgb(255,214,160)');
+          T.shadowColor = 'rgba(255,190,120,.55)'; T.shadowBlur = 26 * ae;
+          T.fillStyle = g; T.fillText(ch, 0, 0); T.restore();
+        }
+        x += cw;
+      });
+    });
+  });
+  T.setTransform(1, 0, 0, 1, 0, 0);
+}
+function rowsCount(txt) { T.font = `italic 600 128px Corm`; let n = 1, w = 0; txt.split(' ').forEach(x => { const ww = T.measureText(x + ' ').width; if (w + ww > 920 && w > 0) { n++; w = 0; } w += ww; }); return n; }
