@@ -7,7 +7,7 @@
   "style": "mythological aquatic surrealism in watercolor (after Song of the Sea): pigment washes, flowing ornamental linework, bioluminescent deep-sea life",
   "format": "1920x1080 (16:9), 30 fps",
   "composition": "render/ (WebGL watercolor shader + Canvas2D creatures + liquid type, rendered with headless Chromium)",
-  "status": "draft",
+  "status": "final",
   "drive": {
     "folder": null,
     "files": {}
@@ -15,5 +15,7 @@
   "youtube": {
     "status": "not uploaded",
     "url": null
-  }
+  },
+  "final": "The-Party-Is-Over-Watercolor.mp4",
+  "duration_s": 298.0
 }
