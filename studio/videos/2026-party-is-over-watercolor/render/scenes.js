@@ -102,9 +102,6 @@ function drawScenes(t) {
       // distant whale silhouette crossing slowly
       whale({ x: lerp(2300, 300, (t) / 46), y: 380 + Math.sin(t * .1) * 30, len: 520, t, dir: 1, a: a * .35 * sstep(1, 8, t), ph: 0, spot: .5 });
       reef(t, a * .9, 960, 3, '#071226', t * 6, .6, 1);
-      // usher with lantern greets
-      const ua = env(t, 2.5, 31, 2, 3);
-      usher({ x: 1450 + fn1(t * .2, 3) * 40, y: 560 + Math.sin(t * .7) * 18, s: 34, t, a: ua, lantern: 1, look: [-.8, .2], blinkSeed: .2 });
       // memory bubbles: tiny glowing vignettes of the evening
       const ma = env(t, 11, 31, 2, 2.5);
       const glyphs = [GLYPHS.lights, GLYPHS.glass, GLYPHS.note, GLYPHS.heart, GLYPHS.star, GLYPHS.moon, GLYPHS.lights, GLYPHS.note, GLYPHS.glass, GLYPHS.heart];
@@ -120,25 +117,7 @@ function drawScenes(t) {
       const ea = env(t, 29.5, 45, 3, 4);
       if (ea > 0) {
         const open = ease((t - 31.6) / 1.8) * (1 - .9 * env(t, 38.2, 38.9, .3, .3));
-        push(960, 470, -.08, 1, ea);
-        // skin around eye: dark sweeping wash with folds
-        const sk = smoothPath([[-1150, 80], [-800, -250], [-300, -440], [200, -470], [700, -360], [1150, -120], [1150, 700], [-1150, 700]], true);
-        const g = L.createRadialGradient(0, 0, 50, 0, 0, 900); g.addColorStop(0, '#24366a'); g.addColorStop(1, '#0a1230');
-        wash(sk, g, .92, 6);
-        for (let k = 0; k < 6; k++) { const pts = []; for (let i = 0; i <= 30; i++) { const u = i / 30; pts.push([-900 + u * 1800, 120 + k * 60 + Math.sin(u * 3 + k) * 30]); } lline(pts, '#5a7ab0', .25, 3); }
-        for (let k = 0; k < 4; k++) eline(spiralPts(-520 + k * 340, 300 + (k % 2) * 80, 60, 2, k % 2 ? 1 : -1, t * .1 + k), [150, 210, 255], .2, 2);
-        // eye
-        const ew = 120, eh = 62 * open + 2;
-        const eye = new Path2D(); eye.ellipse(0, 0, ew, eh, 0, 0, TAU);
-        wash(eye, '#e9e2cf', 1, 2);
-        L.save(); L.clip(eye);
-        dot(L, 10, 4, 52, '#2c1e14', 1); dot(L, 14, 6, 30, '#050308', 1);
-        L.restore();
-        glow(-12, -18, 16, [255, 255, 255], .9 * open);
-        glow(0, 0, 240, [160, 210, 255], .15 * open);
-        lline([[-ew - 20, -eh * .3], [0, -eh - 18], [ew + 25, -eh * .2]], '#0a1230', 1, 10);
-        lline([[-ew - 10, eh * .5], [0, eh + 12], [ew + 10, eh * .4]], '#405a90', .6, 4);
-        pop();
+        giantEye(t, open, 0, ea, 0);
       }
     }
   }
@@ -176,7 +155,6 @@ function drawScenes(t) {
       const close = ease((t - 71) / 7);
       reef(t, a, 900, 11, '#0b1a30', t * 4, 1, 1 - close * .85);
       // tiny figures against vastness
-      usher({ x: 980 + fn1(t * .15, 9) * 80, y: 420 + Math.sin(t * .6) * 20, s: 16, t, a: a * env(t, 64, 80, 2, 2), lantern: 1, look: [.5, .5] });
       whale({ x: lerp(-300, 2200, (t - 63) / 22), y: 230, len: 260, t, dir: -1, a: a * .4, ph: 2, spot: .7 });
       // the reef "bar": anemones retract, clam closes
       for (let i = 0; i < 5; i++) lampJelly(260 + i * 350 + (i % 2) * 60, 150 + (i % 3) * 60, 34, t, a, 1 - ease((t - 72 - i * 1.1) / 2.2), 30 + i * 12, i);
@@ -202,8 +180,8 @@ function drawScenes(t) {
       // manta rays: free to leave
       const fa = env(t, 91, 107, 2.5, 3);
       for (let i = 0; i < 3; i++) { const u = (t - 91 - i * 1.3) / 16; manta({ x: lerp(-300, 2200, u), y: lerp(880, 120, u) + i * 140, s: 130 - i * 30, t, a: fa, ang: -.5, seed: i * 3 }); }
-      // "we encourage it": usher nods, waving one ray
-      usher({ x: 1500, y: 640 + Math.sin(t * .8) * 15, s: 42, t, a: env(t, 96.5, 105, 1.5, 2), wave: env(t, 99.5, 102.5, .6, .8), look: [-.3, 0], smile: .9 });
+      // "we encourage it": a lanternfish school streams out, cheering the mantas on
+      school({ cx: tt => lerp(-200, 2200, ease((tt - 97) / 9)), cy: tt => 520 + Math.sin(tt * .6) * 60, n: 34, t, seed: 51, spread: 220, a: env(t, 96.5, 106, 1, 2), len: 24, light: [255, 220, 150] });
     }
   }
   // ===== 104-121 : breathe in / breathe out / move toward the exit =====
@@ -218,7 +196,6 @@ function drawScenes(t) {
       const ea = env(t, 113.5, 123, 2, 2);
       for (let i = 0; i < 26; i++) { const u = i / 25; const x = lerp(260, 1600, u), y = lerp(980, 620, u) + Math.sin(u * 9 + t * .7) * 25; glow(x, y, 7 + 4 * Math.sin(t * 2 - i * .5), GOLD, ea * (.5 + .5 * Math.sin(t * 1.6 - i * .45))); }
       door({ x: 1600, y: 650, s: 150, t, a: ea, open: ease((t - 115.5) / 3), light: 1 });
-      usher({ x: 1420, y: 520, s: 26, t, a: ea, look: [1, .2], wave: ea });
     }
   }
   // ===== 120-142 : one more story; one more conversation; have them somewhere else =====
@@ -239,8 +216,7 @@ function drawScenes(t) {
         const by = 520 - age * 28 - (i % 3) * 20;
         bubble(bx, by, 26 + 12 * hash1(i + 3) + Math.min(age, 3) * 4, clamp(age) * (1 - clamp((age - 13) / 3)), gl[i], t);
       }
-      // the usher gently tows the conversation away
-      usher({ x: lerp(1700, 1100, ease((t - 136.5) / 2.5)) + away * 900, y: 380 + Math.sin(t) * 12, s: 32, t, a: env(t, 136, 143, 1, 1.5), look: [-1, 0], smile: .7 });
+      // a current carries the conversation away
     }
   }
   // ===== 143-162 : bed, refrigerator, houseplants, natural habitat =====
@@ -274,10 +250,9 @@ function drawScenes(t) {
       const da = env(t, 169.2, 177, 1.5, 2);
       bubble(560, 640 - Math.sin(t) * 8, 60, da, GLYPHS.house, t); bubble(620, 720, 18, da * .8); bubble(600, 770, 11, da * .7);
       bubble(1180, 620 - Math.sin(t + 1) * 8, 54, da, GLYPHS.house, t); bubble(1140, 710, 16, da * .8);
-      // the exit glows, the usher holds the door
+      // the exit glows and swings open
       const xa = env(t, 175.5, 186, 2, 2.5);
       door({ x: 1600, y: 800, s: 170, t, a: xa, open: ease((t - 177) / 3) });
-      usher({ x: 1420, y: 700, s: 30, t, a: xa, look: [-1, .3], wave: env(t, 179, 183, .5, .5) });
     }
   }
   // ===== 183-199 : whale solo — song made visible =====
@@ -302,7 +277,6 @@ function drawScenes(t) {
       const slide = ease((t - 199.8) / 2.5);
       coupe({ x: 520 + slide * 520, y: 760, s: 110, t, a: a * env(t, 197, 207, 1, 2) });
       octopus({ x: 200, y: 640, s: 70, t, a: a * env(t, 197, 206, 1, 2), reach: env(t, 197.8, 201.5, 1, 1.2), hue: 280, look: 1 });
-      usher({ x: 640 + slide * 520, y: 640, s: 28, t, a: a * env(t, 198.5, 206, 1, 1.5), look: [-.6, .4], smile: .6 });
       // conversation that doesn't start: two fish turn and drift apart
       const ca = env(t, 202, 209, 1, 1.5), apart = ease((t - 204.6) / 3);
       fish(1250 - apart * 300, 420, apart > .3 ? PI : 0, 90, '#5a4a8a', PINK, ca, t, 1);
@@ -327,7 +301,6 @@ function drawScenes(t) {
       for (let k = 0; k < 2; k++) songRibbon(t, a * .6, 780 + k * 90, 7 + k, [200, 190, 255], -100, 2020, 70);
       door({ x: 1500, y: 860, s: 180, t, a: a * env(t, 220.5, 260, 3, 1), open: ease((t - 222) / 4) * .9, light: 1 });
       starKeys({ x: 640, y: 300, s: 240, t, a: a * env(t, 231.5, 244, 2, 2.5) });
-      usher({ x: 520, y: 640, s: 30, t, a: a * env(t, 232, 243, 1.5, 2), keys: 1, look: [.6, -.6], smile: .8 });
     }
   }
   // ===== 241-259 : go forth, be well, be elsewhere — the procession =====
@@ -356,15 +329,14 @@ function drawScenes(t) {
   {
     const a = env(t, 256, 298, 3, 8);
     if (a > 0) {
-      if (t > 259.9 && t < 263) {} // hold
-      if (t > 260) door({ x: 1500, y: 860, s: 180, t, a: env(t, 260, 292, .01, 6) * (t < 260.01 ? 0 : 1), open: .9 - ease((t - 268) / 4) * .9, light: 1 - ease((t - 268) / 5) * .8, sign: env(t, 262, 292, 2, 4), signFlip: ease((t - 267.3) / 1.2) });
-      // usher close-up, one brow raised
-      const ua = env(t, 257, 294, 2.5, 7);
-      const go = ease((t - 268.5) / 6);
-      const dim = 1 - ease((t - 276) / 10) * .85;
-      usher({ x: lerp(880, 1430, go), y: lerp(560, 770, go), s: lerp(130, 30, go), t, a: ua, brow: env(t, 259.6, 266.4, .7, 1), look: go > .01 ? [1, .4] : [0, .15], smile: lerp(.1, .6, ease((t - 266.5) / 2)), dim, lantern: ease((t - 271) / 2) * (1 - ease((t - 285) / 6)) });
+      const shut = ease((t - 272.5) / 4);
+      door({ x: 1500, y: 860, s: 180, t, a: env(t, 268.5, 293, 3, 6), open: .9 - shut * .9, light: 1 - ease((t - 272.5) / 5) * .8, sign: env(t, 269.5, 293, 1.5, 4), signFlip: ease((t - 271.2) / 1.4) });
+      lampJelly(1250, 330, 34, t, env(t, 268, 295, 3, 5), 1 - ease((t - 279) / 4), 38, 21);
       // one last whale dives far away
       whale({ x: lerp(-300, 900, (t - 272) / 22), y: lerp(220, 520, (t - 272) / 22), len: 380, t, dir: -1, a: env(t, 273, 296, 4, 6) * .5, tilt: .35, ph: 4, spot: .5 });
+      // bookend: the giant eye returns. "Seriously." one fold raised; "Go home." it closes, sleepy
+      const ea = env(t, 256.5, 273.5, 2.5, 2.5);
+      if (ea > 0) giantEye(t, ease((t - 257.5) / 1.6) * (1 - ease((t - 268.2) / 3)), env(t, 259.6, 266.2, .8, 1.2), ea, fn1(t * .4, 5) * .3);
     }
   }
   // fireflies of the deep: small comb jellies drift across certain sections
@@ -402,4 +374,30 @@ function ambientLife(t) {
     pop();
     kelp(t, fg * .85, [40, 1880], '#04101a', 560, .6);
   }
+}
+
+// the whale's giant eye, filling the frame (intro reveal and coda bookend)
+function giantEye(t, open, brow, ea, look) {
+  push(960, 470, -.08, 1, ea);
+  const sk = smoothPath([[-1150, 80], [-800, -250], [-300, -440], [200, -470], [700, -360], [1150, -120], [1150, 700], [-1150, 700]], true);
+  const g = L.createRadialGradient(0, 0, 50, 0, 0, 900); g.addColorStop(0, '#24366a'); g.addColorStop(1, '#0a1230');
+  wash(sk, g, .92, 6);
+  for (let k = 0; k < 6; k++) { const pts = []; for (let i = 0; i <= 30; i++) { const u = i / 30; pts.push([-900 + u * 1800, 120 + k * 60 + Math.sin(u * 3 + k) * 30]); } lline(pts, '#5a7ab0', .25, 3); }
+  for (let k = 0; k < 4; k++) eline(spiralPts(-520 + k * 340, 300 + (k % 2) * 80, 60, 2, k % 2 ? 1 : -1, t * .1 + k), [150, 210, 255], .2, 2);
+  const ew = 120, eh = 62 * open + 2;
+  const eye = new Path2D(); eye.ellipse(0, 0, ew, eh, 0, 0, TAU);
+  wash(eye, '#e9e2cf', 1, 2);
+  L.save(); L.clip(eye);
+  dot(L, 10 + look * 30, 4, 52, '#2c1e14', 1); dot(L, 14 + look * 30, 6, 30, '#050308', 1);
+  // a skeptical upper lid: drops over one side when the brow fold lifts
+  if (brow > .01) { const lid = new Path2D(); lid.moveTo(-ew - 5, -eh - 5); lid.lineTo(ew + 5, -eh - 5); lid.lineTo(ew + 5, -eh * (1 - .55 * brow)); lid.quadraticCurveTo(0, -eh * (1 - .3 * brow), -ew - 5, -eh * (1 - .1 * brow)); lid.closePath(); wash(lid, '#1b2a5a', brow, 1); }
+  L.restore();
+  glow(-12 + look * 30, -18, 16, [255, 255, 255], .9 * open);
+  glow(0, 0, 240, [160, 210, 255], .15 * open);
+  lline([[-ew - 20, -eh * .3], [0, -eh - 18], [ew + 25, -eh * .2]], '#0a1230', 1, 10);
+  lline([[-ew - 10, eh * .5], [0, eh + 12], [ew + 10, eh * .4]], '#405a90', .6, 4);
+  // the brow fold: a ridge of skin above the eye that lifts on one side
+  lline([[-ew - 60, -eh - 40 - brow * 10], [-10, -eh - 60 - brow * 35], [ew + 70, -eh - 45 - brow * 95]], '#6f8fc8', .55, 7);
+  for (let i = 0; i < 5; i++) dot(L, -ew - 30 + i * 70, -eh - 70 - brow * (20 + i * 18) - (i % 2) * 8, 7, '#4b66a6', .8);
+  pop();
 }

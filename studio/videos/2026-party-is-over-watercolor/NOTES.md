@@ -39,34 +39,33 @@ flashing, no beat-slamming. The song's loudness only nudges the wash's brightnes
 - A crab stacking bar stools who freezes at "unless specifically requested".
 - Siphonophores, comb jellies and small drifting jellies throughout.
 
-## Me in it
-**The Usher**: a small coral-glow starburst creature with a lantern (the same coral spark from the earlier
-videos). It greets you, nods "we encourage it", tows the long conversation away, slides the last drink off
-the ledge, holds the universe's keys, raises one eyebrow at "Seriously.", flips the sign to *closed* and
-lets its own light go out.
+## No narrator
+There is no narrator or host character: the voice stays off-screen, and the sea itself answers each line
+(currents carry things away, doors open on their own, lamps go out). The whale's giant eye opens at the
+first "go home." and comes back as the bookend: a skeptical brow fold at "Seriously.", then it closes.
 
 ## Running state
 - Jellyfish lamps: lit at the reef bar, out one by one at "this establishment is closing", and again in the
   bar at the end of the night.
-- The door: far away at "Move toward the exit", held open by the Usher at "By leaving", made of light in the
+- The door: far away at "Move toward the exit", swinging open at "By leaving", made of light in the
   universe, the procession's destination at "Go forth", sign flipped to *closed* at "Go home".
 
 ## Scenes (times from data/lyrics.json)
 | section | time | scene |
 |---|---|---|
-| ARRIVAL | 0–43 | Deep water, siphonophores, the Usher's lantern; memory bubbles (string lights, a toast, a note) pop at "And now…"; the dark was a whale: a giant eye opens at "go home." |
+| ARRIVAL | 0–43 | Deep water, siphonophores; memory bubbles (string lights, a toast, a note) pop at "And now…"; the dark was a whale: a giant eye opens at "go home." |
 | MIGRATION | 40–68 | The majestic humpback glides past; a migration line of whales; hermit crab gathers belongings; seahorses find each other; the coat swims onto an octopus |
-| CLOSING | 64–84 | The ocean is vast (tiny Usher, huge space); jellyfish lamps go out, anemones retract, the giant clam closes |
-| RELEASE | 80–106 | A sea star lets go and drifts up; jellies untether; manta rays leave; the Usher waves |
+| CLOSING | 64–84 | The ocean is vast (huge space, tiny distant whale); jellyfish lamps go out, anemones retract, the giant clam closes |
+| RELEASE | 80–106 | A sea star lets go and drifts up; jellies untether; manta rays leave; a lanternfish school streams out after them |
 | BREATH | 104–122 | A giant jelly breathes in and out with ripples; a path of plankton lights to a distant door |
-| LINGER | 120–143 | The anglerfish tells its story in bubbles; the Usher tows the conversation away |
+| LINGER | 120–143 | The anglerfish tells its story in bubbles; a current carries the conversation away |
 | HABITAT | 143–163 | Slow pan: bed, refrigerator, houseplants turning to look, a cottage with a lit window |
-| CLEANERS | 162–186 | Shrimp sweep, a wrasse dusts, they dream of houses; the Usher holds the door |
+| CLEANERS | 162–186 | Shrimp sweep, a wrasse dusts, they dream of houses; the exit swings open |
 | WHALE SOLO | 183–199 | Mother and calf; whale song as flowing ribbons with spiral buds |
 | NEEDS | 197–220 | The drink slides away, a conversation doesn't start, the stool stack; the crab freezes |
 | UNIVERSE | 217–244 | The sea becomes space: constellation whale, a door of light, a keyring of stars |
 | FORTH | 241–260 | The procession: every creature swims into the light; "Be elsewhere" scatters into motes |
-| CODA | 256–298 | "Seriously." close-up, one brow raised; "Go home." the sign flips to closed, the door shuts, a last whale dives, fade to dark |
+| CODA | 256–298 | The giant eye returns: "Seriously." one brow fold raised; "Go home." it closes; the door's sign flips to closed, the door shuts, the last lamp goes out, a last whale dives, fade to dark |
 
 ## How to make it
 - Lyric timing: ElevenLabs speech-to-text word timestamps (`data/words.json`), mapped onto `data/lyrics.txt`
