@@ -5,15 +5,17 @@ usage: python youtube_publish.py whoami                 (checks the login: print
        python youtube_publish.py draft videos/<slug> --dry-run   (build everything, send nothing)
 
 What `draft` sends (run `studio.sh youtube <slug>` first; studio.sh publish does):
-- the video: out/<Title>-HQ.mp4 (from video.json "final"), as Private, category Music, not made for kids, and
-  "altered or synthetic content: no" (the art is stylized animation drawn by code, not realistic footage);
+- the video: out/<Title>-HQ.mp4 (from video.json "final"), as Private, category Music, not made for kids, and the
+  "altered or synthetic content" answer from video.json youtube.synthetic (true when, say, the song's voice is AI-made;
+  default false: the art is stylized animation drawn by code);
 - the title and tags from video.json "youtube", the description from out/youtube-description.txt;
 - the lyric captions out/<slug>.srt as English subtitles;
 - a 1280x720 thumbnail: video.json youtube.thumbnail (an image in the video folder, e.g. composed key art), or else
   the frame at youtube.thumbnail_at seconds over a blurred fill of itself. It is sent again whenever the image changes.
 
 It is safe to re-run: when video.json already has youtube.video_id, the draft's title, description and tags are
-updated and the video is not uploaded again; captions are sent only if missing.
+updated (and the synthetic-content answer, keeping its visibility as you set it) and the video is not uploaded again;
+captions are sent only if missing.
 Nothing is ever made public: you approve it in YouTube Studio by changing Visibility.
 
 Login (see docs/YOUTUBE.md): YOUTUBE_REFRESH_TOKEN, made with your own OAuth client and the scope
@@ -119,7 +121,7 @@ def draft(d, dry):
         sys.exit(f"the title is {len(title)} characters; YouTube allows 100")
     snippet = {"title": title, "description": open(desc_path).read(), "tags": yt.get("tags") or [],
                "categoryId": "10", "defaultLanguage": "en", "defaultAudioLanguage": "en"}
-    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": bool(yt.get("synthetic"))}
     if yt.get("thumbnail"):
         thumb = os.path.join(d, yt["thumbnail"])
         if not os.path.exists(thumb):
@@ -141,8 +143,12 @@ def draft(d, dry):
         if not cur:
             sys.exit(f"video.json names the draft {vid}, but YouTube has no such video on this channel: "
                      "remove youtube.video_id to upload a new draft")
-        call("PUT", f"{API}/videos?part=snippet", {"id": vid, "snippet": snippet})  # leaves visibility as you set it
-        print(f"updated the title, description and tags of {vid}")
+        call("PUT", f"{API}/videos?part=snippet", {"id": vid, "snippet": snippet})
+        st = cur[0]["status"]  # a status update must restate the fields it keeps; visibility stays as you set it
+        keep = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable", "publishAt") if k in st}
+        call("PUT", f"{API}/videos?part=status", {"id": vid, "status": {**keep, "selfDeclaredMadeForKids": False,
+                                                                       "containsSyntheticMedia": status["containsSyntheticMedia"]}})
+        print(f"updated the title, description, tags and synthetic-content answer of {vid}")
     else:
         r = upload_video(hq, {"snippet": snippet, "status": status})
         vid = r["id"]
