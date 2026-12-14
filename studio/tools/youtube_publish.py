@@ -1,6 +1,8 @@
 """Upload a finished video to YouTube as a PRIVATE draft, ready for you to look at and approve.
 
 usage: python youtube_publish.py whoami                 (checks the login: prints the channel's name; uploads nothing)
+       python youtube_publish.py watermark IMAGE        (the channel's subscribe button: a small image on every video
+                                                          that subscribes on click; square PNG, 150x150 is best, < 1 MB)
        python youtube_publish.py draft videos/<slug>    (upload, or update the draft already made)
        python youtube_publish.py draft videos/<slug> --dry-run   (build everything, send nothing)
 
@@ -10,6 +12,7 @@ What `draft` sends (run `studio.sh youtube <slug>` first; studio.sh publish does
   default false: the art is stylized animation drawn by code);
 - the title and tags from video.json "youtube", the description from out/youtube-description.txt;
 - the lyric captions out/<slug>.srt as English subtitles;
+- into the playlist video.json youtube.playlist (by title; made, public, if the channel has none by that name);
 - a 1280x720 thumbnail: video.json youtube.thumbnail (an image in the video folder, e.g. composed key art), or else
   the frame at youtube.thumbnail_at seconds over a blurred fill of itself. It is sent again whenever the image changes.
 
@@ -54,6 +57,46 @@ def call(method, url, body=None, headers=None, raw=False):
         elif "youtubeSignupRequired" in body:
             hint = "\nthis Google account has no YouTube channel yet: create one at youtube.com, then retry"
         sys.exit(f"YouTube {method} {url.split('?')[0]} -> {e.code}: {body}{hint}")
+
+
+def channel_id():
+    items = call("GET", f"{API}/channels?part=id&mine=true").get("items") or []
+    if not items:
+        sys.exit("this Google account has no YouTube channel: create one at youtube.com")
+    return items[0]["id"]
+
+
+def watermark(img):
+    """The channel's branding watermark, shown on every video for its whole length; clicking it subscribes."""
+    if os.path.getsize(img) > 1024 * 1024:
+        sys.exit(f"{img} is over YouTube's 1 MB limit for a watermark")
+    meta = {"timing": {"type": "offsetFromStart", "offsetMs": 0}, "position": {"type": "corner", "cornerPosition": "topRight"},
+            "targetChannelId": channel_id()}
+    body, h = multipart(meta, open(img, "rb").read(), "image/png" if img.lower().endswith(".png") else "image/jpeg")
+    call("POST", f"{UP}/watermarks/set?channelId={meta['targetChannelId']}", body, h)
+    print("subscribe button (watermark) set: it shows on all of the channel's videos")
+
+
+def playlist(title, vid, desc=""):
+    """Put the video in the channel's playlist of that title, making the playlist (public) if there is none."""
+    pid, page = None, ""
+    while pid is None:
+        r = call("GET", f"{API}/playlists?part=snippet&mine=true&maxResults=50{page}")
+        pid = next((p["id"] for p in r.get("items", []) if p["snippet"]["title"] == title), None)
+        if pid or not r.get("nextPageToken"):
+            break
+        page = f"&pageToken={r['nextPageToken']}"
+    fresh = pid is None
+    if fresh:
+        pid = call("POST", f"{API}/playlists?part=snippet,status", {"snippet": {"title": title, "description": desc},
+                                                                     "status": {"privacyStatus": "public"}})["id"]
+        print(f"made the playlist {title!r}")
+    # a playlist made a moment ago can't be listed yet, and is empty anyway
+    have = [] if fresh else call("GET", f"{API}/playlistItems?part=contentDetails&playlistId={pid}&videoId={vid}").get("items") or []
+    if not have:
+        call("POST", f"{API}/playlistItems?part=snippet", {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}})
+        print(f"added to the playlist {title!r}")
+    return pid
 
 
 def whoami():
@@ -156,6 +199,12 @@ def draft(d, dry):
         v["youtube"] = yt
         json.dump(v, open(os.path.join(d, "video.json"), "w"), indent=2)  # saved at once, so a re-run never uploads twice
         print(f"uploaded as a private draft: {vid}")
+    if yt.get("playlist"):
+        pid = playlist(yt["playlist"], vid, yt.get("playlist_description", ""))
+        if yt.get("playlist_id") != pid:
+            yt["playlist_id"] = pid
+            v["youtube"] = yt
+            json.dump(v, open(os.path.join(d, "video.json"), "w"), indent=2)
     caps = call("GET", f"{API}/captions?part=snippet&videoId={vid}").get("items") or []
     if not any(c["snippet"].get("language") == "en" and c["snippet"].get("trackKind") != "asr" for c in caps):
         body, h = multipart({"snippet": {"videoId": vid, "language": "en", "name": "English", "isDraft": False}},
@@ -181,6 +230,9 @@ if __name__ == "__main__":
     if a[:1] == ["whoami"]:
         TOKEN = access_token("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_TOKEN", DOC)
         whoami()
+    elif a[:1] == ["watermark"] and len(a) == 2:
+        TOKEN = access_token("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_TOKEN", DOC)
+        watermark(a[1])
     elif a[:1] == ["draft"] and len(a) >= 2:
         draft(a[1], "--dry-run" in a)
     else:

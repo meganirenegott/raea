@@ -59,3 +59,23 @@ window.heroRender = (card) => {
   renderAt(HERO_T);
   return document.getElementById('gl').toDataURL('image/png');
 };
+
+// ---------- the channel's subscribe button (watermark): a lighthouse badge, rendered square at CFG {W: 600, H: 600} ----------
+// At that size the camera shows design units x 0..1080, y 0..1080: the badge is centred on (540, 540).
+function badgeScene(t) {
+  marineSnow(t, .6, 40, 2, 1.4);
+  homeLight(540, 420, 220, .55);
+  onLayer('far', () => { reef(t, 1, 1100, 7, '#0a1c34', 0, .8); });
+  // the swell the lighthouse stands on, then the tower with its beam
+  const sea = new Path2D(); sea.moveTo(-50, 860); for (let x = -50; x <= 1130; x += 30) sea.lineTo(x, 860 + Math.sin(x * .02 + t) * 14); sea.lineTo(1130, 1200); sea.lineTo(-50, 1200); sea.closePath();
+  wash(sea, '#16345a', 1, 3, '#0a1830', 3);
+  lightTower({ x: 540, by: 900, h: 520, w: 140, t, beam: .7, lit: .8, seed: 2, reach: 1.4 });
+  for (let i = 0; i < 9; i++) edot(220 + hash1(i) * 640, 180 + hash1(i + 9) * 260, 5 + hash1(i + 3) * 5, [PINK, GOLD, AQUA][i % 3], .8);
+}
+window.badgeRender = () => {
+  heroGrade(); set_badge_grade(); window.drawScenes = badgeScene;
+  CUT = { lines: [-9, -8], fade: 1, card: null };
+  renderAt(HERO_T);
+  return document.getElementById('gl').toDataURL('image/png');
+};
+function set_badge_grade() { const set = (arr, v) => arr.splice(0, arr.length, [0, v], [400, v]); set(PAL, [...hexrgb('#2f6f96'), ...hexrgb('#123c64'), ...hexrgb('#06122c')]); set(SHAFT, .5); set(WARMK, .5); set(LINES_K, .5); }
