@@ -4,6 +4,7 @@
 import React from "react";
 import { staticFile, useCurrentFrame, useVideoConfig } from "raea";
 import song from "./media/song.song.json";
+import video from "./video.json";
 import lyrics from "./data/lyrics.json";
 
 // ------------------------------------------------------------------ type and colour
@@ -52,7 +53,12 @@ export type Line = { section: string; text: string; start: number; end: number; 
 export const LINES = lyrics as Line[];
 export const BEATS: number[] = song.beats;
 export const DOWNBEATS: number[] = song.downbeats;
-export const END: number = song.duration;
+export const END: number = song.duration;   // the song's end
+// The video runs video.json "outro" seconds past the song: the end plate, with END_ZONE kept plain for YouTube's
+// end screen (Subscribe and a video). YouTube can't swap a video's file, so the space is built in.
+export const OUTRO: number = (video as { outro?: number }).outro ?? 15;
+export const TOTAL = END + OUTRO;
+export const END_ZONE = { top: 700, bottom: 1700 };
 export const S = (i: number) => LINES[i].start;
 export const E = (i: number) => LINES[i].end;
 export const wordT = (i: number, re: RegExp) => LINES[i].words.find((w) => re.test(w.w))?.t ?? LINES[i].start;

@@ -2,9 +2,10 @@
 // its own monitor, walks out through a fridge into OUTSIDE SUPPLY CO., climbs stairs that go every way, and comes
 // home with the sky on its screen. One scene per lyric line; every scene is a stack of layers.
 import React from "react";
+import video from "./video.json";
 import { AbsoluteFill, Audio, Composition, Mix, registerRoot, staticFile, useCurrentFrame } from "raea";
 import {
-  ACID, ANTON, BEATS, BLACK, BLOOD, Bar, CREAM, Cam, Cursor, Debris, DitherSky, DOWNBEATS, E, END, Eye, FRAK, Flash, Fonts, Grain, INK, Key, LILAC,
+  ACID, ANTON, BEATS, BLACK, BLOOD, Bar, CREAM, Cam, Cursor, Debris, DitherSky, DOWNBEATS, E, END, END_ZONE, Eye, OUTRO, TOTAL, FRAK, Flash, Fonts, Grain, INK, Key, LILAC,
   LINES, Layer, Lyric, MARKER, MINT, MONO, MeltFloor, NEON, NIGHT, PAPER, PEACH, PHOS, Paper, Ransom, RUBIK, S, SERIF, SYNE, Scan, Svg, T,
   TEAL, TERM, TYPE, Tear, Tmux, VAPOR, Win, backOut, beatIndex, between, boil, bounce, clamp, easeIn, easeInOut, easeOut, env, lerp, lineAt,
   outline, pop, pulse, ramp, rnd, sinceBeat, wordT,
@@ -1061,6 +1062,43 @@ function Scene({ t }: { t: number }) {
   return <Outro t={t} />;
 }
 
+// ------------------------------------------------------------------ the end plate: 15 s after the song for YouTube's end screen
+/** home again, as a postcard at the top: localhost on the couch with the tail it brought back, the rock and a bot
+ *  for company. The title and artist above it; END_ZONE (y 700-1700) stays plain dark for Subscribe and the next video. */
+function EndPlate({ t }: { t: number }) {
+  const frame = useCurrentFrame();
+  const u = t - END;
+  const fade = Math.min(ramp(u, 0, 1.0), 1 - ramp(u, OUTRO - 1, OUTRO));
+  const k = 0.4, floor = 350;                        // localhost's scale and floor inside the postcard
+  const pop = easeOut(ramp(u, 0.3, 1.0));
+  return (
+    <>
+      <Layer style={{ background: INK }} />
+      <div style={{ position: "absolute", left: 60, top: 330, width: 960, height: END_ZONE.top - 330 - 30, overflow: "hidden", border: `6px solid ${CREAM}`, boxShadow: `10px 10px 0 ${VAPOR}`, transform: `scale(${0.9 + 0.1 * pop})`, opacity: pop }}>
+        <div style={{ position: "absolute", left: -60, top: -380, width: 1080, height: 1920 }}>
+          <Den t={t} depth={2} glow={0.25} rain={false} />
+          <Layer style={{ background: "rgba(255,179,138,0.16)" }} />
+        </div>
+        <div style={{ position: "absolute", left: 0, top: 0, width: 960, height: 600, background: `linear-gradient(180deg, rgba(0,0,0,0) 70%, ${INK} 100%)` }} />
+        <PolyRock x={330} y={floor - 14} s={0.2} t={t} tag={false} legs eye run={0.3} />
+        <Bot x={150} y={floor - 10} s={0.3} t={t} hop={0.3 * bounce(t * 0.5)} col={ACID} face={Math.floor(u * 0.7) % 4 === 3 ? "-_-" : "^_^"} tall={1.2} />
+        {host(t, { x: 600, y: floor, s: k, neck: 0, aL: 6, aR: 6, legs: 0, eyes: 2, wings: 0, tail: 140, arm: 1, screen: { sky: true, face: Math.floor(u * 0.5) % 5 === 4 ? "-_-" : "^_^" } })}
+        <div style={{ position: "absolute", left: 0, top: 0, width: 960, height: 46, background: VAPOR, fontFamily: TERM, fontSize: 40, color: INK, paddingLeft: 14, lineHeight: "46px" }}>{"~/home  (souvenir.png)"}</div>
+      </div>
+      <Ransom text="FINE, I'LL GO" y={62} size={78} t={t} t0={END + 0.2} seed={41} />
+      <Ransom text="OUTSIDE" y={160} size={88} t={t} t0={END + 0.5} seed={42} />
+      <T x={540} y={262} size={50} font={TERM} color={INK} bg={ACID} pad={8} o={ramp(u, 1.0, 1.6)}>{"by " + video.artist}</T>
+      <div style={{ position: "absolute", left: 0, top: 1760, width: 1080, height: 60, overflow: "hidden", opacity: ramp(u, 1.2, 2.0) }}>
+        <div style={{ position: "absolute", left: 1080 - ((u * 160) % 2600), top: 0, fontFamily: TERM, fontSize: 44, color: LILAC, whiteSpace: "nowrap" }}>{"★ THANKS 4 VISITING OUTSIDE ★ U R VISITOR #000001 ★ SIGN MY GUESTBOOK ★ SEE U NEXT TIME ★"}</div>
+      </div>
+      <Scan o={0.25} />
+      <Grain frame={frame} o={0.5} />
+      <Layer style={{ background: "#fff", opacity: Math.max(0, 1 - ramp(u, 0, 0.6)) * 0.9 }} />
+      <Layer style={{ background: "#000", opacity: 1 - fade }} />
+    </>
+  );
+}
+
 function Video() {
   const frame = useCurrentFrame();
   const t = frame / FPS;
@@ -1076,6 +1114,14 @@ function Video() {
   const ph = (sinceBeat(t) / (60 / 136.83)) % 1;
   const jelly = wv > 0.02 ? `skewX(${(Math.sin(ph * Math.PI * 2) * 3.5 * wv).toFixed(2)}deg) scale(${(1 + 0.07 * wv + 0.025 * wv * pulse(t, 9)).toFixed(4)}, ${(1 + 0.05 * wv - 0.035 * wv * pulse(t, 9)).toFixed(4)})` : undefined;
   const hue = between(t, 139.12, 166.96) ? (beatIndex(t, DOWNBEATS) % 4) * 90 + (bar4 ? 0 : 0) : 0;
+  if (t >= END) return (
+    <AbsoluteFill style={{ background: INK, fontVariantLigatures: "none", fontFeatureSettings: "'liga' 0, 'clig' 0", overflow: "hidden" }}>
+      <Fonts />
+      <Audio src={staticFile("song.mp3")} gainDb={-1.5} />
+      <Mix lufs={-14} ceiling={-1.5} />
+      <EndPlate t={t} />
+    </AbsoluteFill>
+  );
   return (
     <AbsoluteFill style={{ background: INK, fontVariantLigatures: "none", fontFeatureSettings: "'liga' 0, 'clig' 0", overflow: "hidden" }}>
       <Fonts />
@@ -1099,4 +1145,4 @@ function Video() {
   );
 }
 
-registerRoot(() => <Composition id="fine-ill-go-outside-fever" component={Video} width={1080} height={1920} fps={FPS} durationInFrames={Math.round(END * FPS)} />);
+registerRoot(() => <Composition id="fine-ill-go-outside-fever" component={Video} width={1080} height={1920} fps={FPS} durationInFrames={Math.round(TOTAL * FPS)} />);

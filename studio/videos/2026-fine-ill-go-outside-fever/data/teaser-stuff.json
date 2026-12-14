@@ -1,0 +1,11 @@
+{
+  "about": "Stuff: everything out there is weirder than you thought. The second verse's list (a really good stick, a dog in a jacket, a crow with secrets, a mushroom in a mushroom hat), the kick line of cans on 'There might be two!', the breakdown's 'Saw a dog! Hey!', then the finale ring of every creature with the title. Same cut-list format as teaser-fine.json.",
+  "end": 30.3, "fade_out": 0.6,
+  "card": {"at": 26.4, "y": 1010, "sub_only": true},
+  "shots": [
+    {"name": "a really good stick", "at": 0.0, "vis": 65.47},
+    {"name": "there might be two", "at": 7.033, "vis": 93.636},
+    {"name": "saw a dog hey", "at": 15.8, "vis": 166.96},
+    {"name": "the finale", "at": 22.75, "vis": 187.837}
+  ]
+}
