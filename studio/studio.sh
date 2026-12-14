@@ -186,8 +186,9 @@ youtube) # chapters for the description and lyric captions (.srt) in out/
   d="$(vdir "${1:-}")"; "$PY" "$STUDIO/tools/youtube.py" "$d"; ls "$d"/out/*.srt
   ;;
 
-publish) # a PRIVATE YouTube draft to look at and approve: studio.sh publish <slug> [--dry-run]; publish whoami; publish watermark <png>
+publish) # a PRIVATE YouTube draft to look at and approve: studio.sh publish <slug> [--dry-run]; publish whoami; publish watermark <png>; publish kit <slug> (files for an upload by hand)
   if [ "${1:-}" = whoami ] || [ "${1:-}" = watermark ]; then "$PY" "$STUDIO/tools/youtube_publish.py" "$@"; exit; fi
+  if [ "${1:-}" = kit ]; then d="$(vdir "${2:-}")"; "$PY" "$STUDIO/tools/youtube.py" "$d" >/dev/null; "$PY" "$STUDIO/tools/youtube_publish.py" kit "$d"; exit; fi  # upload by hand: out/youtube-manual/
   d="$(vdir "${1:-}")"
   if [ -n "${SHORT:-}" ]; then "$PY" "$STUDIO/tools/youtube_publish.py" short "$d" "$SHORT" "${@:2}"; exit; fi  # SHORT=<teaser>: a teaser as a Short
   "$PY" "$STUDIO/tools/youtube.py" "$d" >/dev/null

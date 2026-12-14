@@ -6,6 +6,7 @@ usage: python youtube_publish.py whoami                 (checks the login: print
        python youtube_publish.py draft videos/<slug>    (upload, or update the draft already made)
        python youtube_publish.py draft videos/<slug> --dry-run   (build everything, send nothing)
        python youtube_publish.py short videos/<slug> <teaser> [--dry-run]   (a teaser as a PRIVATE Short)
+       python youtube_publish.py kit videos/<slug>      (files to paste for an upload by hand: out/youtube-manual/)
 
 A Short (`short`): out/<Title>-Teaser-<teaser>-HQ.mp4, Private, with video.json youtube.shorts.<teaser>
 {"title", "hook"}: the description is the hook, the same credits, a link to the full video, and hashtags with
@@ -37,7 +38,7 @@ https://www.googleapis.com/auth/youtube.force-ssl, traded for a one-hour token b
 token in YOUTUBE_TOKEN, or in a cloud session a network secret for youtube.googleapis.com. The API is called on
 youtube.googleapis.com, not www.googleapis.com, so a Drive token saved for www.googleapis.com is never mixed in.
 """
-import hashlib, json, os, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request, uuid
+import hashlib, json, os, shutil, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request, uuid
 
 from google_auth import access_token
 
@@ -103,6 +104,41 @@ def teaser_srt(d, name):
     return "\n".join(f"{i + 1}\n{srt_time(a)} --> {srt_time(b)}\n{txt}\n" for i, (a, b, txt) in enumerate(rows) if b > a)
 
 
+def short_description(yt, sh, full_link=None):
+    """A Short's description: the hook, the credits, a link to the full video, hashtags with #Shorts."""
+    credits = "\n".join(f"{k}: {x}" for k, x in yt["credits"].items())
+    link = yt.get("url") or full_link
+    full = f"\n\nFull video: {link}" if link else ""
+    tags = " ".join("#" + h.lstrip("#") for h in ["Shorts", *(yt.get("hashtags") or [])])
+    return f"{sh['hook']}\n\n{credits}{full}\n\n{tags}\n".replace("<", "").replace(">", "")
+
+
+def kit(d):
+    """Everything to paste for an upload by hand in YouTube Studio (no API, no quota): out/youtube-manual/, numbered
+    in upload order: the full video's title, tags, playlist, description, captions and thumbnail, then each Short's
+    title, description and captions. Run `studio.sh youtube <slug>` first (studio.sh publish kit does)."""
+    v = json.load(open(os.path.join(d, "video.json")))
+    yt = v.get("youtube") or {}
+    disclosure(yt)
+    k = os.path.join(d, "out", "youtube-manual"); os.makedirs(k, exist_ok=True)
+    slug = os.path.basename(os.path.normpath(d))
+    shutil.copy(os.path.join(d, "out", "youtube-description.txt"), os.path.join(k, "1-full-video-description.txt"))
+    shutil.copy(os.path.join(d, "out", f"{slug}.srt"), os.path.join(k, "1-full-video-captions.srt"))
+    if yt.get("thumbnail"):
+        shutil.copy(os.path.join(d, yt["thumbnail"]), os.path.join(k, "1-full-video-thumbnail" + os.path.splitext(yt["thumbnail"])[1]))
+    pl = f"\n\nPLAYLIST\n{yt['playlist']}\n{yt.get('playlist_description', '')}" if yt.get("playlist") else ""
+    open(os.path.join(k, "1-full-video-title-and-tags.txt"), "w").write(
+        f"TITLE\n{yt['title']}\n\nTAGS (comma-separated)\n{', '.join(yt.get('tags') or [])}{pl}\n\n"
+        f"ALTERED OR SYNTHETIC CONTENT: {'Yes (' + ', '.join(yt['ai_tools']) + ')' if yt['ai_tools'] else 'No'}\n")
+    for i, (name, sh) in enumerate((yt.get("shorts") or {}).items(), 2):
+        if not os.path.exists(os.path.join(d, "data", f"teaser-{name}.json")) and not os.path.exists(os.path.join(d, "data", f"{name}.json")):
+            continue  # an old Short whose teaser is gone
+        open(os.path.join(k, f"{i}-short-{name}-title-and-description.txt"), "w").write(
+            f"TITLE\n{sh['title']}\n\nDESCRIPTION\n{short_description(yt, sh, 'PASTE THE FULL VIDEO LINK HERE')}")
+        open(os.path.join(k, f"{i}-short-{name}-captions.srt"), "w").write(teaser_srt(d, name))
+    print(k); print("\n".join(sorted(os.listdir(k))))
+
+
 def short(d, name, dry):
     global TOKEN
     v = json.load(open(os.path.join(d, "video.json")))
@@ -116,10 +152,7 @@ def short(d, name, dry):
         sys.exit(f"missing {hq}: finish the teaser first (teaser skill)")
     if len(sh["title"]) > 100:
         sys.exit(f"the title is {len(sh['title'])} characters; YouTube allows 100")
-    credits = "\n".join(f"{k}: {x}" for k, x in yt["credits"].items())
-    full = f"\n\nFull video: {yt['url']}" if yt.get("url") else ""
-    tags = " ".join("#" + h.lstrip("#") for h in ["Shorts", *(yt.get("hashtags") or [])])
-    desc = f"{sh['hook']}\n\n{credits}{full}\n\n{tags}\n".replace("<", "").replace(">", "")
+    desc = short_description(yt, sh)
     snippet = {"title": sh["title"], "description": desc, "tags": yt.get("tags") or [], "categoryId": "10",
                "defaultLanguage": "en", "defaultAudioLanguage": "en"}
     status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": bool(yt["ai_tools"])}
@@ -330,6 +363,8 @@ if __name__ == "__main__":
         watermark(a[1])
     elif a[:1] == ["short"] and len(a) >= 3:
         short(a[1], a[2], "--dry-run" in a)
+    elif a[:1] == ["kit"] and len(a) == 2:
+        kit(a[1])
     elif a[:1] == ["draft"] and len(a) >= 2:
         draft(a[1], "--dry-run" in a)
     else:
