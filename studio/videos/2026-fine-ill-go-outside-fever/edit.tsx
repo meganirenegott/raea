@@ -886,11 +886,13 @@ function Outro({ t }: { t: number }) {
       <DoorTunnel t={t} speed={1.6} />
       <Layer style={{ background: "rgba(20,8,31,0.25)" }} />
       <Parade t={t * 1.3} />
+      <Debris t={t} n={22} seed={88} speed={4} glyphs={["✦", "<3", "OK", "*", "~", "(^_^)"]} color={CREAM} />
+      <Flash amount={0.25 * pulse(t, 9, DOWNBEATS)} color={VAPOR} />
       {host(t, { x: 540, y: FEET + 250 + bob(t, 30), s: 0.6, aL, aR, screen: { sky: true, face: "^_^" } })}
       <Ransom text="FINE," y={420} size={120} t={t} t0={fin} seed={91} />
       <Ransom text="I'LL GO" y={560} size={110} t={t} t0={fin + 0.3} seed={92} />
       <Ransom text="OUTSIDE" y={690} size={130} t={t} t0={fin + 0.6} seed={93} />
-      <T x={540} y={1440} size={64} font={TERM} color={ACID} o={ramp(uu, 1.6, 2.0)} shadow={`4px 4px 0 ${INK}`}>{"$ exit  # (for now)"}</T>
+      <T x={540} y={1400} size={64} font={TERM} color={ACID} bg={INK} pad={10} o={ramp(uu, 1.6, 2.0)}>{"$ exit  # (for now)"}</T>
       <Flash amount={1 - out} color="#fff" />
     </>
   );

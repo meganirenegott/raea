@@ -309,7 +309,7 @@ function Shell({ t, i }: { t: number; i: number }) {
   // the prompt types itself in
   const typed = Math.floor(ramp(t, L.start - 0.12, L.start + 0.1) * 100);
   return (
-    <div style={{ position: "absolute", left: 50, top: 1346, width: 900, opacity: out, fontFamily: TERM, fontSize: size, lineHeight: 0.98, color: CREAM, textAlign: "left" }}>
+    <div style={{ position: "absolute", left: 66, top: 1346, width: 860, opacity: out, fontFamily: TERM, fontSize: size, lineHeight: 0.98, color: CREAM, textAlign: "left" }}>
       <span style={{ color: TEAL, fontSize: size * 0.7 }}>{"~/" + (i < 14 ? "room" : "outside") + " $ "}</span>
       {toks.map((w, k) => {
         const wt = L.words[Math.min(k, L.words.length - 1)]?.t ?? L.start;
