@@ -176,6 +176,12 @@ youtube) # chapters for the description and lyric captions (.srt) in out/
   d="$(vdir "${1:-}")"; "$PY" "$STUDIO/tools/youtube.py" "$d"; ls "$d"/out/*.srt
   ;;
 
+publish) # a PRIVATE YouTube draft to look at and approve: studio.sh publish <slug> [--dry-run]; studio.sh publish whoami
+  if [ "${1:-}" = whoami ]; then "$PY" "$STUDIO/tools/youtube_publish.py" whoami; exit; fi
+  d="$(vdir "${1:-}")"; "$PY" "$STUDIO/tools/youtube.py" "$d" >/dev/null
+  "$PY" "$STUDIO/tools/youtube_publish.py" draft "$d" "${@:2}"
+  ;;
+
 fetch)  # get a video's song and finals back from Drive (fresh machine): studio.sh fetch <slug>
   d="$(vdir "${1:-}")"; s="$(meta "$d" drive_name)"; [ -n "$s" ] || s="$(basename "$d")"
   "$PY" "$STUDIO/tools/drive.py" ls "$DRIVE_ROOT/$s"
