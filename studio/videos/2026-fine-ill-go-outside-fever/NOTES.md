@@ -94,3 +94,7 @@ breakdown is a boot log; the final break is home, still, before one last explosi
   - long-legged many-eyed round birds
   - a colossal centipede dog stalking the second chorus
   - a giant walking fish crossing the last one
+- v4 round 2: the finale is rebuilt as the big ending: a spinning rainbow burst, every creature in an orbiting ring
+  (the centipede dog, the leg-fish, the many-eyed bird, the rock with legs, the running gnome, the snail, the crow,
+  floppy birds) and the fully mutated localhost dancing over a row of bots. The colour flips stop before the
+  finale so it stays bright.

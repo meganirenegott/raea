@@ -975,18 +975,29 @@ function Outro({ t }: { t: number }) {
   const uu = t - fin;
   const out = 1 - ramp(t, END - 1.0, END - 0.1);
   const [aL, aR] = dance(t);
+  const spin = t * 1.4 + uu * uu * 0.15;
+  const ring = [
+    (x: number, y: number) => <StiltDog x={x} y={y + 120} s={0.32} t={t * 2} leg={360} long={2.6} nlegs={14} neck={160 + Math.sin(t * 5) * 90} />,
+    (x: number, y: number) => <LegFish x={x} y={y + 120} s={0.42} t={t * 1.6} col={ACID} />,
+    (x: number, y: number) => <CompassBird x={x} y={y - 40} r={60} t={t} construct={0} legLen={140} eyes={5} />,
+    (x: number, y: number) => <PolyRock x={x} y={y + 60} s={0.5} t={t * 2} tag={false} legs eye run={3} />,
+    (x: number, y: number) => <Bust x={x} y={y + 120} s={0.38} t={t * 3} id="fz" gnome shades legs />,
+    (x: number, y: number) => <DiscoSnail x={x} y={y + 60} s={0.4} t={t} stalk={2.6} />,
+    (x: number, y: number) => <StickyCrow x={x} y={y + 40} s={0.45} t={t * 2} />,
+    (x: number, y: number) => <FloppyBird x={x} y={y} s={0.6} t={t * 2} col={VAPOR} />,
+  ];
   return (
     <>
-      <DoorTunnel t={t} speed={1.6} />
-      <Layer style={{ background: "rgba(20,8,31,0.25)" }} />
-      <Parade t={t * 1.3} />
-      {[0, 1, 2, 3, 4, 5].map((j) => <Bot key={j} x={90 + j * 180} y={FEET + 60 - bounce(t + j * 0.08) * 60} s={0.42} t={t + j * 0.5} hop={bounce(t + j * 0.08)} col={[LILAC, MINT, PEACH, TEAL, ACID, VAPOR][j]} face={["^o^", "\\o/", "OK", "<3", "^_^", ":D"][j]} flip={j % 2 === 1} tall={1 + (j % 3) * 0.8} />)}
-      <Debris t={t} n={22} seed={88} speed={4} glyphs={["✦", "<3", "OK", "*", "~", "(^_^)"]} color={CREAM} />
-      <Flash amount={0.25 * pulse(t, 9, DOWNBEATS)} color={VAPOR} />
-      {host(t, { x: 540, y: FEET + 250 + bob(t, 30), s: 0.6, aL, aR, screen: { sky: true, face: "^_^" } })}
-      <Ransom text="FINE," y={420} size={120} t={t} t0={fin} seed={91} />
-      <Ransom text="I'LL GO" y={560} size={110} t={t} t0={fin + 0.3} seed={92} />
-      <Ransom text="OUTSIDE" y={690} size={130} t={t} t0={fin + 0.6} seed={93} />
+      <Layer style={{ background: `repeating-conic-gradient(from ${t * 160}deg at 50% 52%, ${VAPOR} 0deg 10deg, ${ACID} 10deg 20deg, ${TEAL} 20deg 30deg, ${LILAC} 30deg 40deg)` }} />
+      <DoorTunnel t={t} speed={2.4} o={0.55} />
+      <Debris t={t} n={26} seed={88} speed={5} glyphs={["✦", "<3", "OK", "*", "~", "(^_^)", "!!", "200 OK"]} color={CREAM} />
+      {ring.map((f, j) => { const a = spin + (j / ring.length) * Math.PI * 2; const R = 400 + 30 * Math.sin(t * 6 + j); return <React.Fragment key={j}>{f(540 + Math.cos(a) * R, 880 + Math.sin(a) * 330 - bounce(t + j * 0.05) * 40)}</React.Fragment>; })}
+      {[0, 1, 2, 3, 4, 5].map((j) => <Bot key={j} x={90 + j * 180} y={FEET + 150 - bounce(t + j * 0.08) * 70} s={0.42} t={t + j * 0.5} hop={bounce(t + j * 0.08)} col={[LILAC, MINT, PEACH, TEAL, ACID, VAPOR][j]} face={["^o^", "\\o/", "OK", "<3", "^_^", ":D"][j]} flip={j % 2 === 1} tall={1 + (j % 3) * 0.8} />)}
+      {host(t, { x: 540, y: FEET + 230 + bob(t, 40), s: 0.78, aL, aR, screen: { sky: true, face: "^_^" }, rot: Math.sin(t * BPS * Math.PI) * 6 })}
+      <Flash amount={0.18 * pulse(t, 9, DOWNBEATS)} color={VAPOR} />
+      <Ransom text="FINE," y={390} size={120} t={t} t0={fin} seed={91} />
+      <Ransom text="I'LL GO" y={530} size={110} t={t} t0={fin + 0.3} seed={92} />
+      <Ransom text="OUTSIDE" y={660} size={130} t={t} t0={fin + 0.6} seed={93} />
       <T x={540} y={1400} size={64} font={TERM} color={ACID} bg={INK} pad={10} o={ramp(uu, 1.6, 2.0)}>{"$ exit  # (for now)"}</T>
       <Flash amount={1 - out} color="#fff" />
     </>
@@ -1026,7 +1037,7 @@ function Video() {
   const wv = h ? weird(t) : 0;
   const ph = (sinceBeat(t) / (60 / 136.83)) % 1;
   const jelly = wv > 0.02 ? `skewX(${(Math.sin(ph * Math.PI * 2) * 3.5 * wv).toFixed(2)}deg) scale(${(1 + 0.07 * wv + 0.025 * wv * pulse(t, 9)).toFixed(4)}, ${(1 + 0.05 * wv - 0.035 * wv * pulse(t, 9)).toFixed(4)})` : undefined;
-  const hue = (between(t, 139.12, 166.96) || t >= 187.78) ? (beatIndex(t, DOWNBEATS) % 4) * 90 + (bar4 ? 0 : 0) : 0;
+  const hue = between(t, 139.12, 166.96) ? (beatIndex(t, DOWNBEATS) % 4) * 90 + (bar4 ? 0 : 0) : 0;
   return (
     <AbsoluteFill style={{ background: INK, fontVariantLigatures: "none", fontFeatureSettings: "'liga' 0, 'clig' 0", overflow: "hidden" }}>
       <Fonts />
