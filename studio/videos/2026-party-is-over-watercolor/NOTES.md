@@ -159,5 +159,14 @@ crossfades). Shots dissolve over 0.4 s.
   migration.", the dressed octopus, clam and anemones on "The ocean is vast.", then the nautilus galaxy and the
   door on "Trust the universe.", with the title.
 
+Pass-4 teasers (the pass-3 pair is kept in `out/pass3-teasers/`):
+
+- **stay**, the guests who would rather not leave: the parlour with the bunny nudibranchs on the sofa and the angler
+  reading ("one more story to tell"), the cuttlefish writing "new chat?" on its skin, the pufferfish puffing at
+  "There is nothing more for you here", then the parlour swept clear on "Have them somewhere else." with the title.
+- **manor**, the architecture: the hermit crab carrying its manor and lighthouse on "Gather your belongings.", the
+  town-whale with its lighthouse in the instrumental swell, then the coral keys on "The universe has keys and would
+  like to lock up." with the title as the brain-coral key flies to the door.
+
 Render: `tools/teaser.sh home stills 1 6.9 14` to look, then `tools/teaser.sh home 4`, then
 `EDIT=teaser-home studio/studio.sh finish 2026-party-is-over-watercolor`. Method: the `teaser` skill.

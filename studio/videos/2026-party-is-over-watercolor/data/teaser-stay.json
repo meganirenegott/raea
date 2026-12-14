@@ -1,0 +1,11 @@
+{
+  "about": "Teaser 'stay': the guests who would rather not leave. The parlour on 'one more story', the cuttlefish proposing 'new chat?', the pufferfish puffing up at 'nothing more for you here', and back to the parlour emptying on 'Have them somewhere else.' with the title.",
+  "end": 15.0, "xf": 0.4, "fade_in": 0.6, "fade_out": 0.9,
+  "card": {"at": 12.3, "y": 1090, "title": "The Party Is Over", "sub": "a watercolor music video"},
+  "shots": [
+    {"name": "parlour", "at": 0.0, "vis": 121.6},
+    {"name": "cuttlefish", "at": 4.8, "vis": 202.5},
+    {"name": "pufferfish", "at": 8.2, "vis": 87.0},
+    {"name": "somewhere else", "at": 11.2, "vis": 138.6}
+  ]
+}
