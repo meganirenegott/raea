@@ -5,6 +5,13 @@ usage: python youtube_publish.py whoami                 (checks the login: print
                                                           that subscribes on click; square PNG, 150x150 is best, < 1 MB)
        python youtube_publish.py draft videos/<slug>    (upload, or update the draft already made)
        python youtube_publish.py draft videos/<slug> --dry-run   (build everything, send nothing)
+       python youtube_publish.py short videos/<slug> <teaser> [--dry-run]   (a teaser as a PRIVATE Short)
+
+A Short (`short`): out/<Title>-Teaser-<teaser>-HQ.mp4, Private, with video.json youtube.shorts.<teaser>
+{"title", "hook"}: the description is the hook, the same credits, a link to the full video, and hashtags with
+#Shorts; captions are the teaser's own lyric lines (from data/teaser-<teaser>.json), and the same disclosure rule
+and label apply. YouTube makes any vertical video up to 3 minutes a Short. The Short's "Related video" link to the
+full video is set in YouTube Studio (not in the API).
 
 What `draft` sends (run `studio.sh youtube <slug>` first; studio.sh publish does):
 - the video: out/<Title>-HQ.mp4 (from video.json "final"), as Private, category Music, not made for kids, and
@@ -61,6 +68,89 @@ def call(method, url, body=None, headers=None, raw=False):
         elif "youtubeSignupRequired" in body:
             hint = "\nthis Google account has no YouTube channel yet: create one at youtube.com, then retry"
         sys.exit(f"YouTube {method} {url.split('?')[0]} -> {e.code}: {body}{hint}")
+
+
+def disclosure(yt):
+    """The studio's rule: credits and AI tools stated, every AI tool credited (the label follows ai_tools)."""
+    if not yt.get("credits") or "ai_tools" not in yt:
+        sys.exit('video.json "youtube" needs "credits" (Lyrics/Music/Visuals and what they were made with) and "ai_tools" '
+                 '(every AI tool used, [] if none) before publishing: see the disclosure rule in docs/YOUTUBE.md')
+    said = " ".join(yt["credits"].values()).lower()
+    missing = [x for x in yt["ai_tools"] if x.lower() not in said]
+    if missing:
+        sys.exit(f"the credits don't name {', '.join(missing)}: say what each AI tool made, e.g. \"Music: ..., made with {missing[0]}\"")
+    if "synthetic" in yt and bool(yt["synthetic"]) != bool(yt["ai_tools"]):
+        sys.exit('video.json youtube.synthetic disagrees with ai_tools: drop "synthetic"; the label follows ai_tools')
+
+
+def srt_time(t):
+    ms = int(round(max(t, 0) * 1000))
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
+def teaser_srt(d, name):
+    """The teaser's own lyric lines on its own clock: each shot shows the lines that start in its window."""
+    cut = json.load(open(os.path.join(d, f"data/teaser-{name}.json")))
+    L = json.load(open(os.path.join(d, "data/lyrics.json")))
+    rows, shots = [], cut["shots"]
+    for i, s in enumerate(shots):
+        end = shots[i + 1]["at"] if i + 1 < len(shots) else cut["end"]
+        lo, hi = s.get("lines") or [s["vis"] - .3, s["vis"] + (end - s["at"])]
+        for l in L:
+            if lo <= l["start"] <= hi:
+                a = l["start"] - s["vis"] + s["at"]
+                rows.append((max(a, s["at"]), min(l["end"] - s["vis"] + s["at"], end), l["text"]))
+    return "\n".join(f"{i + 1}\n{srt_time(a)} --> {srt_time(b)}\n{txt}\n" for i, (a, b, txt) in enumerate(rows) if b > a)
+
+
+def short(d, name, dry):
+    global TOKEN
+    v = json.load(open(os.path.join(d, "video.json")))
+    yt = v.get("youtube") or {}
+    disclosure(yt)
+    sh = (yt.get("shorts") or {}).get(name) or {}
+    if not sh.get("title") or not sh.get("hook"):
+        sys.exit(f'video.json youtube.shorts.{name} needs "title" and "hook"')
+    hq = os.path.join(d, "out", (v.get("final") or "").replace(".mp4", f"-Teaser-{name}-HQ.mp4"))
+    if not os.path.exists(hq):
+        sys.exit(f"missing {hq}: finish the teaser first (teaser skill)")
+    if len(sh["title"]) > 100:
+        sys.exit(f"the title is {len(sh['title'])} characters; YouTube allows 100")
+    credits = "\n".join(f"{k}: {x}" for k, x in yt["credits"].items())
+    full = f"\n\nFull video: {yt['url']}" if yt.get("url") else ""
+    tags = " ".join("#" + h.lstrip("#") for h in ["Shorts", *(yt.get("hashtags") or [])])
+    desc = f"{sh['hook']}\n\n{credits}{full}\n\n{tags}\n".replace("<", "").replace(">", "")
+    snippet = {"title": sh["title"], "description": desc, "tags": yt.get("tags") or [], "categoryId": "10",
+               "defaultLanguage": "en", "defaultAudioLanguage": "en"}
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": bool(yt["ai_tools"])}
+    srt = teaser_srt(d, name)
+    if dry:
+        print(json.dumps({"would_upload": hq, "snippet": snippet, "status": status}, indent=2, ensure_ascii=False)); print(srt)
+        return
+    TOKEN = access_token("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_TOKEN", DOC)
+    vid = sh.get("video_id")
+    if vid:
+        cur = call("GET", f"{API}/videos?part=status&id={vid}").get("items") or []
+        if not cur:
+            sys.exit(f"video.json names the Short {vid}, but YouTube has no such video: remove its video_id to upload anew")
+        call("PUT", f"{API}/videos?part=snippet", {"id": vid, "snippet": snippet})
+        st = cur[0]["status"]
+        keep = {k: st[k] for k in ("privacyStatus", "embeddable", "license", "publicStatsViewable", "publishAt") if k in st}
+        call("PUT", f"{API}/videos?part=status", {"id": vid, "status": {**keep, "selfDeclaredMadeForKids": False,
+                                                                       "containsSyntheticMedia": status["containsSyntheticMedia"]}})
+        print(f"updated the Short {vid}")
+    else:
+        vid = upload_video(hq, {"snippet": snippet, "status": status})["id"]
+        sh.update({"video_id": vid, "status": "private draft", "url": f"https://youtube.com/shorts/{vid}"})
+        yt.setdefault("shorts", {})[name] = sh; v["youtube"] = yt
+        json.dump(v, open(os.path.join(d, "video.json"), "w"), indent=2)
+        print(f"uploaded the Short as a private draft: {vid}")
+    caps = call("GET", f"{API}/captions?part=snippet&videoId={vid}").get("items") or []
+    if srt and not any(c["snippet"].get("language") == "en" and c["snippet"].get("trackKind") != "asr" for c in caps):
+        body, h = multipart({"snippet": {"videoId": vid, "language": "en", "name": "English", "isDraft": False}}, srt.encode(), "application/octet-stream")
+        call("POST", f"{UP}/captions?uploadType=multipart&part=snippet", body, h)
+        print("captions uploaded")
+    print(json.dumps({"video_id": vid, "watch": f"https://youtube.com/shorts/{vid}", "review": f"https://studio.youtube.com/video/{vid}/edit"}))
 
 
 def channel_id():
@@ -163,16 +253,7 @@ def draft(d, dry):
     for p in (hq, desc_path, srt):
         if not os.path.exists(p):
             sys.exit(f"missing {p}: run studio.sh finish (or fetch) and studio.sh youtube first")
-    # the disclosure rule: credits and AI tools stated, every AI tool credited, and labelled on YouTube
-    if not yt.get("credits") or "ai_tools" not in yt:
-        sys.exit('video.json "youtube" needs "credits" (Lyrics/Music/Visuals and what they were made with) and "ai_tools" '
-                 '(every AI tool used, [] if none) before publishing: see the disclosure rule in docs/YOUTUBE.md')
-    said = " ".join(yt["credits"].values()).lower()
-    missing = [x for x in yt["ai_tools"] if x.lower() not in said]
-    if missing:
-        sys.exit(f"the credits don't name {', '.join(missing)}: say what each AI tool made, e.g. \"Music: ..., made with {missing[0]}\"")
-    if "synthetic" in yt and bool(yt["synthetic"]) != bool(yt["ai_tools"]):
-        sys.exit('video.json youtube.synthetic disagrees with ai_tools: drop "synthetic"; the label follows ai_tools')
+    disclosure(yt)
     title = yt.get("title") or v.get("title") or slug
     if len(title) > 100:
         sys.exit(f"the title is {len(title)} characters; YouTube allows 100")
@@ -247,6 +328,8 @@ if __name__ == "__main__":
     elif a[:1] == ["watermark"] and len(a) == 2:
         TOKEN = access_token("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_TOKEN", DOC)
         watermark(a[1])
+    elif a[:1] == ["short"] and len(a) >= 3:
+        short(a[1], a[2], "--dry-run" in a)
     elif a[:1] == ["draft"] and len(a) >= 2:
         draft(a[1], "--dry-run" in a)
     else:
