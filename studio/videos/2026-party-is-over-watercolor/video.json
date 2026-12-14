@@ -24,8 +24,8 @@
     }
   },
   "youtube": {
-    "status": "not uploaded",
-    "url": null,
+    "status": "private draft",
+    "url": "https://youtu.be/RJ4ZCAqSUgk",
     "title": "The Party Is Over (Watercolor Music Video)",
     "tags": [
       "watercolor",
@@ -57,7 +57,8 @@
       "UNIVERSE": "Universe: the coral keys and the door of light",
       "FORTH": "Forth: everyone swims into the light",
       "CODA": "Coda: the lighthouse, the last lamp, go home"
-    }
+    },
+    "video_id": "RJ4ZCAqSUgk"
   },
   "final": "The-Party-Is-Over-Watercolor.mp4",
   "duration_s": 298.0,
