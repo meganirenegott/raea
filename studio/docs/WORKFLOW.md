@@ -27,6 +27,8 @@ are worked examples: read their `NOTES.md` and `edit.tsx` when starting somethin
 - A running state (costumes, counters, props) carries the story across scenes.
 - Keep text in the safe zone: 220 px clear at the top, 140 at the right, 420 at the bottom
   (the lyric card sits at y 1150, and characters' feet land around y 1095 with `cam()`).
+- The video ends with the outro: `video.json` `"outro"` seconds (15) after the song, drawn by `EndPlate` (the last
+  place as a postcard at the top, the title and `artist`, y 700–1700 kept plain for YouTube's end screen).
 
 ## 4. Look, fix, repeat: `studio.sh stills <slug> 2 34 60 ...`
 - Renders those seconds and a contact sheet (`stills/HHMMSS.png`). Aim for 2–3 passes over every section.
@@ -40,6 +42,7 @@ are worked examples: read their `NOTES.md` and `edit.tsx` when starting somethin
 - Watch motion with filmstrips: `studio.sh strip <slug> 33.3` (before `finish`, which deletes `out/raw.mp4`).
 - `studio.sh finish <slug>`: loudness to −14 LUFS / −1.5 dBTP (YouTube's level), `<Title>-HQ.mp4`
   (CRF 18, the master for YouTube), `<Title>.mp4` (CRF 23, for phones and sharing), `<Title>-project.zip`.
+  It warns when the master is no longer than the song (no outro for the end screen).
 
 ## 6. Archive and publish
 - `studio.sh drive <slug>` uploads `out/*` and the song to **AI Music Videos/<drive_name>/** (the friendly name in `video.json`, e.g. "circus"; the slug if empty) and writes the links into `video.json`.

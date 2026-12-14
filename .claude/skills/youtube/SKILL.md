@@ -8,8 +8,9 @@ description: Put a finished studio music video on YouTube as a private draft for
 The video must be finished first (`music-video` skill: `out/<Title>-HQ.mp4` exists, or `studio.sh fetch` it back).
 **It must end with an outro for the end screen** (about 15 s after the last lyric, with open space for the Subscribe
 and video boxes): YouTube can't swap a video's file, so adding one later means a new upload, a new link and the end
-screen, Shorts links and playlist redone. The watercolor video's `render/outro.js` + `tools/outro.sh` is the pattern
-(renders the outro and appends it to the finished master without re-encoding the song).
+screen, Shorts links and playlist redone. Template videos have it built in (`EndPlate`, `video.json` `"outro"`;
+`studio.sh finish` warns without it). Videos with their own renderer copy the watercolor video's `render/outro.js` +
+`tools/outro.sh` (renders the outro and appends it to the finished master without re-encoding the song).
 Everything goes up as **Private**; making it public is always the user's step. Reference: `studio/docs/YOUTUBE.md`.
 
 ## The disclosure rule: lean towards transparency
