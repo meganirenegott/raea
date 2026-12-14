@@ -25,7 +25,54 @@
     },
     "ai_tools": [
       "Suno"
-    ]
+    ],
+    "title": "Mimi Maximillion – Fine, I'll Go Outside (Internet Fever Dream Music Video)",
+    "tags": [
+      "music video",
+      "animation",
+      "vaporwave",
+      "surreal",
+      "fever dream",
+      "web 1.0",
+      "programmer humor",
+      "touch grass",
+      "go outside",
+      "weird"
+    ],
+    "hashtags": [
+      "musicvideo",
+      "vaporwave",
+      "touchgrass"
+    ],
+    "chapters": {
+      "INTRO": "It's cold. It's dark. I don't wanna.",
+      "V1": "localhost.exe: one more scroll",
+      "PRE1": "Get up, get up: out through the fridge",
+      "CH1": "Fine! OUTSIDE SUPPLY CO. and canned health",
+      "POST1": "Dog, rock, bird, tree (summoned)",
+      "V2": "A dog in a jacket, a mushroom in a mushroom hat",
+      "PRE2": "A change of temperature",
+      "CH2": "There might be two! The can kick line",
+      "INT": "The FAQ: too cold? Wear a coat.",
+      "BR": "Escher stairs: you can always come back in",
+      "CH3": "The last chorus: cans that pop",
+      "POST3": "Dog, rock, bird, tree (kaleidoscope)",
+      "BD": "Saw a dog! Hey! Found a rock! Hey!",
+      "OUT": "Home with the sky on its screen"
+    },
+    "thumbnail": "youtube-thumbnail.jpg",
+    "playlist": "Fever Dream Music Videos",
+    "playlist_description": "Music videos by Mimi Maximillion as internet fever dreams: vaporwave skies, ransom-note lyrics, robots, and creatures with too many legs.",
+    "shorts": {
+      "fine": {
+        "title": "I don't wanna. Fine. 🌳 Fine, I'll Go Outside | Mimi Maximillion",
+        "hook": "A TV-headed homebody finally logs off, walks out through the fridge and summons a dog, a rock, a bird and a tree."
+      },
+      "stuff": {
+        "title": "There might be TWO 🐕🐕 Fine, I'll Go Outside | Mimi Maximillion",
+        "hook": "A dog in a jacket, a mushroom in a mushroom hat, a kick line of canned goods and every creature at once."
+      }
+    }
   },
   "final": "Fine-I-ll-Go-Outside-Fever-Dream.mp4",
   "duration_s": 210.4
