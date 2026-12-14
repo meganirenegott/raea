@@ -2,7 +2,7 @@
   "slug": "2026-fine-ill-go-outside-fever",
   "title": "Fine, I'll Go Outside (Fever Dream)",
   "artist": "Mimi Maximillion",
-  "drive_name": "",
+  "drive_name": "go outside fever dream",
   "subtitle": "localhost.exe: a CRT-headed homebody walks out through the fridge of OUTSIDE SUPPLY CO. and climbs Escher stairs into the sky",
   "song": "Fine, I'll Go Outside",
   "style": "indie-internet DIY / open-source zine fever dream: vaporwave dither skies, melting checker floors, marble busts, Escher stairs, Dali clocks, terminal karaoke, ransom-note key words, product-label discoveries, xerox grain and glitch tears",
@@ -17,7 +17,15 @@
   },
   "youtube": {
     "status": "not uploaded",
-    "url": null
+    "url": null,
+    "credits": {
+      "Lyrics": "Mimi Maximillion",
+      "Music": "Mimi Maximillion, made with Suno",
+      "Visuals": "Mimi Maximillion, made with code"
+    },
+    "ai_tools": [
+      "Suno"
+    ]
   },
   "final": "Fine-I-ll-Go-Outside-Fever-Dream.mp4",
   "duration_s": 210.4

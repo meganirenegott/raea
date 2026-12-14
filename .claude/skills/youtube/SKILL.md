@@ -39,11 +39,8 @@ typeface, readable at 360 px wide; the main subject whole; the bottom-right corn
 user a 360 px preview, then set `"thumbnail": "youtube-thumbnail.jpg"`.
 
 ## 3. Upload
-1. `studio/studio.sh publish whoami`. If it fails, the login: before opening the form, tell the user to get an access
-   token in the OAuth Playground (gear → own Client ID/secret; scope
-   `https://www.googleapis.com/auth/youtube.force-ssl`; Step 2 → Refresh access token / Exchange; copy `ya29…`),
-   because the form covers the chat. Then `request_credential` for `youtube.googleapis.com` (bearer). It lasts an
-   hour. (The refresh-token variables in YOUTUBE.md would end this, but have not worked in a session yet.)
+1. `studio/studio.sh publish whoami`. If it fails, follow the `google-login` skill (direct links, steps, the form for
+   `youtube.googleapis.com`). (The refresh-token variables in YOUTUBE.md would end this, but have not worked in a session yet.)
 2. `studio/studio.sh publish <slug> --dry-run`, then without it. Re-running updates the draft, never re-uploads.
    **Quota:** 10,000 units a day, an upload costs 1,600 (about 6 a day; captions, thumbnails and updates take more).
    Upload the full video and its Shorts once, after the outro and thumbnail are settled. On `quotaExceeded`, wait
