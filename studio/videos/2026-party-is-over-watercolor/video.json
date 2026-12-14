@@ -44,7 +44,6 @@
       "musicvideo",
       "animation"
     ],
-    "thumbnail_at": 193.0,
     "chapters": {
       "ARRIVAL": "Arrival: the radiolarian disco ball",
       "MIGRATION": "Migration: the whale with a town on its back, and the hermit crab's manor",
@@ -59,7 +58,8 @@
       "CODA": "Coda: the lighthouse, the last lamp, go home"
     },
     "video_id": "RJ4ZCAqSUgk",
-    "thumbnail_set": true
+    "thumbnail_set": true,
+    "thumbnail": "youtube-thumbnail.jpg"
   },
   "final": "The-Party-Is-Over-Watercolor.mp4",
   "duration_s": 298.0,

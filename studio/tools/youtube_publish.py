@@ -9,10 +9,11 @@ What `draft` sends (run `studio.sh youtube <slug>` first; studio.sh publish does
   "altered or synthetic content: no" (the art is stylized animation drawn by code, not realistic footage);
 - the title and tags from video.json "youtube", the description from out/youtube-description.txt;
 - the lyric captions out/<slug>.srt as English subtitles;
-- a 1280x720 thumbnail: the frame at youtube.thumbnail_at seconds, over a blurred fill of itself.
+- a 1280x720 thumbnail: video.json youtube.thumbnail (an image in the video folder, e.g. composed key art), or else
+  the frame at youtube.thumbnail_at seconds over a blurred fill of itself. It is sent again whenever the image changes.
 
 It is safe to re-run: when video.json already has youtube.video_id, the draft's title, description and tags are
-updated and the video is not uploaded again; captions and the thumbnail are sent again only if missing.
+updated and the video is not uploaded again; captions are sent only if missing.
 Nothing is ever made public: you approve it in YouTube Studio by changing Visibility.
 
 Login (see docs/YOUTUBE.md): YOUTUBE_REFRESH_TOKEN, made with your own OAuth client and the scope
@@ -20,7 +21,7 @@ https://www.googleapis.com/auth/youtube.force-ssl, traded for a one-hour token b
 token in YOUTUBE_TOKEN, or in a cloud session a network secret for youtube.googleapis.com. The API is called on
 youtube.googleapis.com, not www.googleapis.com, so a Drive token saved for www.googleapis.com is never mixed in.
 """
-import json, os, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request, uuid
+import hashlib, json, os, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request, uuid
 
 from google_auth import access_token
 
@@ -119,7 +120,15 @@ def draft(d, dry):
     snippet = {"title": title, "description": open(desc_path).read(), "tags": yt.get("tags") or [],
                "categoryId": "10", "defaultLanguage": "en", "defaultAudioLanguage": "en"}
     status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}
-    thumb = thumbnail(hq, yt.get("thumbnail_at", 0), os.path.join(d, "out/youtube-thumbnail.jpg"))
+    if yt.get("thumbnail"):
+        thumb = os.path.join(d, yt["thumbnail"])
+        if not os.path.exists(thumb):
+            sys.exit(f"missing the thumbnail {thumb} named in video.json")
+        if os.path.getsize(thumb) > 2 * 1024 * 1024:
+            sys.exit(f"{thumb} is over YouTube's 2 MB limit for thumbnails")
+    else:
+        thumb = thumbnail(hq, yt.get("thumbnail_at", 0), os.path.join(d, "out/youtube-thumbnail.jpg"))
+    thumb_sha = hashlib.sha1(open(thumb, "rb").read()).hexdigest()
     if dry:
         print(json.dumps({"would_upload": hq, "snippet": {**snippet, "description": f"({len(snippet['description'])} characters)"},
                           "status": status, "captions": srt, "thumbnail": thumb,
@@ -147,10 +156,11 @@ def draft(d, dry):
                             open(srt, "rb").read(), "application/octet-stream")
         call("POST", f"{UP}/captions?uploadType=multipart&part=snippet", body, h)
         print("captions uploaded")
-    if not yt.get("thumbnail_set"):
+    if yt.get("thumbnail_sent") != thumb_sha:
         try:
             call("POST", f"{UP}/thumbnails/set?videoId={vid}", open(thumb, "rb").read(), {"Content-Type": "image/jpeg"})
-            yt["thumbnail_set"] = True
+            yt["thumbnail_sent"] = thumb_sha
+            yt.pop("thumbnail_set", None)
             v["youtube"] = yt
             json.dump(v, open(os.path.join(d, "video.json"), "w"), indent=2)
             print("thumbnail set")

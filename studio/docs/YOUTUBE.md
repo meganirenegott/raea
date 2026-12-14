@@ -11,7 +11,8 @@ ffmpeg -ss 33.3 -t 45 -i out/Title-HQ.mp4 -c:v libx264 -crf 18 -c:a aac -b:a 256
 ## What goes up, and where it comes from
 - **Title, tags, chapter titles, thumbnail moment, hashtags:** `video.json` → `"youtube"`:
   `title`, `tags`, `chapters` (section code → title, e.g. `"MIGRATION": "Migration: the whale town"`),
-  `thumbnail_at` (seconds; pick a frame without lyrics on screen), `hashtags`.
+  `thumbnail` (an image in the video folder: composed key art reads best, e.g. the watercolor video's
+  `tools/hero.js` → `youtube-thumbnail.jpg`) or else `thumbnail_at` (seconds; a frame without lyrics), `hashtags`.
 - **Description:** `youtube.txt` in the video folder is the hand-written top (the idea, what to look for). `studio.sh
   youtube <slug>` adds the chapters (at least 10 s each, the first at `0:00`), the lyrics and the hashtags, and writes
   `out/youtube-description.txt`. YouTube allows 5000 characters and no `<` `>`; the tool checks both.
