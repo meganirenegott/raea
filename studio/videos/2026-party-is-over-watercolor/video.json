@@ -24,8 +24,6 @@
     }
   },
   "youtube": {
-    "status": "private draft",
-    "url": "https://youtu.be/RJ4ZCAqSUgk",
     "title": "Mimi Maximillion \u2013 The Party Is Over (Watercolor Music Video)",
     "tags": [
       "watercolor",
@@ -57,9 +55,7 @@
       "FORTH": "Forth: everyone swims into the light",
       "CODA": "Coda: the lighthouse, the last lamp, go home"
     },
-    "video_id": "RJ4ZCAqSUgk",
     "thumbnail": "youtube-thumbnail.jpg",
-    "thumbnail_sent": "3386d3a1c38fa1428d428eb40f9654e39538d4a4",
     "playlist": "Watercolor Music Videos",
     "playlist_description": "Music videos by Mimi Maximillion, painted in watercolor with code: whales carrying towns, guests who will not leave, and the sea after hours.",
     "playlist_id": "PLDV_q_F3R6dE",
@@ -98,7 +94,17 @@
         "status": "private draft",
         "url": "https://youtube.com/shorts/5G5TI0VCMGQ"
       }
-    }
+    },
+    "replaced_drafts": [
+      {
+        "video_id": "RJ4ZCAqSUgk",
+        "why": "re-uploaded with a 15 s outro for the end screen"
+      }
+    ],
+    "video_id": "0TFYjPPDaPI",
+    "status": "private draft",
+    "url": "https://youtu.be/0TFYjPPDaPI",
+    "thumbnail_sent": "3386d3a1c38fa1428d428eb40f9654e39538d4a4"
   },
   "final": "The-Party-Is-Over-Watercolor.mp4",
   "duration_s": 298.0,
