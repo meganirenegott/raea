@@ -59,7 +59,7 @@
     },
     "video_id": "RJ4ZCAqSUgk",
     "thumbnail": "youtube-thumbnail.jpg",
-    "thumbnail_sent": "8620662246b1e6273585feb858b32c82fbad70bb",
+    "thumbnail_sent": "3386d3a1c38fa1428d428eb40f9654e39538d4a4",
     "playlist": "Watercolor Music Videos",
     "playlist_description": "Music videos by Mimi Maximillion, painted in watercolor with code: whales carrying towns, guests who will not leave, and the sea after hours.",
     "playlist_id": "PLDV_q_F3R6dE",
@@ -85,6 +85,14 @@
         "video_id": "n1H5D8kSOQ0",
         "status": "private draft",
         "url": "https://youtube.com/shorts/n1H5D8kSOQ0"
+      },
+      "stay-30": {
+        "title": "The guests who won't leave \ud83d\udc21 The Party Is Over | Mimi Maximillion",
+        "hook": "The party at the bottom of the sea is over. The guests have other plans: one more story, one more chat, one more puff."
+      },
+      "manor-30": {
+        "title": "A whole town on a whale \ud83d\udc0b The Party Is Over | Mimi Maximillion",
+        "hook": "A hermit crab carries its manor home, a whale carries a town with a lighthouse, and the universe has keys."
       }
     }
   },

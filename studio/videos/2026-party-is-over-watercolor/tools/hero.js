@@ -1,5 +1,5 @@
 // Render the composed 16:9 key-art picture (render/hero.js) to work/hero.png at 1920x1080, and a 1280x720 JPEG under
-// 2 MB for YouTube to youtube-thumbnail.jpg in the video folder (video.json youtube.thumbnail names it for studio.sh publish).
+// 2 MB for YouTube (lightly sharpened: a still is judged at a glance, unlike a frame in motion) to youtube-thumbnail.jpg in the video folder (video.json youtube.thumbnail names it for studio.sh publish).
 // usage: node tools/hero.js ["title"] ["subtitle"]
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
@@ -19,6 +19,6 @@ const [title = 'The Party Is Over', sub = 'a watercolor music video'] = process.
   fs.mkdirSync(path.join(ROOT, 'work'), { recursive: true }); fs.mkdirSync(path.join(ROOT, 'out'), { recursive: true });
   const png = path.join(ROOT, 'work/hero.png'), jpg = path.join(ROOT, 'youtube-thumbnail.jpg');
   fs.writeFileSync(png, Buffer.from(url.split(',')[1], 'base64'));
-  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', png, '-vf', 'scale=1280:720:flags=lanczos', '-q:v', '2', jpg]);
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', png, '-vf', 'scale=1280:720:flags=lanczos,unsharp=5:5:0.7:5:5:0,eq=contrast=1.06:saturation=1.08', '-q:v', '2', jpg]);
   console.log(png); console.log(jpg, Math.round(fs.statSync(jpg).size / 1024) + ' KB');
 })();

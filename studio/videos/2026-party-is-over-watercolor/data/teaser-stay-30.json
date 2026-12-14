@@ -1,0 +1,51 @@
+{
+  "about": "Teaser 'stay-30' (a ~35 s Short): the guests who would rather not leave, each moment given time to land. The parlour on 'one more story to tell', the pufferfish puffing up at 'nothing more for you here', the cuttlefish's whole escalation ('new chat?' to 'stack chairs?' to '...fine.'), then the parlour swept clear on 'Have them somewhere else.' and the title over the empty room. Opens on the picture, ends on the held title so the loop is gentle.",
+  "end": 36.0,
+  "xf": 0.5,
+  "fade_in": 0.0,
+  "fade_out": 0.4,
+  "card": {
+    "at": 33.2,
+    "y": 1060,
+    "title": "The Party Is Over",
+    "sub": "a watercolor music video"
+  },
+  "shots": [
+    {
+      "name": "parlour",
+      "at": 0.0,
+      "vis": 121.8,
+      "lines": [
+        121.5,
+        127.6
+      ]
+    },
+    {
+      "name": "pufferfish",
+      "at": 5.8,
+      "vis": 86.9,
+      "lines": [
+        86.6,
+        92.6
+      ]
+    },
+    {
+      "name": "cuttlefish",
+      "at": 11.5,
+      "vis": 202.6,
+      "lines": [
+        202.3,
+        218.4
+      ]
+    },
+    {
+      "name": "somewhere else",
+      "at": 27.3,
+      "vis": 133.4,
+      "lines": [
+        134.1,
+        142.0
+      ]
+    }
+  ]
+}
