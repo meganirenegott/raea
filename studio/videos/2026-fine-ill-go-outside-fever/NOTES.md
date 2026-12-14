@@ -130,3 +130,23 @@ breakdown is a boot log; the final break is home, still, before one last explosi
     under-construction barriers join the beat stickers
   - the hoodie gets polka dots and stitches, and the dog gets spots
 - **More bots per chorus:** two, then four, then six.
+
+## The outro and the teasers
+- **The outro:** the video runs 15 s past the song (`video.json` `outro`; `EndPlate` in `film.tsx`).
+  - It shows the title and artist as a ransom note over a "~/home (souvenir.png)" postcard: localhost back on the
+    couch with the tail it brought home, the rock and a sleepy bot.
+  - A guestbook marquee runs along the bottom. y 700–1700 stays plain for YouTube's Subscribe and next-video elements.
+- **Code layout:** `film.tsx` is the whole film at a song second. `edit.tsx` is the full video, and `teasers.tsx`
+  replays the film through a cut list.
+- **Teaser cuts:** cuts land on downbeats at the same offset on both sides, so the beat never stumbles. Each cut
+  hits with a flash, a tear and a zoom punch. Only each shot's own lyric lines show. `art/teaser_audio.py <teaser>`
+  cuts the sound.
+- **`teaser-fine` (25.7 s), the reluctant start:**
+  1. "I don't wanna. Fine." in the dark room
+  2. the first chorus drop (the can pyramid)
+  3. "Go outside, hey!" into DOG, ROCK, BIRD, TREE, the totem, and the title on "Let's go out and see."
+- **`teaser-stuff` (30.3 s), everything out there is weirder:**
+  1. the second verse's list (the good stick, the thick dog in a jacket)
+  2. "There might be two!" and the kick line
+  3. the breakdown's "Saw a dog! Hey!"
+  4. the finale ring of every creature with the title

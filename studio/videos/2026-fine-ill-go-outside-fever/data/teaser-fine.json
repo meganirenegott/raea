@@ -1,7 +1,7 @@
 {
   "about": "Fine: the reluctant start. 'I don't wanna. Fine.' in the dark room, then the first chorus drops (the can pyramid, the walk), then 'Go outside, hey!' into the DOG, ROCK, BIRD, TREE blast and totem, and the title on 'Let's go out and see.' Each shot runs from `at` (teaser seconds) to the next shot's `at`; `vis` is the song second it starts from (the sound follows the picture). Cuts land on downbeats, at the same offset on both sides, so the beat never stumbles.",
   "end": 25.7, "fade_out": 0.5,
-  "card": {"at": 23.55, "y": 720},
+  "card": {"at": 23.2, "y": 720},
   "shots": [
     {"name": "i don't wanna", "at": 0.0, "vis": 4.3},
     {"name": "fine! i'll go for a walk", "at": 4.333, "vis": 36.978},

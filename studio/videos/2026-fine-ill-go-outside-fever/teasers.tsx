@@ -14,16 +14,16 @@ const FPS = 30;
 const shotAt = (shots: Shot[], T: number) => { let i = 0; while (i + 1 < shots.length && shots[i + 1].at <= T) i++; return i; };
 
 /** the title: a ransom note slapped down on the beat, the artist and a "full video" tag under it */
-function Card({ T, c }: { T: number; c: Cut["card"] }) {
-  if (T < c.at) return null;
-  const u = T - c.at;
+function Card({ now, c }: { now: number; c: Cut["card"] }) {
+  if (now < c.at) return null;
+  const u = now - c.at;
   const tag = backOut(ramp(u, c.sub_only ? 0 : 0.7, (c.sub_only ? 0 : 0.7) + 0.3));
   return (
     <>
       {!c.sub_only && <Layer style={{ background: `rgba(20,8,31,${0.55 * easeOut(ramp(u, 0, 0.25))})` }} />}
-      {!c.sub_only && <Ransom text="FINE, I'LL GO" y={c.y} size={104} t={T} t0={c.at} seed={61} jump={0.5} />}
-      {!c.sub_only && <Ransom text="OUTSIDE!" y={c.y + 140} size={124} t={T} t0={c.at + 0.25} seed={62} jump={0.5} />}
-      <div style={{ position: "absolute", left: 140, top: c.y + (c.sub_only ? 0 : 310), width: 800, transform: `scale(${tag}) rotate(${-3 + Math.sin(T * 7) * 2}deg)`, opacity: clamp(tag * 3) }}>
+      {!c.sub_only && <Ransom text="FINE, I'LL GO" y={c.y} size={104} t={now} t0={c.at} seed={61} jump={0.5} />}
+      {!c.sub_only && <Ransom text="OUTSIDE!" y={c.y + 140} size={124} t={now} t0={c.at + 0.25} seed={62} jump={0.5} />}
+      <div style={{ position: "absolute", left: 140, top: c.y + (c.sub_only ? 0 : 310), width: 800, transform: `scale(${tag}) rotate(${-3 + Math.sin(now * 7) * 2}deg)`, opacity: clamp(tag * 3) }}>
         <T x={400} y={0} size={56} font={TERM} color={INK} bg={ACID} pad={10}>{video.artist}</T>
         <T x={400} y={88} size={52} font={TERM} color={CREAM} bg={VAPOR} pad={10}>{"▶ full video on the channel"}</T>
       </div>
@@ -53,7 +53,7 @@ export function Teaser({ cut, audio }: { cut: Cut; audio: string }) {
       </Layer>
       {hit > 0.02 && <Tear t={T} amount={hit} seed={i * 7} />}
       <Flash amount={0.3 * hit} color={i % 2 ? VAPOR : "#fff6e0"} />
-      <Card T={T} c={cut.card} />
+      <Card now={T} c={cut.card} />
       <Layer style={{ background: "#000", opacity: ramp(T, cut.end - cut.fade_out, cut.end) }} />
     </AbsoluteFill>
   );
