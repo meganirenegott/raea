@@ -84,6 +84,10 @@ videos to your own channel as private drafts for you to review. It can take days
 review everything, and publish by uploading the same HQ file by hand (the manual steps below), pasting
 `out/youtube-description.txt`.
 
+**Shorts (the teasers):** `SHORT=<teaser> studio/studio.sh publish <slug>` uploads `out/<Title>-Teaser-<teaser>-HQ.mp4`
+as a Private Short with `video.json` `youtube.shorts.<teaser>` (`title`, `hook`), the same credits and label, a link to
+the full video and captions cut to the teaser's own lyric lines. Set its **Related video** in Studio.
+
 **Subscribe button:** `studio/studio.sh publish watermark <png>` sets the channel's watermark, a small image in the
 corner of every video that subscribes on click (square, 150×150, under 1 MB; the watercolor video's `tools/badge.js`
 paints a lighthouse one). **End screens** are not in the API: add them in Studio (Editor → End screen).

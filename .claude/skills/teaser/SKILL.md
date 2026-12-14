@@ -65,6 +65,8 @@ EDIT=teaser-<name> ./studio.sh finish <slug>       # <Title>-Teaser-<name>(-HQ).
 - Commit the cut lists and tools, then push. Merge into main when the user asked for that on this video.
 
 ## Posting
-Teasers go on YouTube as Shorts once the full video is public, with **Related video** set to it. The same
+Teasers go on YouTube as Shorts: give each a `title` and one-line `hook` in `video.json` `youtube.shorts.<name>`,
+then `SHORT=<name> studio/studio.sh publish <slug>` makes a Private Short (credits, label, a link to the full video,
+the teaser's own captions). The user publishes them after the full video, and sets **Related video** to it in Studio. The same
 disclosure rule as the full video applies (`youtube` skill): credits naming every AI tool in the description,
 and the "altered or synthetic content" label on when any AI tool made part of it.

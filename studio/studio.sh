@@ -178,7 +178,9 @@ youtube) # chapters for the description and lyric captions (.srt) in out/
 
 publish) # a PRIVATE YouTube draft to look at and approve: studio.sh publish <slug> [--dry-run]; publish whoami; publish watermark <png>
   if [ "${1:-}" = whoami ] || [ "${1:-}" = watermark ]; then "$PY" "$STUDIO/tools/youtube_publish.py" "$@"; exit; fi
-  d="$(vdir "${1:-}")"; "$PY" "$STUDIO/tools/youtube.py" "$d" >/dev/null
+  d="$(vdir "${1:-}")"
+  if [ -n "${SHORT:-}" ]; then "$PY" "$STUDIO/tools/youtube_publish.py" short "$d" "$SHORT" "${@:2}"; exit; fi  # SHORT=<teaser>: a teaser as a Short
+  "$PY" "$STUDIO/tools/youtube.py" "$d" >/dev/null
   "$PY" "$STUDIO/tools/youtube_publish.py" draft "$d" "${@:2}"
   ;;
 
