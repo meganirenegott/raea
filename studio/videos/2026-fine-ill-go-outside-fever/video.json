@@ -38,7 +38,7 @@
     "ai_tools": [
       "Suno"
     ],
-    "title": "Mimi Maximillion \u2013 Fine, I'll Go Outside (Internet Fever Dream Music Video)",
+    "title": "Mimi Maximillion – Fine, I'll Go Outside (Internet Fever Dream Music Video)",
     "tags": [
       "music video",
       "animation",
@@ -59,11 +59,11 @@
     "chapters": {
       "INTRO": "It's cold. It's dark. I don't wanna.",
       "V1": "localhost.exe: one more scroll",
-      "PRE1": "Get up, get up: out through the fridge",
+      "PRE1": "Get up, get up: out through the fridge to canned health",
       "CH1": "Fine! OUTSIDE SUPPLY CO. and canned health",
       "POST1": "Dog, rock, bird, tree (summoned)",
       "V2": "A dog in a jacket, a mushroom in a mushroom hat",
-      "PRE2": "A change of temperature",
+      "PRE2": "A change of temperature: there might be two!",
       "CH2": "There might be two! The can kick line",
       "INT": "The FAQ: too cold? Wear a coat.",
       "BR": "Escher stairs: you can always come back in",
@@ -77,11 +77,11 @@
     "playlist_description": "Music videos by Mimi Maximillion as internet fever dreams: vaporwave skies, ransom-note lyrics, robots, and creatures with too many legs.",
     "shorts": {
       "fine": {
-        "title": "I don't wanna. Fine. \ud83c\udf33 Fine, I'll Go Outside | Mimi Maximillion",
+        "title": "I don't wanna. Fine. 🌳 Fine, I'll Go Outside | Mimi Maximillion",
         "hook": "A TV-headed homebody finally logs off, walks out through the fridge and summons a dog, a rock, a bird and a tree."
       },
       "stuff": {
-        "title": "There might be TWO \ud83d\udc15\ud83d\udc15 Fine, I'll Go Outside | Mimi Maximillion",
+        "title": "There might be TWO 🐕🐕 Fine, I'll Go Outside | Mimi Maximillion",
         "hook": "A dog in a jacket, a mushroom in a mushroom hat, a kick line of canned goods and every creature at once."
       }
     }
