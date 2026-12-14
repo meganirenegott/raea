@@ -1,6 +1,6 @@
 ---
 name: teaser
-description: Make short promo teasers (usually two 15-second, 9:16 cuts) for a finished music video in studio/videos: pick distinct moments of the song, write a cut list per teaser, check stills, render, finish to -14 LUFS, archive to Drive, commit and push. Use when the user asks for a teaser, promo, trailer, short, reel or social clip of one of the studio's music videos.
+description: Make short promo teasers (usually two cuts of about 30 seconds, 9:16) for a finished music video in studio/videos: pick distinct moments of the song, write a cut list per teaser, check stills, render, finish to -14 LUFS, archive to Drive, commit and push. Use when the user asks for a teaser, promo, trailer, short, reel or social clip of one of the studio's music videos.
 ---
 
 # Teasers for a studio music video
@@ -15,9 +15,10 @@ be finished first (see the `music-video` skill); read its folder's `NOTES.md` be
   and close (a room, a character, a punchline), one vast and strange (the big creatures, the cosmos).
   Never reuse a scene across the pair.
 - List the lyric timings (`data/lyrics.json`: `start`, `sungEnd`) and the loud points (`data/energy.json`,
-  or `media/song.song.json` beats in raea videos). A teaser is about 3 shots in 15 s:
-  a **hook** of 6–8 s on one complete, funny or striking line; a **turn** of about 3 s; an **ending**
-  of 4–5 s on a short line, with the title card arriving about 3 s before the end.
+  or `media/song.song.json` beats in raea videos). A teaser is 3–4 shots in **about 30 s** (25–40 s; 15 s
+  felt rushed to the user): a **hook** of 6–8 s on one complete, funny or striking line, middle shots of 6–16 s
+  that each finish their lines, an **ending** on a short line with the title card arriving about 3 s before the
+  end, over the same scene (check the scene doesn't change under the card). Let a shot breathe rather than add one.
 - Start a shot a beat before its lyric starts (≈0.3 s) and end it after `sungEnd`, never mid-word.
   The sound follows the picture (same song seconds), so lyrics stay in sync. Prefer moments where the
   music swells at the end.
@@ -26,7 +27,7 @@ be finished first (see the `music-video` skill); read its folder's `NOTES.md` be
 ## 2. Write the cut list: `data/teaser-<name>.json`
 ```json
 { "about": "the idea in one sentence",
-  "end": 15.0, "xf": 0.4, "fade_in": 0.6, "fade_out": 0.9,
+  "end": 30.0, "xf": 0.5, "fade_in": 0.0, "fade_out": 0.4,
   "card": {"at": 11.8, "y": 1600, "title": "The Party Is Over", "sub": "a watercolor music video"},
   "shots": [ {"name": "dollhouse", "at": 0.0, "vis": 144.5}, {"name": "seriously", "at": 6.9, "vis": 259.6} ] }
 ```
@@ -58,7 +59,8 @@ Render in the background and wait for it to exit; run one teaser at a time (each
 EDIT=teaser-<name> ./studio.sh strip <slug> 6      # motion check around a dissolve
 EDIT=teaser-<name> ./studio.sh finish <slug>       # <Title>-Teaser-<name>(-HQ).mp4 at -14 LUFS
 ```
-- Confirm 15.0 s, 1080x1920 and -14 LUFS (±0.5) for each one.
+- Confirm the cut's `end` length, 1080x1920 and -14 LUFS (±0.5) for each one. `fade_in: 0` opens on the picture
+  (better for Shorts, whose first frame is the preview).
 - Send both share copies to the user with SendUserFile and say which moments each one uses.
 - `./studio.sh drive <slug>` uploads them next to the full video. Check the token first, as described in the `music-video` skill.
 - Add a "Teasers" section to the video's `NOTES.md` (the idea of each, its moments).
