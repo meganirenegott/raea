@@ -25,7 +25,39 @@
   },
   "youtube": {
     "status": "not uploaded",
-    "url": null
+    "url": null,
+    "title": "The Party Is Over (Watercolor Music Video)",
+    "tags": [
+      "watercolor",
+      "music video",
+      "animation",
+      "ocean",
+      "whale",
+      "deep sea",
+      "bioluminescence",
+      "spoken word",
+      "surreal",
+      "whimsical"
+    ],
+    "hashtags": [
+      "watercolor",
+      "musicvideo",
+      "animation"
+    ],
+    "thumbnail_at": 193.0,
+    "chapters": {
+      "ARRIVAL": "Arrival: the radiolarian disco ball",
+      "MIGRATION": "Migration: the whale with a town on its back, and the hermit crab's manor",
+      "RELEASE": "Release: the sea star lets go, the pufferfish puffs up",
+      "BREATH": "Breath: the giant jelly breathes in, breathes out",
+      "LINGER": "Linger: the parlour, where there's always one more story",
+      "HABITAT": "Habitat: the bedroom, the fridge, the sleeping nudibranch",
+      "CLEANERS": "Cleaners: the conga crabs who aren't sure where the exit is",
+      "NEEDS": "Needs: the cuttlefish proposes \"new chat?\"",
+      "UNIVERSE": "Universe: the coral keys and the door of light",
+      "FORTH": "Forth: everyone swims into the light",
+      "CODA": "Coda: the lighthouse, the last lamp, go home"
+    }
   },
   "final": "The-Party-Is-Over-Watercolor.mp4",
   "duration_s": 298.0,

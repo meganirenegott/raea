@@ -1,0 +1,171 @@
+"""Upload a finished video to YouTube as a PRIVATE draft, ready for you to look at and approve.
+
+usage: python youtube_publish.py whoami                 (checks the login: prints the channel's name; uploads nothing)
+       python youtube_publish.py draft videos/<slug>    (upload, or update the draft already made)
+       python youtube_publish.py draft videos/<slug> --dry-run   (build everything, send nothing)
+
+What `draft` sends (run `studio.sh youtube <slug>` first; studio.sh publish does):
+- the video: out/<Title>-HQ.mp4 (from video.json "final"), as Private, category Music, not made for kids, and
+  "altered or synthetic content: no" (the art is stylized animation drawn by code, not realistic footage);
+- the title and tags from video.json "youtube", the description from out/youtube-description.txt;
+- the lyric captions out/<slug>.srt as English subtitles;
+- a 1280x720 thumbnail: the frame at youtube.thumbnail_at seconds, over a blurred fill of itself.
+
+It is safe to re-run: when video.json already has youtube.video_id, the draft's title, description and tags are
+updated and the video is not uploaded again; captions and the thumbnail are sent again only if missing.
+Nothing is ever made public: you approve it in YouTube Studio by changing Visibility.
+
+Login (see docs/YOUTUBE.md): YOUTUBE_REFRESH_TOKEN, made with your own OAuth client and the scope
+https://www.googleapis.com/auth/youtube.force-ssl, traded for a one-hour token by google_auth.py; or a pasted access
+token in YOUTUBE_TOKEN, or in a cloud session a network secret for youtube.googleapis.com. The API is called on
+youtube.googleapis.com, not www.googleapis.com, so a Drive token saved for www.googleapis.com is never mixed in.
+"""
+import json, os, subprocess, sys, tempfile, urllib.error, urllib.parse, urllib.request, uuid
+
+from google_auth import access_token
+
+API = "https://youtube.googleapis.com/youtube/v3"
+UP = "https://youtube.googleapis.com/upload/youtube/v3"
+DOC = "docs/YOUTUBE.md"
+TOKEN = None
+
+
+def call(method, url, body=None, headers=None, raw=False):
+    h = {"Authorization": f"Bearer {TOKEN}", **(headers or {})}
+    data = body if isinstance(body, (bytes, type(None))) else json.dumps(body).encode()
+    if data is not None and "Content-Type" not in h:
+        h["Content-Type"] = "application/json; charset=UTF-8"
+    req = urllib.request.Request(url, data=data, headers=h, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            return r if raw else json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        body = e.read().decode()[:600]
+        hint = ""
+        if e.code == 401:
+            hint = f"\nthe login was refused: see 'If it stops working' in {DOC}"
+        elif "insufficientPermissions" in body or "ACCESS_TOKEN_SCOPE_INSUFFICIENT" in body:
+            hint = "\nthe token lacks the youtube.force-ssl scope: make the refresh token again with that scope"
+        elif "quotaExceeded" in body:
+            hint = "\nthe API's daily quota is used up; it resets at midnight Pacific time"
+        elif "youtubeSignupRequired" in body:
+            hint = "\nthis Google account has no YouTube channel yet: create one at youtube.com, then retry"
+        sys.exit(f"YouTube {method} {url.split('?')[0]} -> {e.code}: {body}{hint}")
+
+
+def whoami():
+    r = call("GET", f"{API}/channels?part=snippet&mine=true")
+    items = r.get("items") or []
+    if not items:
+        sys.exit("the login works, but this Google account has no YouTube channel: create one at youtube.com")
+    print("YouTube login works for the channel:", items[0]["snippet"]["title"])
+
+
+def thumbnail(video, at, out):
+    """A 1280x720 JPEG: the vertical frame centred over a darkened, blurred fill of itself."""
+    f = ("[0:v]split[a][b];[a]scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,boxblur=30:3,"
+         "eq=brightness=-0.12[bg];[b]scale=-2:720[fg];[bg][fg]overlay=(W-w)/2:0")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(at), "-i", video, "-frames:v", "1",
+                    "-filter_complex", f, "-q:v", "3", out], check=True)
+    if os.path.getsize(out) > 2 * 1024 * 1024:  # YouTube's limit for a thumbnail
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", out, "-q:v", "8", out + ".jpg"], check=True)
+        os.replace(out + ".jpg", out)
+    return out
+
+
+def upload_video(path, meta):
+    size = os.path.getsize(path)
+    r = call("POST", f"{UP}/videos?uploadType=resumable&part=snippet,status", meta,
+             {"X-Upload-Content-Length": str(size), "X-Upload-Content-Type": "video/mp4"}, raw=True)
+    session, done, chunk, result = r.headers["Location"], 0, 32 * 1024 * 1024, None
+    with open(path, "rb") as fh:
+        while done < size:
+            buf = fh.read(chunk)
+            end = done + len(buf) - 1
+            req = urllib.request.Request(session, data=buf, method="PUT", headers={
+                "Content-Range": f"bytes {done}-{end}/{size}", "Authorization": f"Bearer {TOKEN}"})
+            try:
+                with urllib.request.urlopen(req, timeout=900) as resp:
+                    result = json.loads(resp.read())
+            except urllib.error.HTTPError as e:
+                if e.code != 308:
+                    sys.exit(f"video upload failed at byte {done}: {e.code} {e.read().decode()[:400]}")
+            done = end + 1
+            print(f"  video: {done * 100 // size}%", file=sys.stderr)
+    return result
+
+
+def multipart(meta, payload, ctype):
+    b = uuid.uuid4().hex
+    body = (f"--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{json.dumps(meta)}\r\n"
+            f"--{b}\r\nContent-Type: {ctype}\r\n\r\n").encode() + payload + f"\r\n--{b}--\r\n".encode()
+    return body, {"Content-Type": f"multipart/related; boundary={b}"}
+
+
+def draft(d, dry):
+    global TOKEN
+    v = json.load(open(os.path.join(d, "video.json")))
+    yt = v.get("youtube") or {}
+    slug = os.path.basename(os.path.normpath(d))
+    final = v.get("final") or ""
+    hq = os.path.join(d, "out", final.replace(".mp4", "-HQ.mp4"))
+    desc_path, srt = os.path.join(d, "out/youtube-description.txt"), os.path.join(d, "out", f"{slug}.srt")
+    for p in (hq, desc_path, srt):
+        if not os.path.exists(p):
+            sys.exit(f"missing {p}: run studio.sh finish (or fetch) and studio.sh youtube first")
+    title = yt.get("title") or v.get("title") or slug
+    if len(title) > 100:
+        sys.exit(f"the title is {len(title)} characters; YouTube allows 100")
+    snippet = {"title": title, "description": open(desc_path).read(), "tags": yt.get("tags") or [],
+               "categoryId": "10", "defaultLanguage": "en", "defaultAudioLanguage": "en"}
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False}
+    thumb = thumbnail(hq, yt.get("thumbnail_at", 0), os.path.join(d, "out/youtube-thumbnail.jpg"))
+    if dry:
+        print(json.dumps({"would_upload": hq, "snippet": {**snippet, "description": f"({len(snippet['description'])} characters)"},
+                          "status": status, "captions": srt, "thumbnail": thumb,
+                          "existing_draft": yt.get("video_id")}, indent=2))
+        return
+    TOKEN = access_token("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_TOKEN", DOC)
+    vid = yt.get("video_id")
+    if vid:
+        cur = call("GET", f"{API}/videos?part=status&id={vid}").get("items") or []
+        if not cur:
+            sys.exit(f"video.json names the draft {vid}, but YouTube has no such video on this channel: "
+                     "remove youtube.video_id to upload a new draft")
+        call("PUT", f"{API}/videos?part=snippet", {"id": vid, "snippet": snippet})  # leaves visibility as you set it
+        print(f"updated the title, description and tags of {vid}")
+    else:
+        r = upload_video(hq, {"snippet": snippet, "status": status})
+        vid = r["id"]
+        yt.update({"video_id": vid, "status": "private draft", "url": f"https://youtu.be/{vid}"})
+        v["youtube"] = yt
+        json.dump(v, open(os.path.join(d, "video.json"), "w"), indent=2)  # saved at once, so a re-run never uploads twice
+        print(f"uploaded as a private draft: {vid}")
+    caps = call("GET", f"{API}/captions?part=snippet&videoId={vid}").get("items") or []
+    if not any(c["snippet"].get("language") == "en" and c["snippet"].get("trackKind") != "asr" for c in caps):
+        body, h = multipart({"snippet": {"videoId": vid, "language": "en", "name": "English", "isDraft": False}},
+                            open(srt, "rb").read(), "application/octet-stream")
+        call("POST", f"{UP}/captions?uploadType=multipart&part=snippet", body, h)
+        print("captions uploaded")
+    if not yt.get("thumbnail_set"):
+        try:
+            call("POST", f"{UP}/thumbnails/set?videoId={vid}", open(thumb, "rb").read(), {"Content-Type": "image/jpeg"})
+            yt["thumbnail_set"] = True
+            v["youtube"] = yt
+            json.dump(v, open(os.path.join(d, "video.json"), "w"), indent=2)
+            print("thumbnail set")
+        except SystemExit as e:  # custom thumbnails need a phone-verified channel; the draft is fine without one
+            print(f"thumbnail not set (verify the channel at youtube.com/verify, then re-run): {e}", file=sys.stderr)
+    print(json.dumps({"video_id": vid, "watch": f"https://youtu.be/{vid}",
+                      "review": f"https://studio.youtube.com/video/{vid}/edit"}))
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["whoami"]:
+        TOKEN = access_token("YOUTUBE_REFRESH_TOKEN", "YOUTUBE_TOKEN", DOC)
+        whoami()
+    elif a[:1] == ["draft"] and len(a) >= 2:
+        draft(a[1], "--dry-run" in a)
+    else:
+        sys.exit(__doc__)
