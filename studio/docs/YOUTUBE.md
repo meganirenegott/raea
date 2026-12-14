@@ -11,6 +11,7 @@ ffmpeg -ss 33.3 -t 45 -i out/Title-HQ.mp4 -c:v libx264 -crf 18 -c:a aac -b:a 256
 ## What goes up, and where it comes from
 - **Title, tags, chapter titles, thumbnail moment, hashtags:** `video.json` → `"youtube"`:
   `title`, `tags`, `chapters` (section code → title, e.g. `"MIGRATION": "Migration: the whale town"`),
+  `playlist` (title; made public if the channel has none) and `playlist_description`,
   `thumbnail` (an image in the video folder: composed key art reads best, e.g. the watercolor video's
   `tools/hero.js` → `youtube-thumbnail.jpg`) or else `thumbnail_at` (seconds; a frame without lyrics), `hashtags`.
 - **Description:** `youtube.txt` in the video folder is the hand-written top (the idea, what to look for). `studio.sh
@@ -81,6 +82,10 @@ YouTube's free API audit. Request it once with the **YouTube API Services – Au
 videos to your own channel as private drafts for you to review. It can take days to weeks. Until then, use the draft to
 review everything, and publish by uploading the same HQ file by hand (the manual steps below), pasting
 `out/youtube-description.txt`.
+
+**Subscribe button:** `studio/studio.sh publish watermark <png>` sets the channel's watermark, a small image in the
+corner of every video that subscribes on click (square, 150×150, under 1 MB; the watercolor video's `tools/badge.js`
+paints a lighthouse one). **End screens** are not in the API: add them in Studio (Editor → End screen).
 
 Custom thumbnails need a phone-verified channel (<https://www.youtube.com/verify>); without it, publish still makes the
 draft and says the thumbnail was skipped. Re-run after verifying.
