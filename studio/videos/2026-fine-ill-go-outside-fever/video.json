@@ -12,8 +12,20 @@
   "art": "art/gen2.py",
   "status": "final",
   "drive": {
-    "folder": null,
-    "files": {}
+    "folder": "https://drive.google.com/drive/folders/1l5A9NQ_WzROpUakZn2Ucs-IUNNJ_0IpP",
+    "files": {
+      "Fine-I-ll-Go-Outside-Fever-Dream-HQ.mp4": "https://drive.google.com/file/d/1xKPKeFkGYY32T16z7WpZjP2jsQJfL8Go/view?usp=drivesdk",
+      "Fine-I-ll-Go-Outside-Fever-Dream-Teaser-fine-HQ.mp4": "https://drive.google.com/file/d/1i3tBku7v6qDIOV2tcYWaLoc5T-uGmLgT/view?usp=drivesdk",
+      "Fine-I-ll-Go-Outside-Fever-Dream-Teaser-fine.mp4": "https://drive.google.com/file/d/1_-bdudEjfXofy-NpgAvq6ZvsxbMRwsjJ/view?usp=drivesdk",
+      "Fine-I-ll-Go-Outside-Fever-Dream-Teaser-stuff-HQ.mp4": "https://drive.google.com/file/d/1hunwCal6WEseuaYuYG7LBbIcCB7Nrf5u/view?usp=drivesdk",
+      "Fine-I-ll-Go-Outside-Fever-Dream-Teaser-stuff.mp4": "https://drive.google.com/file/d/1pzo7GQ5NdLMUuHL4i2dxgDRx4js4CSr0/view?usp=drivesdk",
+      "Fine-I-ll-Go-Outside-Fever-Dream-v5-preview.mp4": "https://drive.google.com/file/d/1tRO7FjMPE-_biaw1SItTflocFAayQdHl/view?usp=drivesdk",
+      "Fine-I-ll-Go-Outside-Fever-Dream.mp4": "https://drive.google.com/file/d/1ChiNYGQpS4ZkVpLfB9Gj2JRRrXhkbkDU/view?usp=drivesdk",
+      "Fine-I-ll-Go-Outside-Fever-Dream-Teaser-fine-project.zip": "https://drive.google.com/file/d/1l--3JVo8EnfV1xXMetJgsQ__e3c59Isc/view?usp=drivesdk",
+      "Fine-I-ll-Go-Outside-Fever-Dream-Teaser-stuff-project.zip": "https://drive.google.com/file/d/1YnJGaxzzSt6_GTZb4SX2T_yzMUmpv2jK/view?usp=drivesdk",
+      "Fine-I-ll-Go-Outside-Fever-Dream-project.zip": "https://drive.google.com/file/d/1VSseIarjnwMRaTCrhxEQiWTWBvsKwKqq/view?usp=drivesdk",
+      "song.mp3": "https://drive.google.com/file/d/13UkF7Msr9aQFJrVT63WKcnZXkD8aOSzD/view?usp=drivesdk"
+    }
   },
   "youtube": {
     "status": "not uploaded",
@@ -26,7 +38,7 @@
     "ai_tools": [
       "Suno"
     ],
-    "title": "Mimi Maximillion – Fine, I'll Go Outside (Internet Fever Dream Music Video)",
+    "title": "Mimi Maximillion \u2013 Fine, I'll Go Outside (Internet Fever Dream Music Video)",
     "tags": [
       "music video",
       "animation",
@@ -65,11 +77,11 @@
     "playlist_description": "Music videos by Mimi Maximillion as internet fever dreams: vaporwave skies, ransom-note lyrics, robots, and creatures with too many legs.",
     "shorts": {
       "fine": {
-        "title": "I don't wanna. Fine. 🌳 Fine, I'll Go Outside | Mimi Maximillion",
+        "title": "I don't wanna. Fine. \ud83c\udf33 Fine, I'll Go Outside | Mimi Maximillion",
         "hook": "A TV-headed homebody finally logs off, walks out through the fridge and summons a dog, a rock, a bird and a tree."
       },
       "stuff": {
-        "title": "There might be TWO 🐕🐕 Fine, I'll Go Outside | Mimi Maximillion",
+        "title": "There might be TWO \ud83d\udc15\ud83d\udc15 Fine, I'll Go Outside | Mimi Maximillion",
         "hook": "A dog in a jacket, a mushroom in a mushroom hat, a kick line of canned goods and every creature at once."
       }
     }
