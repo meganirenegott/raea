@@ -95,7 +95,7 @@ function Blast({ t, i }: { t: number; i: number }) {
         )}
       </Cam>
       <Word w={WORDS[ph]} u={u} k={ph} />
-      <Flash amount={Math.exp(-u * 14) * 0.7} color={["#fff", "#fff", "#fff", VAPOR][ph]} />
+      <Flash amount={Math.exp(-u * 14) * 0.28} color={["#fff", "#fff", "#fff", VAPOR][ph]} />
       <Tear t={t} amount={Math.exp(-u * 9)} seed={ph + 2} />
     </>
   );
@@ -120,7 +120,7 @@ function Totem({ t, i }: { t: number; i: number }) {
       </Cam>
       {[0, 1, 2, 3].map((j) => <Bot key={j} x={j % 2 ? 980 : 100} y={700 + Math.floor(j / 2) * 330} s={0.5} t={t + j * 0.3} hop={bounce(t + j * 0.1)} col={[LILAC, MINT, PEACH, TEAL, ACID][j]} face={j % 2 ? "\\o/" : "^o^"} />)}
       <Word w={WORDS.slice(0, ph + 1).join("+")} u={u} k={ph} />
-      <Flash amount={Math.exp(-u * 16) * 0.4} />
+      <Flash amount={Math.exp(-u * 16) * 0.22} />
     </>
   );
 }
@@ -151,7 +151,7 @@ function Kaleido({ t, i }: { t: number; i: number }) {
         ))}
       </Cam>
       <Word w={WORDS[ph]} u={u} k={ph} />
-      <Flash amount={Math.exp(-u * 14) * 0.5} color={BG[ph]} />
+      <Flash amount={Math.exp(-u * 14) * 0.3} color={BG[ph]} />
     </>
   );
 }
@@ -195,7 +195,7 @@ function HeadThing({ ph, t }: { ph: number; t: number }) {
   );
   const out: React.ReactNode[] = [];
   treeLines(0, 120, 0, 110, 6, t, out);
-  return <g>{out}</g>;
+  return <g transform="translate(0,60) scale(0.72)">{out}</g>;
 }
 function Heads({ t, i }: { t: number; i: number }) {
   const { ph, u } = phaseAt(t, i);
@@ -207,7 +207,7 @@ function Heads({ t, i }: { t: number; i: number }) {
       {[0, 1, 2, 3, 4, 5].map((j) => <Bot key={j} x={j % 2 ? 950 : 130} y={560 + Math.floor(j / 2) * 270 + bounce(t + j * 0.07) * -30} s={0.48} t={t + j * 0.4} hop={bounce(t + j * 0.1)} col={[LILAC, MINT, PEACH, TEAL, ACID, VAPOR][j]} face={WORDS[ph]} flip={j % 2 === 1} />)}
       <Host t={t} x={540} y={FEET + 40} s={0.9} coat hat={false} boots socks aL={150 + Math.sin(t * 9) * 20} aR={150 - Math.sin(t * 9) * 20} arm={1.5} neck={neck} headAs={<HeadThing ph={ph} t={t} />} sy={1 - 0.08 * pulse(t, 9)} />
       <Word w={WORDS[ph] + "?"} u={u} k={ph} />
-      <Flash amount={Math.exp(-u * 16) * 0.4} />
+      <Flash amount={Math.exp(-u * 16) * 0.22} />
     </>
   );
 }
