@@ -154,6 +154,16 @@ finish) # loudness to -14 LUFS (YouTube's level), an HQ master, a lighter share 
   say "share copy (CRF 23)"
   ffmpeg -loglevel error -y -i "$d/out/$n-HQ.mp4" -c:v libx264 -preset medium -crf 23 -pix_fmt yuv420p -c:a copy -movflags +faststart "$d/out/$n.mp4"
   ffmpeg -nostats -i "$d/out/$n-HQ.mp4" -vn -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1
+  if [ "$ED" = edit ] && [ -f "$d/media/song.song.json" ]; then  # the end-screen outro (video.json "outro", 15 s by default)
+    "$PY" - "$d" "$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$d/out/$n-HQ.mp4")" <<'EOF2'
+import json, sys
+d, dur = sys.argv[1], float(sys.argv[2])
+song = json.load(open(d + "/media/song.song.json"))["duration"]; outro = json.load(open(d + "/video.json")).get("outro", 15)
+if dur < song + outro - 1:
+    print(f"warning: the master is {dur:.1f} s, the song {song:.1f} s: no {outro} s outro for YouTube's end screen. "
+          "Add one before uploading (EndPlate in the template's lib.tsx); a new file later means a new YouTube video.")
+EOF2
+  fi
   (cd "$d" && shopt -s nullglob && src=(*.tsx video.json NOTES.md art data render tools media/fonts media/song.song.json) && zip -qr "out/$n-project.zip" $(ls -d "${src[@]}" 2>/dev/null) -x '*/__pycache__/*')
   if [ "${2:-}" != "--keep-raw" ]; then rm -f "$d/out/$RAW"; echo "out/$RAW removed to save space (studio.sh finish <slug> --keep-raw keeps it)"; fi
   ls -lh "$d/out" | grep -v '\.log$'

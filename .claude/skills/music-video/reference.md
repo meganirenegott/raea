@@ -12,7 +12,8 @@
 - **Respect the song's silences**: a real gap in the audio gets a freeze (grey, no HUD, no lyric card).
 - **Bridge and instrumental are set pieces**: the bridge buried the hero in sticky notes; the instrumental
   was a dream corridor with past selves walking alongside.
-- **End small after the big finish**: a quiet walk home, "fin.".
+- **End small after the big finish**: a quiet walk home, "fin.". Then the outro (`EndPlate`): the same calm
+  place held for 15 s with the title, for YouTube's end screen. Plan the last scene so it can become that postcard.
 - The user liked "take full creative control" and "put some of yourself in": a small authored touch
   (a coral spark that rides the follow-spot in the circus video) is welcome.
 

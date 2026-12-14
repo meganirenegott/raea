@@ -1,11 +1,13 @@
 {
   "slug": "",
   "title": "",
+  "artist": "",
   "drive_name": "",
   "subtitle": "",
   "song": "",
   "style": "",
   "format": "1080x1920 (9:16), 30 fps",
+  "outro": 15,
   "composition": "edit.tsx",
   "art": "art/gen2.py",
   "status": "draft",
