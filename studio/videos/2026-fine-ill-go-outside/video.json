@@ -1,0 +1,20 @@
+{
+  "slug": "2026-fine-ill-go-outside",
+  "title": "Fine, I'll Go Outside",
+  "drive_name": "",
+  "subtitle": "IRL.exe: a very online creature grumbles out the door and finds the real world is the best content there is",
+  "song": "Fine, I'll Go Outside",
+  "style": "aggressively enthusiastic internet fever dream: meme maximalism, webcore, surreal; hyper-saturated sticker-outline vector world; Swiss punk kinetic type + bubblegum karaoke lyrics, arcade type for discoveries; Claude as a coral assistant sparkle",
+  "format": "1080x1920 (9:16), 30 fps",
+  "composition": "edit.tsx (with lib.tsx, cast.tsx, world.tsx)",
+  "art": "art/gen2.py",
+  "status": "draft",
+  "drive": {
+    "folder": null,
+    "files": {}
+  },
+  "youtube": {
+    "status": "not uploaded",
+    "url": null
+  }
+}
