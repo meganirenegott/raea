@@ -1,0 +1,42 @@
+{
+  "about": "Teaser 'manor-30' (a ~30 s Short): the architecture, with time for each piece. The hermit crab stacking its belongings onto its manor ('Gather your belongings. Locate your companions.'), the town-whale with its calf and the heart of light in the instrumental swell, then the coral keys on 'The universe has keys and would like to lock up.' with the brain-coral key reaching the door and glinting before the title.",
+  "end": 28.6,
+  "xf": 0.5,
+  "fade_in": 0.0,
+  "fade_out": 0.4,
+  "card": {
+    "at": 25.7,
+    "y": 1100,
+    "title": "The Party Is Over",
+    "sub": "a watercolor music video"
+  },
+  "shots": [
+    {
+      "name": "hermit manor",
+      "at": 0.0,
+      "vis": 52.6,
+      "lines": [
+        52.3,
+        60.6
+      ]
+    },
+    {
+      "name": "whale town",
+      "at": 8.0,
+      "vis": 184.6,
+      "lines": [
+        184.0,
+        194.6
+      ]
+    },
+    {
+      "name": "coral keys",
+      "at": 18.0,
+      "vis": 231.4,
+      "lines": [
+        231.0,
+        240.0
+      ]
+    }
+  ]
+}

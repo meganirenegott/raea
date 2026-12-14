@@ -4,6 +4,7 @@ import { staticFile, useCurrentFrame, useVideoConfig } from "raea";
 import manifest from "./media/px/manifest.json";
 import song from "./media/song.song.json";
 import lyrics from "./data/lyrics.json";
+import video from "./video.json";
 
 export const PX = 6;
 export const SW = 180, SH = 320;
@@ -22,6 +23,15 @@ export const E = (i: number) => LINES[i].end;
 export const WT = (i: number, k: number) => LINES[i].words[Math.min(k, LINES[i].words.length - 1)].t;
 /** the time of the first word in line i matching re, e.g. wordT(12, /shoes/i); the line start if none */
 export const wordT = (i: number, re: RegExp) => LINES[i].words.find((w) => re.test(w.w))?.t ?? LINES[i].start;
+
+// The video runs past the song by video.json "outro" seconds (15 by default): the end plate, with open space for
+// YouTube's end screen (Subscribe and a video). YouTube can't swap a video's file, so the space is built in from the
+// start instead of added after upload. studio.sh finish warns when a master has no outro.
+export const SONG_END = (song as { duration: number }).duration;
+export const OUTRO = (video as { outro?: number }).outro ?? 15;
+export const END = SONG_END + OUTRO;
+/** the end-screen area of a 9:16 frame: keep it to plain background during the outro (no text, no subjects) */
+export const END_ZONE = { top: 700, bottom: 1700 };
 
 export function useT() {
   const f = useCurrentFrame();
@@ -181,6 +191,32 @@ export function Stamp({ t, t0, t1, text, x = 540, y = 760, color = "#d9584e", si
     <div style={{ position: "absolute", left: x - 520, top: y - size, width: 1040, textAlign: "center", transform: `rotate(${rot}deg) scale(${sc})`, opacity: k * fade * 0.92 }}>
       <span style={{ display: "inline-block", fontFamily: PIX, fontWeight: 700, fontSize: size, lineHeight: 1.15, color, padding: "16px 30px 8px", border: `12px solid ${color}`, background: "rgba(246,234,210,0.35)", letterSpacing: 4 }}>{text}</span>
     </div>
+  );
+}
+
+/** The outro: the last place as a postcard across the top (its ground lifted to just above END_ZONE), the title and
+ *  artist over it, then plain dark space below for YouTube's end screen. t is seconds into the outro. Characters go in
+ *  children (stage coordinates, standing on `ground`). */
+export function EndPlate({ t, bg, title, artist, zoom = 1.45, cx = SW / 2, cy = SH / 2, ground = 217, veil = "20,12,24", children }: { t: number; bg: string; title: string; artist: string; zoom?: number; cx?: number; cy?: number; ground?: number; veil?: string; children?: React.ReactNode }) {
+  const frame = useCurrentFrame();
+  const fade = Math.min(ramp(t, 0, 1.2), 1 - ramp(t, OUTRO - 1, OUTRO));
+  const card = easeOut(ramp(t, 0.6, 1.8));
+  const s = PX * zoom, ty = Math.min(0, Math.max(1920 - SH * s, 960 - cy * s)); // the Stage's own camera clamp
+  const lift = END_ZONE.top - 60 - (ty + ground * s);
+  return (
+    <>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, background: `rgb(${veil})` }} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: END_ZONE.top, overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 0, top: lift, width: 1080, height: 1920 }}>
+          <Stage bg={bg} zoom={zoom + 0.004 * t} cx={cx} cy={cy}>{children}</Stage>
+        </div>
+        <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: END_ZONE.top, background: `linear-gradient(180deg, rgba(${veil},0.35) 0px, rgba(${veil},0) 420px, rgba(${veil},0) ${END_ZONE.top - 160}px, rgb(${veil}) ${END_ZONE.top}px)` }} />
+      </div>
+      <Collage text={title.toUpperCase()} y={70} size={title.length > 14 ? 84 : 110} t={t} t0={0.6} seed={7} />
+      <div style={{ position: "absolute", left: 90, top: 215, width: 900, textAlign: "center", fontFamily: HAND, fontSize: 64, color: PAPER, opacity: card, textShadow: `3px 3px 0 ${INK}`, transform: `translateY(${(1 - card) * 20}px)` }}>{artist}</div>
+      <Atmos t={t} frame={frame} dust={18} vignette={0.45} />
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, background: "#000", opacity: 1 - fade }} />
+    </>
   );
 }
 

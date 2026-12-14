@@ -24,8 +24,87 @@
     }
   },
   "youtube": {
-    "status": "not uploaded",
-    "url": null
+    "title": "Mimi Maximillion \u2013 The Party Is Over (Digital Watercolor Music Video)",
+    "tags": [
+      "watercolor",
+      "music video",
+      "animation",
+      "ocean",
+      "whale",
+      "deep sea",
+      "bioluminescence",
+      "spoken word",
+      "surreal",
+      "whimsical"
+    ],
+    "hashtags": [
+      "watercolor",
+      "musicvideo",
+      "animation"
+    ],
+    "chapters": {
+      "ARRIVAL": "Arrival: the radiolarian disco ball",
+      "MIGRATION": "Migration: the whale with a town on its back, and the hermit crab's manor",
+      "RELEASE": "Release: the sea star lets go, the pufferfish puffs up",
+      "BREATH": "Breath: the giant jelly breathes in, breathes out",
+      "LINGER": "Linger: the parlour, where there's always one more story",
+      "HABITAT": "Habitat: the bedroom, the fridge, the sleeping nudibranch",
+      "CLEANERS": "Cleaners: the conga crabs who aren't sure where the exit is",
+      "NEEDS": "Needs: the cuttlefish proposes \"new chat?\"",
+      "UNIVERSE": "Universe: the coral keys and the door of light",
+      "FORTH": "Forth: everyone swims into the light",
+      "CODA": "Coda: the lighthouse, the last lamp, go home"
+    },
+    "thumbnail": "youtube-thumbnail.jpg",
+    "playlist": "Watercolor Music Videos",
+    "playlist_description": "Music videos by Mimi Maximillion, painted in watercolor with code: whales carrying towns, guests who will not leave, and the sea after hours.",
+    "playlist_id": "PLDV_q_F3R6dE",
+    "credits": {
+      "Lyrics": "Mimi Maximillion",
+      "Music": "Mimi Maximillion, made with Suno",
+      "Visuals": "Mimi Maximillion, made with code"
+    },
+    "ai_tools": [
+      "Suno"
+    ],
+    "shorts": {
+      "stay": {
+        "title": "The guests who won't leave \ud83d\udc21 The Party Is Over | Mimi Maximillion",
+        "hook": "The party at the bottom of the sea is over. The guests have other plans: one more story, one more chat, one more puff.",
+        "video_id": "CvK4VKDyEq4",
+        "status": "deleted: replaced by stay-30"
+      },
+      "manor": {
+        "title": "A whole town on a whale \ud83d\udc0b The Party Is Over | Mimi Maximillion",
+        "hook": "A hermit crab carries its manor home, a whale carries a town with a lighthouse, and the universe has keys.",
+        "video_id": "n1H5D8kSOQ0",
+        "status": "deleted: replaced by manor-30"
+      },
+      "stay-30": {
+        "title": "The guests who won't leave \ud83d\udc21 The Party Is Over | Mimi Maximillion",
+        "hook": "The party at the bottom of the sea is over. The guests have other plans: one more story, one more chat, one more puff.",
+        "video_id": "O6R934lOuo8",
+        "status": "private draft",
+        "url": "https://youtube.com/shorts/O6R934lOuo8"
+      },
+      "manor-30": {
+        "title": "A whole town on a whale \ud83d\udc0b The Party Is Over | Mimi Maximillion",
+        "hook": "A hermit crab carries its manor home, a whale carries a town with a lighthouse, and the universe has keys.",
+        "video_id": "5G5TI0VCMGQ",
+        "status": "private draft",
+        "url": "https://youtube.com/shorts/5G5TI0VCMGQ"
+      }
+    },
+    "replaced_drafts": [
+      {
+        "video_id": "RJ4ZCAqSUgk",
+        "why": "re-uploaded with a 15 s outro for the end screen"
+      }
+    ],
+    "video_id": "0TFYjPPDaPI",
+    "status": "private draft",
+    "url": "https://youtu.be/0TFYjPPDaPI",
+    "thumbnail_sent": "3386d3a1c38fa1428d428eb40f9654e39538d4a4"
   },
   "final": "The-Party-Is-Over-Watercolor.mp4",
   "duration_s": 298.0,

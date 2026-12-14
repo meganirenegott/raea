@@ -26,6 +26,10 @@ timing has no models (`lyrics` stops and says so); `STUDIO_MODELS` points elsewh
   called (a short friendly name like "circus") and put it in `video.json` as `drive_name`.
 - Song to `videos/<slug>/media/song.mp3`. Lyrics to `data/lyrics.txt`: one sung line per row,
   `[V1] [PRE] [CH1] [V2] [BR] [SPOKEN]` headers (choruses start with `CH`).
+- Ask up front who made what, and with which tools (music, voice, lyrics, visuals), and the artist name as it
+  should appear: put `artist` in `video.json` and `youtube.credits` / `ai_tools` (the `youtube` skill's disclosure
+  rule). The title on YouTube, the end plate and the credits all come from these, so later steps never ask again.
+- 9:16 is right for these videos, also as a regular (long) YouTube upload; only the thumbnail is 16:9.
 - Write `NOTES.md` first: what the song is really about in one sentence, the arc, the look, and the
   **running state** (costumes, counters, props that change line by line and carry the story).
 
@@ -49,12 +53,18 @@ timing has no models (`lyrics` stops and says so); `STUDIO_MODELS` points elsewh
 - Use `cam(zoom, x)` so feet land above the lyric card; minimum zoom 1.38.
 - The template's `lib.tsx` is written for the Nine AM song: rewrite the `Hud` labels (tuition, dignity,
   layers) for this song's running state, and the `SPEAKER` labels on the lyric card for its sections.
+- **The outro is built in.** The video runs `video.json` `"outro"` seconds (15) past the song: `EndPlate` shows the
+  last place as a postcard across the top with the title and `artist`, and keeps `END_ZONE` (y 700–1700) plain for
+  YouTube's end screen (Subscribe and a video). Choose its `bg` and who stands in it (the story's last state: the
+  hero home, the stage empty), keep the song's own ending inside the song, and never put text or subjects in
+  `END_ZONE`. Videos with their own renderer (the watercolor ones) copy `render/outro.js` + `tools/outro.sh`.
 
 ## 4. Iterate on stills: at least three rounds
 `./studio.sh stills <slug> 2 24 33.3 50 ...` (seconds) renders frames plus a contact sheet. Look at the
 sheet with the Read tool. Every round, cover every section, list what is wrong, fix it, look again.
 Check for: feet or props hidden by the lyric card, anything behind the HUD tags (top 220 px), text in the
-right 140 px or bottom 420 px, lyric ideas not shown, scenes that read as static. Stills must print
+right 140 px or bottom 420 px, lyric ideas not shown, scenes that read as static. Include two outro seconds
+(song end + 3 and + 10): the title and artist readable, the postcard's subject whole, `END_ZONE` plain. Stills must print
 `0 errors, 0 warns`; fix every warning (they name the frame and the text).
 
 ## 5. Render, check motion, finish
@@ -67,7 +77,8 @@ right 140 px or bottom 420 px, lyric ideas not shown, scenes that read as static
   `./studio.sh strip <slug> 33.3` writes `work/strip-33.3.png` (2.4 s as 18 frames). Fix and re-render if needed.
   Do this before `finish`, which deletes `out/raw.mp4` (`--keep-raw` keeps it).
 - `./studio.sh finish <slug>` makes the −14 LUFS `<Title>-HQ.mp4` (CRF 18, for YouTube), `<Title>.mp4`
-  (CRF 23, to share) and the project zip, with two-pass loudness. Confirm −14 LUFS (±0.5) and the full duration.
+  (CRF 23, to share) and the project zip, with two-pass loudness. Confirm −14 LUFS (±0.5) and the full duration:
+  song plus outro. `finish` warns when the outro is missing; fix that before any upload.
 - `./studio.sh youtube <slug>` writes `out/chapters.txt` and the `.srt` captions.
 
 ## 6. Deliver, archive, publish
@@ -82,4 +93,5 @@ right 140 px or bottom 420 px, lyric ideas not shown, scenes that read as static
   (`studio/docs/DRIVE.md` describes an optional refresh-token setup the user chose not to use for now.)
 - Set `status` to `final` in `video.json`, then commit code, `video.json` and `NOTES.md`, and push to
   `origin` (the user's fork). Large files are git-ignored by design: never force-add them.
-- YouTube upload is the user's step; point them at `studio/docs/YOUTUBE.md` and the chapters file.
+- YouTube: the `youtube` skill (a private draft with credits, AI disclosure, chapters, captions, thumbnail,
+  playlist, then the user's review). Making it public is always the user's step.

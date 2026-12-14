@@ -61,7 +61,7 @@ function initGL() {
   gl.useProgram(prog);
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  ['uRes', 'uTime', 'uTop', 'uMid', 'uDeep', 'uShaft', 'uCosmos', 'uEnergy', 'uFade', 'uTextWarp', 'uWash', 'uLines', 'uDoor', 'uDoorCol', 'uHome', 'uWarm', 'uSurf', 'uFar', 'uNear',
+  ['uRes', 'uTime', 'uTop', 'uMid', 'uDeep', 'uShaft', 'uCosmos', 'uEnergy', 'uFade', 'uTextWarp', 'uWash', 'uLines', 'uDoor', 'uDoorCol', 'uHome', 'uWarm', 'uSurf', 'uFar', 'uNear', 'uCrisp',
     'uL', 'uE', 'uT', 'uFL', 'uFE', 'uNL', 'uNE'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
   for (let i = 0; i < 7; i++) { const tx = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tx); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); texs.push(tx); }
   ['uL', 'uE', 'uT', 'uFL', 'uFE', 'uNL', 'uNE'].forEach((n, i) => gl.uniform1i(U[n], i));
@@ -95,7 +95,7 @@ function renderAt(t) {
   gl.uniform3f(U.uTop, p[0], p[1], p[2]); gl.uniform3f(U.uMid, p[3], p[4], p[5]); gl.uniform3f(U.uDeep, p[6], p[7], p[8]);
   gl.uniform1f(U.uShaft, keyed(SHAFT, t)); gl.uniform1f(U.uCosmos, keyed(COSMOS, t)); gl.uniform1f(U.uEnergy, ENV(t));
   gl.uniform1f(U.uWash, keyed(WASH, t)); gl.uniform1f(U.uLines, keyed(LINES_K, t)); gl.uniform1f(U.uWarm, keyed(WARMK, t));
-  gl.uniform1f(U.uFar, 1); gl.uniform1f(U.uNear, 1);
+  gl.uniform1f(U.uFar, 1); gl.uniform1f(U.uNear, 1); gl.uniform1f(U.uCrisp, window.CRISP || 0);
   const fade = Math.min(ease(t / 3.5), 1 - ease((t - 289) / 8.5));
   gl.uniform1f(U.uFade, CUT && CUT.fade != null ? CUT.fade : fade); gl.uniform1f(U.uTextWarp, warp);
   HOMEL.sort((a, b) => b[3] - a[3]);

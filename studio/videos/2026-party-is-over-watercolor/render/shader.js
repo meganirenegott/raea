@@ -9,6 +9,7 @@ uniform vec3 uTop, uMid, uDeep;
 uniform float uShaft, uCosmos, uEnergy, uFade, uTextWarp, uWash, uLines;
 uniform vec4 uDoor; uniform vec3 uDoorCol;
 uniform vec4 uHome; uniform float uWarm, uSurf, uFar, uNear;
+uniform float uCrisp; // 0 = the moving video; 1 = a still (thumbnail): no ripple, tighter edges, sharper text
 uniform sampler2D uL, uE, uT, uFL, uFE, uNL, uNE;
 in vec2 vUv; out vec4 o;
 
@@ -119,8 +120,8 @@ void main(){
 
   // --- far layer: soft, fogged toward the water colour (aerial perspective) ---
   vec3 fog = mix(uMid, uTop, .55) * 1.05;
-  vec2 fuv = uv + (vec2(fbm3(uv*vec2(4.,3.)+t*.05), fbm3(uv*vec2(4.,3.)+5.-t*.04))-.5)*.008;
-  vec4 F0 = textureLod(uFL, fuv, 1.2);
+  vec2 fuv = uv + (vec2(fbm3(uv*vec2(4.,3.)+t*.05), fbm3(uv*vec2(4.,3.)+5.-t*.04))-.5)*.008*(1.-uCrisp);
+  vec4 F0 = textureLod(uFL, fuv, 1.2 - .8*uCrisp);
   vec3 frgb = mix(F0.rgb, fog*F0.a, .55);
   col = col*(1. - F0.a*.78*uFar) + frgb*.78*uFar;
   vec3 FE0 = textureLod(uFE, fuv, .8).rgb, FE1 = textureLod(uFE, fuv, 2.5).rgb, FE2 = textureLod(uFE, fuv, 4.).rgb;
@@ -130,13 +131,13 @@ void main(){
   // --- creature layer (watercolor bodies) ---
   vec2 wob = (vec2(vn(uv*vec2(70.,40.)+t*.25), vn(uv*vec2(70.,40.)+17.-t*.22))-.5)*.0022;
   vec2 ref = (vec2(fbm3(uv*vec2(6.,4.)+t*.08), fbm3(uv*vec2(6.,4.)+9.+t*.07))-.5)*.006;
-  vec2 cuv = uv + wob + ref;
+  vec2 cuv = uv + (wob + ref)*(1.-uCrisp);
   vec4 Lc = texture(uL, cuv);
   float aBl = textureLod(uL, cuv, 2.5).a;
   float edge = clamp((Lc.a - aBl)*2.2, 0., 1.);
   vec4 Lb = textureLod(uL, cuv, 3.5);
   // bleed halo: soft pigment spread outside shapes
-  col = mix(col, col*(1.-Lb.a*.18) + Lb.rgb*.10, 1.);
+  col = mix(col, col*(1.-Lb.a*.18) + Lb.rgb*.10, 1.-.6*uCrisp);
   vec3 lrgb = Lc.rgb * (1. - edge*.45);
   // granulation inside pigment
   float gran = vn(uv*uRes*.35) * .5 + vn(uv*uRes*.11)*.5;
@@ -145,7 +146,7 @@ void main(){
 
   // --- emissive layer ---
   vec3 E0 = texture(uE, cuv).rgb;
-  vec3 E1 = textureLod(uE, cuv, 3.).rgb;
+  vec3 E1 = textureLod(uE, cuv, 3. - 1.5*uCrisp).rgb;
   vec3 E2 = textureLod(uE, cuv, 5.).rgb;
   vec3 E3 = textureLod(uE, cuv, 6.5).rgb;
   vec3 em = E0*.95 + E1*.55 + E2*.65 + E3*.6;
@@ -168,7 +169,7 @@ void main(){
   }
 
   // --- near layer: out of focus, in front of everything ---
-  vec4 N0 = textureLod(uNL, uv, 2.6);
+  vec4 N0 = textureLod(uNL, uv, 2.6 - 1.2*uCrisp);
   col = col*(1. - N0.a*.9*uNear) + N0.rgb*.9*uNear;
   vec3 NE0 = textureLod(uNE, uv, 1.8).rgb, NE1 = textureLod(uNE, uv, 3.5).rgb;
   col += (NE0*.7 + NE1*.8) * uNear;
@@ -176,13 +177,13 @@ void main(){
   // --- liquid text ---
   vec2 tw = (vec2(fbm3(uv*vec2(9.,5.)+vec2(t*.22,0.)), fbm3(uv*vec2(9.,5.)+vec2(3.,t*.19)))-.5);
   vec2 tw2 = vec2(sin(uv.y*38. + t*1.1), cos(uv.x*21. + t*.8))*.0012;
-  vec2 tuv = uv + tw*(.006 + uTextWarp*.03) + tw2;
+  vec2 tuv = uv + (tw*(.006 + uTextWarp*.03) + tw2)*(1.-uCrisp);
   vec4 Tc = texture(uT, tuv);
   vec3 Tg = textureLod(uT, tuv, 4.).rgb*.55 + textureLod(uT, tuv, 6.).rgb*.45;
   float tc = pow(abs(sin(fbm3(uv*vec2(14.,8.) + vec2(t*.15,-t*.1))*10.)), 6.);
   vec3 trgb = Tc.rgb * (1. + tc*.35);
   col = col*(1. - Tc.a*.85) + trgb;
-  col += Tg * .55;
+  col += Tg * .55 * (1.-.55*uCrisp);
 
   // --- paper ---
   float fib = fbm3(uv*vec2(260.,190.));
@@ -194,7 +195,7 @@ void main(){
   float vig = smoothstep(.98, .3, length(vv*vec2(1.25,.95)) + (fbm3(uv*5.)-.5)*.18);
   col *= mix(.55, 1., vig);
   // grain
-  col += (h21(uv*uRes + fract(t)*91.)-.5)*.018;
+  col += (h21(uv*uRes + fract(t)*91.)-.5)*.018*(1.-.6*uCrisp);
 
   col *= uFade;
   o = vec4(clamp(col,0.,1.), 1.);
