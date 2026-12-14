@@ -127,8 +127,8 @@ function drawScenes(t) {
       // a painted ocean sunfish rises past, enormous and calm
       mola({ x: 420 + Math.sin(t * .1) * 120, y: lerp(2300, -500, t / 42), s: 360, t, a: a * env(t, 1, 34, 4, 4) * .92, dir: -1 });
       // the disco ball was a radiolarian
-      radiolarian({ x: 790, y: 520 + Math.sin(t * .3) * 24, r: 160, t, a: a * env(t, 3, 27, 3, 2.5), hue: 300, sides: 7, seed: 1 });
-      nautilus({ x: lerp(-200, 1250, (t - 6) / 34), y: 1380 + Math.sin(t * .4) * 40, s: 120, t, a: a * env(t, 6, 40, 2, 2), dir: -1, seed: 2, rot: .3 });
+      discoJelly({ x: 790, y: 560 + Math.sin(t * .3) * 24, r: 120, t, a: a * env(t, 2.5, 29, 3, 3), seed: 1, on: 1 - ease((t - 25.4) / 2.5) });
+      nautilus({ x: lerp(-250, 1300, (t - 6) / 34), y: 1360 + Math.sin(t * .4) * 40, s: 150, t, a: a * env(t, 6, 40, 2, 2), dir: -1, seed: 2, rot: .3 });
       // memory bubbles rise through the dark; at "And now..." they gently pop
       const ma = env(t, 11, 31, 2, 2.5);
       const glyphs = [GLYPHS.lights, GLYPHS.glass, GLYPHS.note, GLYPHS.heart, GLYPHS.star, GLYPHS.moon, GLYPHS.lights, GLYPHS.note, GLYPHS.glass, GLYPHS.heart, GLYPHS.star, GLYPHS.house];
@@ -164,7 +164,7 @@ function drawScenes(t) {
       const wo = { x: lerp(1500, -700, easeIO(u * .9 + .05)), y: lerp(1850, 250, easeIO(u * .9 + .05)) + Math.sin(t * .25) * 30, len: 1600, t, dir: 1, a: wa, ph: 1, tilt: .5 + Math.sin(t * .2) * .04 };
       whale(wo); whaleTown(wo);
       // gather your belongings: the hermit crab stacks its life on its shell
-      hermit({ x: 300, y: 1690, s: 130, t, a: env(t, 52.5, 66, 1.5, 2), items: (t - 54.3) / 1.1 });
+      { const hw = ease((t - 51.5) / 3), ho = ease((t - 63.5) / 4); hermitHouse({ x: lerp(-300, 330, hw) + ho * 1000, y: 1540, s: 210, t, a: env(t, 51.5, 67, 1, 2), dir: -1, walk: Math.max(1 - ease((t - 54) / .6), ho), items: (t - 54.3) / 1.0 }); }
       // locate your companions: seahorses find each other; a lantern school converges
       const sa = env(t, 56, 62.3, 1.5, 1.3), meet = ease((t - 57.3) / 3);
       seahorse({ x: lerp(220, 440, meet), y: 680 + Math.sin(t) * 12, s: 120, t, a: sa, hue: 45, dir: 1, curl: 1 - meet * .4 });
@@ -230,6 +230,7 @@ function drawScenes(t) {
       const sx0 = 540 + Math.sin(fly * .45) * 120, sy0 = 1760 - fly * 70 - fly * fly * 1.2, st = ease((fly - 6) / 6);
       seastar({ x: sx0, y: sy0, s: 100 * (1 - st * .6), t, a: a * (1 - st * .7), rot: fly * .25, lift, hue: 22 });
       if (st > 0) { glow(sx0, sy0, 180 * st, [255, 240, 200], .5 * st * a); for (let k = 0; k < 5; k++) { const an = -PI / 2 + k * TAU / 5 + fly * .25; eline([[sx0, sy0], [sx0 + Math.cos(an) * 90 * st, sy0 + Math.sin(an) * 90 * st]], [255, 245, 220], .7 * st * a, 2.4); } }
+      { const pu = env(t, 87.3, 93.2, .5, 1.2), off = Math.max(0, t - 97.8); puffer({ x: 790 + off * 30 + Math.sin(t * .7) * 20, y: 720 - off * off * 6 + Math.sin(t * .9) * 16, s: 120, t, a: a * env(t, 85, 106, 1.5, 2), dir: 1, puff: pu, look: Math.sin(t * .8), seed: 2 }); for (let i = 0; i < 16; i++) { const q = ((t - 87.3) * .25 + hash1(i)) % 1; if (t < 87.3) break; edot(790 + (hash1(i + 3) - .5) * 300 * q, 720 + q * 380, 3, [PINK, GOLD, AQUA][i % 3], a * .7 * pu * (1 - q)); } }
       cloakSquid({ x: 200, y: 900 - Math.max(0, t - 84) * 12, s: 100, t, a: a * env(t, 82, 106, 2, 3), seed: 1 });
       nudibranch({ x: 840 + Math.sin(t * .3) * 60, y: 1300 - Math.max(0, t - 88) * 30, s: 80, t, a: a * env(t, 84, 106, 2, 3), hue: 30, seed: 6, crawl: .4 });
       // free to leave: a dumbo octopus flaps happily up and away
@@ -255,31 +256,38 @@ function drawScenes(t) {
       homeLight(540, 620, 90, .5 * ea * (.3 + .7 * ease((t - 115.5) / 3)));
     }
   }
-  // ===== 120-143 : one more story; one more conversation; have them somewhere else =====
+  // ===== 120-143 : one more story; one more conversation; have them somewhere else — the parlour inside a whale =====
   {
     const a = env(t, 119.5, 143, 3, 3);
     if (a > 0) {
-      const away = ease((t - 138.6) / 3.5);
+      const away = ease((t - 138.6) / 3.5), fire = 1 - .75 * ease((t - 139.5) / 3);
       onLayer('far', () => { kelp(t, a, [60, 300, 800, 1020], '#123040', 1500); });
-      kelp(t, a * .9, [40, 1040], '#0d2a30', 1000);
-      reef(t, a, 1820, 17, '#0a1c2c', t * 3, .4);
-      push(away * 1300, -away * 100, 0, 1, 1);
-      angler({ x: 720, y: 1160, s: 170, t, a, dir: 1, mouth: .5 + .5 * Math.sin(t * 3.1) * env(t, 121.5, 133, .5, .5), lure: 1 });
-      cloakSquid({ x: 260 + Math.sin(t * .5) * 15, y: 1000, s: 120, t, a: a * env(t, 119.5, 143, 2, 3), seed: 2 });
-      const ca2 = env(t, 128, 141, 1.5, 2);
-      barreleye({ x: 300, y: 560, s: 150, t, a: ca2, dir: 1, lookUp: .5 + .5 * Math.sin(t * .9), seed: 1 });
-      barreleye({ x: 760, y: 520, s: 140, t, a: ca2, dir: -1, lookUp: .5 + .5 * Math.sin(t * .9 + 2), seed: 2 });
-      // one more conversation: a gulper eel arrives, all mouth, ready to talk
-      gulper({ x: lerp(1400, 640, ease((t - 128.3) / 4)) - Math.max(0, t - 134) * 20, y: 1500 + Math.sin(t * .6) * 30, s: 170, t, a: env(t, 128.2, 143, 1, 2), dir: -1, gape: .5 + .5 * Math.sin(t * 2.3), seed: 1 });
+      parlour(t, a, { fire, chand: 1 - .6 * away });
+      homeLight(540, 1760, 200, .5 * a * fire);
+      homeLight(540, 800, 140, .25 * a * (1 - .6 * away));
+      // the sofa, with the bunny nudibranchs having tea and one more story
+      push(240, 1860, 0, 1.45, a, 1); armchair({ x: 0, y: 0, s: 190, t, a: 1 }); pop();
+      push(away * 1300, -away * 60, 0, 1, 1);
+      for (let i = 0; i < 3; i++) bunnyNudi({ x: 140 + i * 100, y: 1768 - (i % 2) * 8, s: 58, t, a, dir: i === 2 ? -1 : 1, seed: i + 3, hat: i === 1 ? 1 : 0, cup: i !== 1 ? 1 : 0, look: Math.sin(t * .7 + i), hop: away * .4 });
+      const tb = env(t, 122, 141, 1, 1.5);
+      [[180, GLYPHS.boat], [340, GLYPHS.moon]].forEach(([bx, g], i) => bubble(bx + Math.sin(t * .6 + i) * 8, 1640 - ((t * 10 + i * 40) % 60), 28, tb * (.6 + .4 * Math.sin(t * .8 + i)), g, t));
+      // the anglerfish in the armchair, reading by its own lure
+      armchair({ x: 860, y: 1860, s: 200, t, a });
+      angler({ x: 860, y: 1700, s: 105, t, a, dir: 1, mouth: .3 + .4 * Math.sin(t * 3.1) * env(t, 121.5, 133, .5, .5), lure: 1 });
+      { push(70, 55, 0, 1, 1); const bk = smoothPath([[760, 1720], [800, 1705], [840, 1720], [840, 1760], [800, 1748], [760, 1760]], true); wash(bk, '#f4ecd8', a, 1, '#6a5a40', 1.5); lline([[800, 1705], [800, 1748]], '#6a5a40', a, 1.5); for (let k = 0; k < 4; k++) { lline([[768, 1726 + k * 7], [794, 1722 + k * 7]], '#8a7a60', .6 * a, 1); lline([[806, 1722 + k * 7], [832, 1726 + k * 7]], '#8a7a60', .6 * a, 1); } glow(800, 1730, 60, WARM, .3 * a); pop(); }
+      // one more conversation: a gulper eel arrives through the room, all mouth, ready to talk
+      gulper({ x: lerp(1400, 640, ease((t - 128.3) / 4)) - Math.max(0, t - 134) * 20, y: 1240 + Math.sin(t * .6) * 30, s: 150, t, a: env(t, 128.2, 143, 1, 2), dir: -1, gape: .5 + .5 * Math.sin(t * 2.3), seed: 1 });
+      // a book swims off the shelf like a fish
+      { const u = clamp((t - 124) / 9), bx = lerp(200, 700, u) + Math.sin(u * 9) * 40, by = lerp(1140, 980, u) + Math.sin(u * 13) * 30, fl = Math.sin(t * 7) * .6; if (u > 0 && u < 1) { push(bx, by, Math.sin(u * 6) * .2, 1, a * Math.sin(u * PI)); for (const sd of [-1, 1]) wash(polyPath([[0, -20], [sd * 28, -20 + fl * sd * 0 - fl * 8], [sd * 28, 18 - fl * 8], [0, 18]]), sd > 0 ? '#3a5a8a' : '#2a4a7a', 1, 1, '#101828', 1.5); lline([[0, -20], [0, 18]], '#e8c070', 1, 2); edot(14, -4, 2.4, GOLD, .7); pop(); } }
       pop();
       const gl = [GLYPHS.boat, GLYPHS.moon, GLYPHS.star, GLYPHS.wave, GLYPHS.heart, GLYPHS.boat, GLYPHS.note, GLYPHS.star, GLYPHS.moon, GLYPHS.wave];
       for (let i = 0; i < gl.length; i++) {
         const t0 = 122 + i * 1.35, age = t - t0; if (age < 0) continue;
-        const bx = 560 + Math.sin(age * .7 + i) * 60 + away * (1300 + i * 60) * (1 + age * .05);
-        const by = 1120 - age * 50 - (i % 3) * 30;
-        bubble(bx, by, 34 + 16 * hash1(i + 3) + Math.min(age, 3) * 6, clamp(age) * (1 - clamp((age - 15) / 3)), gl[i], t);
+        const bx = 700 + Math.sin(age * .7 + i) * 50 + away * (1300 + i * 60) * (1 + age * .05);
+        const by = 1500 - age * 55 - (i % 3) * 30;
+        bubble(bx, by, 30 + 14 * hash1(i + 3) + Math.min(age, 3) * 5, clamp(age) * (1 - clamp((age - 12) / 3)), gl[i], t);
       }
-      current(t, env(t, 138, 143.5, 1, 1.5) * a, 300, 1800, 3);
+      current(t, env(t, 138, 143.5, 1, 1.5) * a, 900, 1850, 3);
     }
   }
   // ===== 142-163 : the house in the deep: bed, refrigerator, houseplants, natural habitat =====
@@ -289,7 +297,7 @@ function drawScenes(t) {
       const rb = .35 + .65 * ease((t - 144.6) / .8), rk = .3 + .7 * ease((t - 147.9) / 1), rl = .3 + .7 * ease((t - 151.6) / 1);
       onLayer('far', () => {
         // a sunken neighbourhood, every window lit
-        for (let i = 0; i < 9; i++) { const hx = -60 + i * 150, hy = 1500 + (i % 3) * 90, hs = 60 + (i % 3) * 18; cottage({ x: hx, y: hy, s: hs, t, a: a * env(t, 141.5, 164, 3, 2) }); }
+        { const na = a * env(t, 141.5, 164, 3, 2); push(0, 0, 0, 1, na); for (let i = 0; i < 9; i++) { const hx = -60 + i * 150, hy = 1560 + (i % 3) * 90, hs = 1 + (i % 3) * .3; archHouse({ x: hx, by: hy, w: 90 * hs, h: (80 + 40 * hash1(i)) * hs, t, wall: WALLS[i % 7], roof: ROOFS[i % 6], roofT: ['gable', 'cone', 'mansard', 'onion', 'gable', 'dome'][i % 6], roofH: 60 * hs, cols: 2, rows: 2 + (i % 2), lit: 1, seed: 40 + i, chimney: i % 2 }); } if (na > .01) lightTower({ x: 980, by: 1600, h: 300, w: 50, t, beam: 1, lit: 1, seed: 3 }); pop(); }
         reef(t, a, 1650, 53, '#0e1a2a', 0, .3);
         for (let i = 0; i < 4; i++) glassSquid({ x: 150 + i * 260 + Math.sin(t * .2 + i) * 40, y: 700 - ((t - 140) * 14 + i * 200) % 700, s: 70, t, a: a * .9, seed: i });
       });
@@ -298,11 +306,14 @@ function drawScenes(t) {
       // bedroom: the quilt turns itself down, the jellyfish lamp clicks on, the slippers wait
       bed({ x: 520, y: 930, s: 220, t, a, turn: ease((t - 145.6) / 2.2) });
       floorLamp({ x: 880, y: 1015, s: 200, t, a, on: rb });
+      bunnyNudi({ x: 690, y: 828 + Math.sin(t * .6) * 8, s: 50, t, a, dir: 1, seed: 9, sleep: 1, crawl: .2 });
+      for (let i = 0; i < 3; i++) { const q = (t * .3 + i / 3) % 1; smallText('z', 650 - q * 30 + Math.sin(q * 6) * 10, 790 - q * 90, 18 + q * 16, 'rgba(255,245,230,1)', a * Math.sin(q * PI) * .8, [255, 230, 200]); }
       slippers({ x: 160 + ease((t - 156.5) / 4) * 120, y: 1000, s: 70, t, a, walk: env(t, 156.5, 162, .5, 1) });
       homeLight(780, 700, 120, .18 * a * rb);
       // kitchen: the refrigerator opens to you; the kettle is on
       fridge({ x: 330, y: 1265, s: 185, t, a, ajar: .15 + .85 * ease((t - 148) / 1.6) - .05 * Math.sin(t) });
       kettle({ x: 790, y: 1390, s: 110, t, a, boil: rk });
+      { const bw = new Path2D(); bw.arc(690, 1350, 46, -PI * .8, -PI * .2, true); bw.closePath(); wash(bw, '#9ac8e0', .35 * a, 1, '#d8f0ff', 2); const fx = 690 + Math.sin(t * .9) * 18; fish(fx, 1352 + Math.sin(t * 1.3) * 6, Math.cos(t * .9) > 0 ? 0 : PI, 26, '#e86a3a', GOLD, a, t, 7); lline([[650, 1330], [730, 1330]], '#d8f0ff', .4 * a, 1.5); }
       wash(polyPath([[650, 1400], [940, 1400], [940, 1460], [650, 1460]]), '#2a3040', a, 1.5, '#0a0c14', 2);
       lline([[700, 1040], [700, 1110]], '#8aa', .5 * a, 2);
       jelly({ x: 700, y: 1135, r: 40, t: t * .6, hue: 40, a, seed: 5, tent: .3, arms: 0, bright: .3 + .8 * rk });
@@ -322,7 +333,7 @@ function drawScenes(t) {
   {
     const a = env(t, 161.5, 186, 3, 3);
     if (a > 0) {
-      onLayer('far', () => { kelp(t, a, [120, 420, 700, 960], '#14363a', 1400); for (let i = 0; i < 5; i++) cottage({ x: 100 + i * 220, y: 1560 + (i % 2) * 60, s: 50, t, a: a * .9 }); });
+      onLayer('far', () => { kelp(t, a, [120, 420, 700, 960], '#14363a', 1400); push(0, 0, 0, 1, a * .9); for (let i = 0; i < 5; i++) archHouse({ x: 100 + i * 220, by: 1600 + (i % 2) * 60, w: 80, h: 90 + 30 * hash1(i + 9), t, wall: WALLS[(i + 2) % 7], roof: ROOFS[(i + 1) % 6], roofT: ['onion', 'gable', 'cone', 'mansard', 'dome'][i], roofH: 60, cols: 2, rows: 2, lit: 1, seed: 60 + i }); pop(); });
       reef(t, a, 1840, 25, '#0c2a30', t * 3, .5);
       kelp(t, a * .7, [30, 1050], '#0f2e2c', 900);
       const sweep = 1 - env(t, 169.3, 174.5, 1, 1) * .9;
@@ -334,6 +345,8 @@ function drawScenes(t) {
       }
       shrimp({ x: 330, y: 1500, s: 120, t, a, dir: 1, sweep, seed: 0 });
       shrimp({ x: 760, y: 1530, s: 110, t, a, dir: -1, sweep, seed: .4 });
+      { const cg = env(t, 163, 186, 1.5, 2), turnB = ease((t - 177.2) / 1.2), back = Math.max(0, t - 180.5); congaCrabs({ x: lerp(-100, 640, ease((t - 163) / 12)) - back * 120, y: 1650, s: 60, t, a: a * cg, n: 6, dir: turnB > .5 && back > 0 ? -1 : 1, walk: 1 - env(t, 176.9, 180.5, .4, .5), confused: env(t, 176.9, 181, .4, .6) }); }
+      nautilus({ x: lerp(1300, -250, (t - 162) / 20), y: 470 + Math.sin(t * .5) * 30, s: 120, t, a: a * env(t, 162, 182, 2, 2), dir: 1, seed: 5, rot: -.15 });
       wrasse({ x: 540 + Math.sin(t * .4) * 220, y: 1200 + Math.sin(t * .7) * 40, s: 140, t, a, dir: Math.cos(t * .4) > 0 ? 1 : -1 });
       // they dream of houses
       const da = env(t, 169.2, 177, 1.5, 2);
@@ -382,6 +395,7 @@ function drawScenes(t) {
       for (let i = 0; i < Math.floor(n); i++) stool(700 + Math.sin(i * .8 + t * .8) * i * 7, 1820 - i * 86, 130, Math.sin(t * 1.2 + i) * .04 * i + i * .12, sa);
       const fr = n - Math.floor(n);
       if (n < N) stool(700 + (1 - fr) * 260, 1820 - Math.floor(n) * 86 - Math.sin(fr * PI) * 160, 130, (1 - fr) * .5, sa * fr);
+      { const msgs = [[197.9, 'one more?'], [202.9, 'new chat?'], [208.5, 'stack chairs?'], [213.6, '...fine.']]; let k = 0; for (let i = 0; i < msgs.length; i++) if (t >= msgs[i][0]) k = i; const since = t - msgs[k][0]; cuttle({ x: 400 + Math.sin(t * .3) * 30, y: 1340 + Math.sin(t * .5) * 20, s: 200, t, a: a * env(t, 197, 218.5, 1, 2), dir: -1, text: msgs[k][1], textA: ease(since / .6) * (k === 3 ? 1 : 1 - ease((since - 4.3) / .5)), seed: 1, hue: k === 3 ? 230 : 300 }); }
       dragonfish({ x: lerp(1300, -300, (t - 199) / 16), y: 450 + Math.sin(t * .5) * 40, s: 170, t, a: env(t, 199, 216, 1, 1), dir: -1, seed: 2 });
       crab({ x: 320 - freeze * 40, y: 1840, s: 150, t, a: sa, look: freeze * 1.5 - .5, hold: (1 - freeze) * (n < N ? 1 : 0), walk: 1 - freeze });
     }
@@ -401,7 +415,10 @@ function drawScenes(t) {
       homeLight(540, 1550, 110, .35 * a * ease((t - 222) / 4));
       for (let i = 0; i < 4; i++) radiolarian({ x: 160 + i * 250 + Math.sin(t * .1 + i) * 40, y: 1100 + (i % 2) * 260 - (t - 217) * 6, r: 60 + i * 20, t, a: a * .8, hue: 200 + i * 45, sides: 5 + i, seed: i + 11 });
       for (let i = 0; i < 6; i++) { const v = ((t - 217) * .05 + i / 6) % 1; seaAngel(lerp(1150, -80, v), 200 + i * 280 + Math.sin(v * 9) * 50, 28, t, a * Math.sin(v * PI), i + 20); }
-      starKeys({ x: 540, y: 600, s: 300, t, a: a * env(t, 231.5, 244, 2, 2.5) });
+      const ka = a * env(t, 231.2, 244, 2, 2.5), go = clamp((t - 235.4) / 3.6);
+      coralKeys({ x: 540, y: 560 + Math.sin(t * .4) * 14, s: 360, t, a: ka, gone: go > 0 ? 1 : 0 });
+      if (go > 0 && go < 1) { const kx = lerp(540 + Math.cos(PI / 2 - .72) * 108, 540, easeIO(go)) + Math.sin(go * 9) * 60 * (1 - go), ky = lerp(560 + Math.sin(PI / 2 - .72) * 108, 1620, easeIO(go)); push(kx, ky, -.4 + go * 1.2 + Math.sin(t * 2) * .1, 360 * (1 - go * .45), ka * (1 - sstep(.85, 1, go))); coralKey('brain', 18, t, 0, .05); pop(); }
+      if (go >= .9) { const gl2 = env(t, 238.6, 241, .2, 1.5); glow(540, 1640, 120, HONEY, .6 * gl2); edot(540, 1640, 10, [255, 245, 220], gl2); }
     }
   }
   // ===== 241-260 : go forth, be well, be elsewhere — the procession up into the light =====
@@ -425,7 +442,9 @@ function drawScenes(t) {
         (p, i) => seaPig({ x: p.x, y: p.y, s: 70 * p.k, t, a: fa(p), seed: i }),
         (p, i) => barreleye({ x: p.x, y: p.y, s: 100 * p.k, t, a: fa(p), lookUp: .8, seed: i }),
         (p, i) => cloakSquid({ x: p.x, y: p.y, s: 70 * p.k, t, a: fa(p), seed: i }),
-        (p, i) => hermit({ x: p.x, y: p.y, s: 60 * p.k, t, a: fa(p), items: 4 }),
+        (p, i) => hermitHouse({ x: p.x, y: p.y, s: 70 * p.k, t, a: fa(p), items: 5, dir: -1 }),
+        (p, i) => bunnyNudi({ x: p.x, y: p.y, s: 50 * p.k, t, a: fa(p), hat: 1, seed: i, hop: .5 }),
+        (p, i) => puffer({ x: p.x, y: p.y, s: 55 * p.k, t, a: fa(p), seed: i, dir: -1 }),
       ];
       whale({ x: lerp(-600, dx, easeIO(clamp((t - 242) / 12))), y: lerp(1300, dy, easeIO(clamp((t - 242) / 12))), len: 900 * (1 - .92 * easeIO(clamp((t - 242) / 12))), t, dir: -1, a: a * (1 - sstep(252, 254, t)), star: 1, ph: 1, tilt: -.6 });
       for (let i = 0; i < 26; i++) { const p = P(i); if (p.u <= 0) continue; cast[i % cast.length](p, i); }
@@ -444,6 +463,7 @@ function drawScenes(t) {
         reef(t, ha, 1700, 61, '#0a1424', t * 2, .3);
       });
       const wins = [0, 1, 2, 3].map(i => 1 - ease((t - (277.5 + [0, 1.8, 3.4, 5][i])) / 1.4));
+      lightTower({ x: 845, by: 612, h: 230, w: 52, t, beam: ha, lit: ha, seed: 1, reach: 2.5 });
       surfaceHouse({ x: 540, y: 600, s: 220, t, a: ha, wins, porch: 1, doorOpen: .9 - shut * .9, doorLight: 1 - shut * .85, sign: env(t, 263, 299, 1.5, 1), signFlip: ease((t - 271.2) / 1.4) });
       // the warm lights reflected in the water below the house
       for (let k = 0; k < 14; k++) { const yy = 650 + k * 24, wob = Math.sin(t * 2 + k * .9) * 14; edot(650 + wob, yy, 10 - k * .5, WARM, ha * .35 * (1 - k / 14)); edot(540 + wob * .7, yy + 6, 8 - k * .4, HONEY, ha * .25 * (1 - shut * .8) * (1 - k / 14)); }
@@ -491,7 +511,7 @@ function ambientLife(t, cosm) {
 // near layer: out-of-focus foreground that passes in front (blurred hard by the shader)
 function nearLife(t, cosm) {
   bokeh(t, 1 - cosm * .5, 26, 3);
-  const fg = 1 - env(t, 216, 262, 4, 6);
+  const fg = (1 - env(t, 216, 262, 4, 6)) * (1 - .85 * env(t, 119.5, 143, 3, 3));
   if (fg > .01) {
     push(0, 0, 0, 1, fg * .6);
     const sh = Math.sin(t * .05) * 40;

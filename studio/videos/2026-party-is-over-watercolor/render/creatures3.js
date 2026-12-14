@@ -64,7 +64,9 @@ function nautilus(o) {
   // septa (chamber walls) seen through, glowing faintly
   for (let k = 0; k < 18; k++) { const th = -TAU * 2 + k / 18 * TAU * 1.6, p = P(th), q = P(th - TAU); eline([q, [(p[0] + q[0]) / 2 + .04, (p[1] + q[1]) / 2 - .03], p], [255, 210, 160], .12, .01); }
   L.restore(); E.restore();
-  skin(shell, [-1, -1, 1, 1], { t, seed: seed + 5, stip: 120, dotR: .015, stipCol: 'rgb(90,50,20)', bands: 0, dots: 10, dotR: .02, dotCol: [255, 200, 140] });
+  skin(shell, [-1, -1, 1, 1], { t, seed: seed + 5, stip: 120, dotR: .015, stipCol: 'rgb(90,50,20)', iri: .8, hue: 25, rings: 6, ringR: .05, ringCol: 'rgb(255,240,220)', dots: 14, dotR: .02, dotCol: [255, 200, 140] });
+  glow(0, 0, 1.6, [255, 200, 150], .16);
+  for (let i = 0; i < 6; i++) { const q = (t * .6 + i / 6 + seed) % 1; dot(L, 1.0 + q * .9, .15 + Math.sin(q * 7 + i) * .1, .02 + q * .04, 'rgb(220,240,255)', .5 * (1 - q)); }
   // the spiral itself, painted and lit
   lline(spir, '#6a3a22', .5, .018);
   eline(spir, [255, 200, 150], .18, .012);
