@@ -56,12 +56,21 @@ Public (or Schedule). Then set `youtube.status` to `"public"` in `video.json` an
    - At "Google hasn't verified this app": **Advanced → Go to Music Video Studio** (it's your own app) → Allow.
 3. Step 2: **Exchange authorization code for tokens**. Copy the **Refresh token** (it starts with `1//`).
 
-**3. Save them on the cloud environment.**
-- **Client ID and secret:** ask Claude to open the secure form for `oauth2.googleapis.com`, type **Basic**:
-  username = Client ID, password = Client secret. (Or yourself: environment menu → **Edit → Network secrets**.)
-- **Refresh token:** environment menu → **Edit → Environment variables** → `YOUTUBE_REFRESH_TOKEN=<the token>`.
-  Start a new session afterwards; a running session does not see new variables.
+**3. Save them on the cloud environment.** Environment menu (the session's title bar) → **Edit → Environment
+variables**, one per line:
+
+```
+GOOGLE_OAUTH_CLIENT_ID=<the Client ID, ending .apps.googleusercontent.com>
+GOOGLE_OAUTH_CLIENT_SECRET=<the Client secret, GOCSPX-...>
+YOUTUBE_REFRESH_TOKEN=<the refresh token, 1//...>
+```
+
+- Environment variables are stored in plain text in your personal environment's settings, so anyone who can open those
+  settings can use them to post to your channel. Revoke at <https://myaccount.google.com/permissions> if in doubt.
+- Start a new session afterwards; a running session does not see new variables.
 - **Check:** `studio/studio.sh publish whoami` prints your channel's name.
+- (Alternative: the client ID and secret as a **Basic** network secret for `oauth2.googleapis.com`, keeping the secret
+  out of plain text. The one-box credential form cannot make a Basic secret; add it in Network secrets yourself.)
 
 **4. Ask YouTube to lift the "private only" lock.** YouTube keeps every video uploaded through a new, unaudited API
 project **locked to Private**. The draft is complete, but you can't switch it to Public until the project passes
@@ -75,7 +84,8 @@ Custom thumbnails need a phone-verified channel (<https://www.youtube.com/verify
 draft and says the thumbnail was skipped. Re-run after verifying.
 
 ### If it stops working
-- **"Google login failed … invalid_client":** the `oauth2.googleapis.com` network secret is missing or wrong.
+- **"Google did not accept the OAuth client":** `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET` (or the
+  `oauth2.googleapis.com` network secret) is missing or wrong.
 - **"… refresh token was refused":** revoked, mistyped, or made with another client: redo step 2, update the variable.
 - **401 or "lacks the youtube.force-ssl scope":** redo step 2 with exactly that scope.
 - **quotaExceeded:** the API allows about 6 uploads a day by default; it resets at midnight Pacific time.
