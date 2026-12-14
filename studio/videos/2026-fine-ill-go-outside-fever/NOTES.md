@@ -73,3 +73,24 @@ breakdown is a boot log; the final break is home, still, before one last explosi
 - **More motion:** a zoom punch on every line cut, a slow camera sway in the hot sections, a squash on the beat.
 - Fixed: the line-cut flash ran on negative time in the 0.12 s before each line (lines switch early), which blew
   frames out to white at every cut; it is now clamped. The "dog, rock, bird, tree" flashes are softer.
+
+## v4: the walk mutates (iteration on "even weirder")
+- **localhost mutates as the walk goes on** (`mutate()` in edit.tsx):
+  - the second verse brings longer arms and eyes on the hoodie
+  - the pre-chorus grows a spring tail with a blinking bulb
+  - the second chorus adds a second pair of legs
+  - floppy-disk wings sprout at "go get some air"
+  - in the last chorus there are three pairs of legs, six eyes and two spare CRT heads orbiting
+  - in the breakdown, everything at once
+  - back home, only the tail stays, as a souvenir
+  - the finale is maximum
+- **The world goes to jelly** on the beat (a skew and squash that grow with `weird(t)`). In the last chorus and the
+  finale, the colours rotate a quarter turn on every bar.
+- **BeatPops, the visual earworm:** on every beat in the hot sections, stickers pop in. Eyes, spare heads, floppy
+  birds, many-eyed birds, rocks with legs, cans and `+1`/`?!` arrive one per beat at first, three per beat by the end.
+- **New creatures:**
+  - a fish with long human legs in yellow boots
+  - centipede dogs with long rippling bodies and 10 to 18 stilt legs
+  - long-legged many-eyed round birds
+  - a colossal centipede dog stalking the second chorus
+  - a giant walking fish crossing the last one

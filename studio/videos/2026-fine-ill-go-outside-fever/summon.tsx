@@ -29,7 +29,7 @@ function Word({ w, u, k, y = 1090 }: { w: string; u: number; k: number; y?: numb
   const sc = pop(u, 0.14) * (1 + 0.08 * Math.sin(u * 30));
   const col = [ACID, VAPOR, CREAM, ACID][k];
   return (
-    <div style={{ position: "absolute", left: 0, top: y, width: 1080, textAlign: "center", fontFamily: RUBIK, fontSize: Math.min(190, Math.round(980 / (w.length * 0.86))), color: col, transform: `rotate(${(k % 2 ? 1 : -1) * 5 + Math.sin(u * 40) * 2}deg) scale(${sc})`, textShadow: outline(INK, 8, 16, `14px 14px 0 ${INK}`) }}>{w}</div>
+    <div style={{ position: "absolute", left: 0, top: y, width: 1080, textAlign: "center", fontFamily: RUBIK, fontSize: Math.min(190, Math.round(860 / (w.length * 0.92))), color: col, transform: `rotate(${(k % 2 ? 1 : -1) * 5 + Math.sin(u * 40) * 2}deg) scale(${sc})`, textShadow: outline(INK, 8, 16, `14px 14px 0 ${INK}`) }}>{w}</div>
   );
 }
 

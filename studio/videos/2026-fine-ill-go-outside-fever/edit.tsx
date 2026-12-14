@@ -4,12 +4,12 @@
 import React from "react";
 import { AbsoluteFill, Audio, Composition, Mix, registerRoot, staticFile, useCurrentFrame } from "raea";
 import {
-  ACID, ANTON, BLACK, BLOOD, Bar, CREAM, Cam, Cursor, Debris, DitherSky, DOWNBEATS, E, END, Eye, FRAK, Flash, Fonts, Grain, INK, Key, LILAC,
+  ACID, ANTON, BEATS, BLACK, BLOOD, Bar, CREAM, Cam, Cursor, Debris, DitherSky, DOWNBEATS, E, END, Eye, FRAK, Flash, Fonts, Grain, INK, Key, LILAC,
   LINES, Layer, Lyric, MARKER, MINT, MONO, MeltFloor, NEON, NIGHT, PAPER, PEACH, PHOS, Paper, Ransom, RUBIK, S, SERIF, SYNE, Scan, Svg, T,
   TEAL, TERM, TYPE, Tear, Tmux, VAPOR, Win, backOut, beatIndex, between, boil, bounce, clamp, easeIn, easeInOut, easeOut, env, lerp, lineAt,
-  outline, pop, pulse, ramp, rnd, wordT,
+  outline, pop, pulse, ramp, rnd, sinceBeat, wordT,
 } from "./lib";
-import { Bot, Bust, Can, Cart, CompassBird, DiscoSnail, FloppyBird, FractalTree, Fridge, Host, HostProps, MeltClock, Palm, PolyRock, Screen, StiltDog, StickyCrow } from "./cast";
+import { Bot, Bust, Can, Cart, CompassBird, DiscoSnail, FloppyBird, FractalTree, Fridge, Host, HostProps, LegFish, MeltClock, MiniHead, Palm, PolyRock, Screen, StiltDog, StickyCrow } from "./cast";
 import { Summon } from "./summon";
 import { Aisle, Den, DoorTunnel, FEET, Grass, Plaza, Relativity, Stair } from "./world";
 
@@ -87,21 +87,80 @@ function outfit(t: number): Partial<HostProps> {
 const hot = (t: number) => between(t, 8.9, 28.3) || between(t, 30.06, 102.6) || between(t, 123.4, 179.2) || t >= 187.78;
 /** the CRT head springs up on its accordion neck at every discovery */
 const neckAt = (t: number) => FOUND.reduce((m, f) => { const k = t - f; return k < 0 || k > 1.3 ? m : Math.max(m, 300 * clamp(k / 0.12) * Math.exp(-k * 2.4) * (1 + 0.15 * Math.sin(k * 30))); }, 0);
-const host = (t: number, p: Partial<HostProps> & { x: number; y: number }) => <Host t={t} screen={screenAt(t)} {...outfit(t)} neck={neckAt(t)} sy={hot(t) ? 1 - 0.07 * pulse(t, 10) : 1} {...p} />;
+/** the walk mutates localhost: the further from home, the more legs, eyes, tail and wings */
+function mutate(t: number): Partial<HostProps> {
+  if (t < 51.8) return {};
+  if (t < 79.42) return { arm: 1.25, eyes: 2 };
+  if (t < 86.58) return { arm: 1.3, eyes: 2, tail: 120 * ramp(t, 79.42, 81) };
+  if (t < 116.84) return { arm: 1.4, eyes: 3 + (t > 102.56 ? 1 : 0), tail: 170, legs: 1 };
+  if (t < 139.12) return { arm: 1.4, eyes: 4, tail: 170, legs: 1, wings: ramp(t, 135.5, 137.5) };
+  if (t < 166.96) return { arm: 1.6, eyes: 6, tail: 230, legs: 2, wings: 1 };
+  if (t < 181.34) return { arm: 1.7, eyes: 9, tail: 260, legs: 3, wings: 1 };
+  if (t < 187.78) return { tail: 90 };
+  return { arm: 1.8, eyes: 10, tail: 280, legs: 3, wings: 1.2 };
+}
+/** how strange the world has become, 0 at home to 1 by the last chorus */
+const weird = (t: number) => (t > 181.3 && t < 187.78 ? 0.1 : clamp((t - 30) / 120));
+const host = (t: number, p: Partial<HostProps> & { x: number; y: number }) => {
+  const m = mutate(t);
+  const sc = p.s ?? 1;
+  const heads = t >= 139.12 && t < 181.34 ? 2 : t >= 187.78 ? 4 : 0;
+  const hx = p.x, hy = p.y - (610 + (p.neck ?? neckAt(t))) * sc;
+  return (
+    <>
+      <Host t={t} screen={screenAt(t)} {...outfit(t)} neck={neckAt(t)} sy={hot(t) ? 1 - 0.08 * pulse(t, 10) : 1} {...m} {...p} />
+      {!p.headAs && !p.headless && Array.from({ length: heads }, (_, j) => { const a = t * 3 + (j / heads) * Math.PI * 2; return <MiniHead key={"mh" + j} x={hx + Math.cos(a) * 260 * sc} y={hy + Math.sin(a) * 120 * sc} s={0.32 * sc} t={t + j} face={["(o_o)", "(^_^)", "(>_<)", "(@_@)"][j]} rot={Math.sin(t * 4 + j) * 15} />; })}
+    </>
+  );
+};
+
+/** a sticker that pops in on the beat: the earworm. More of them as the song goes on */
+function BeatPops({ t }: { t: number }) {
+  if (!hot(t)) return null;
+  const b = beatIndex(t), w = weird(t);
+  const per = w < 0.25 ? 1 : w < 0.6 ? 2 : 3;
+  const out: React.ReactNode[] = [];
+  for (let back = 0; back < 2; back++) {
+    const bi = b - back;
+    const since = sinceBeatOf(t, bi);
+    if (since < 0 || since > 0.45) continue;
+    if (w < 0.15 && bi % 2) continue;
+    for (let j = 0; j < per; j++) {
+      const sd = bi * 7 + j * 13;
+      const x = 90 + rnd(sd, 1) * 900, y = 440 + rnd(sd, 2) * 600;
+      const sc = backOut(clamp(since / 0.12)) * (1 - ramp(since, 0.3, 0.45));
+      const rot = (rnd(sd, 3) - 0.5) * 60 + since * 200;
+      const kind = Math.floor(rnd(sd, 4) * 7);
+      const k = `bp${bi}-${j}`;
+      if (kind === 0) out.push(<Eye key={k} x={x} y={y} r={46 * sc} t={t} />);
+      else if (kind === 1) out.push(<MiniHead key={k} x={x} y={y} s={0.42 * sc} t={t} face={["(°o°)", "\\(^o^)/", "(¬‿¬)", "(⊙_⊙)"][bi % 4]} rot={rot} />);
+      else if (kind === 2) out.push(<FloppyBird key={k} x={x} y={y} s={0.6 * sc} t={t * 2} col={[VAPOR, ACID, TEAL][bi % 3]} />);
+      else if (kind === 3) out.push(<CompassBird key={k} x={x} y={y} r={60 * sc + 1} t={t} construct={0} eyes={Math.floor(w * 6)} />);
+      else if (kind === 4) out.push(<T key={k} x={x} y={y - 40} size={90} font={RUBIK} color={[ACID, VAPOR, TEAL, PEACH][bi % 4]} rot={rot} scale={sc} shadow={outline(INK, 6, 12)} w={400}>{["!!", "+1", "^_^", "*", "OK", "WOW", "?!"][bi % 7]}</T>);
+      else if (kind === 5) out.push(<Can key={k} x={x} y={y} s={0.55 * sc + 0.01} label={["AIR", "SKY", "MOSS", "SUN", "FUN"][bi % 5]} col={[MINT, PEACH, LILAC][bi % 3]} rot={rot} />);
+      else out.push(<PolyRock key={k} x={x} y={y + 60} s={0.4 * sc + 0.01} t={t * 2} tag={false} legs eye run={3} rot={rot * 0.3} />);
+    }
+  }
+  return <>{out}</>;
+}
+const sinceBeatOf = (t: number, bi: number) => (bi >= 1 && bi <= BEATS.length ? t - BEATS[bi - 1] : -1);
 
 /** the surreal middle air: floppy-disk birds, melting clocks, rocks out for a walk on the horizon, eyes, cans */
 function Floaters({ t, seed = 1, n = 7, o = 1 }: { t: number; seed?: number; n?: number; o?: number }) {
   const out: React.ReactNode[] = [];
-  for (let k = 0; k < n; k++) {
+  const N = n + Math.round(weird(t) * 5);
+  for (let k = 0; k < N; k++) {
     const sp = 40 + rnd(k, seed) * 90, dir = k % 2 ? 1 : -1;
     const x = ((rnd(k, seed + 1) * 1400 + dir * t * sp) % 1400 + 1400) % 1400 - 160;
     const y = 420 + rnd(k, seed + 2) * 520 + Math.sin(t * 2 + k) * 40;
-    const kind = (k + seed) % 5;
+    const kind = (k + seed) % (weird(t) > 0.45 ? 7 : 5);
     if (kind === 0) out.push(<FloppyBird key={k} x={x} y={y} s={0.45 + rnd(k, 7) * 0.3} t={t + k} col={[TEAL, VAPOR, ACID][k % 3]} o={o} />);
     else if (kind === 1) out.push(<MeltClock key={k} x={x} y={y} s={0.3} t={t + k} o={o} />);
     else if (kind === 2) out.push(<PolyRock key={k} x={x} y={FEET - 10} s={0.28} t={t + k} tag={false} legs eye run={1.5} o={o} />);
     else if (kind === 3) out.push(<Eye key={k} x={x} y={y} r={30} t={t + k} />);
-    else out.push(<Can key={k} x={x} y={y} s={0.4} label={["AIR", "SKY", "MOSS", "SUN"][k % 4]} col={[MINT, PEACH, LILAC][k % 3]} rot={t * 60 * dir} o={o} />);
+    else if (kind === 4) out.push(<Can key={k} x={x} y={y} s={0.4} label={["AIR", "SKY", "MOSS", "SUN"][k % 4]} col={[MINT, PEACH, LILAC][k % 3]} rot={t * 60 * dir} o={o} />);
+    else if (kind === 5) out.push(<LegFish key={k} x={x} y={FEET + 20} s={0.38} t={t + k} col={["#5fd0ff", PEACH, ACID][k % 3]} flip={dir > 0} o={o} />);
+    else out.push(<StiltDog key={k} x={x} y={FEET + 10} s={0.3} t={t * 2 + k} leg={360} long={2.6} nlegs={14} neck={120 + Math.sin(t * 3 + k) * 80} flip={dir > 0} o={o} />);
   }
   return <>{out}</>;
 }
@@ -302,7 +361,10 @@ function Chorus({ t, i, sec }: { t: number; i: number; sec: 1 | 2 | 3 }) {
   const base = sec === 1 ? 14 : sec === 2 ? 40 : 64;
   const k = i - base;
   const u = t - S(i);
-  const BG = <>{sec === 1 ? <Aisle t={t} speed={1.4} /> : sec === 2 ? <Plaza t={t} scroll={t * 300} trees busts /> : <Collage t={t} />}<Floaters t={t} seed={sec * 3 + k} n={6} /></>;
+  const colossus = sec === 2
+    ? <StiltDog x={1400 - ((t - 86.58) * 90) % 1900} y={FEET - 60} s={0.9} t={t * 1.2} leg={900} long={3.2} nlegs={18} neck={300 + Math.sin(t * 2) * 150} o={0.92} />
+    : sec === 3 ? <LegFish x={-300 + ((t - 139.12) * 110) % 1700} y={FEET + 40} s={1.6} t={t * 1.2} col={VAPOR} /> : null;
+  const BG = <>{sec === 1 ? <Aisle t={t} speed={1.4} /> : sec === 2 ? <Plaza t={t} scroll={t * 300} trees busts /> : <Collage t={t} />}{colossus}<Floaters t={t} seed={sec * 3 + k} n={6} /></>;
   const walker = (x = 540, s = 0.95, extra: Partial<HostProps> = {}) => host(t, { x, y: FEET + bob(t, 16), s, walk: WALK(t), aL: 20 + Math.sin(WALK(t)) * 22, aR: 20 - Math.sin(WALK(t)) * 22, ...extra });
   switch (k) {
     case 0:
@@ -340,7 +402,7 @@ function Chorus({ t, i, sec }: { t: number; i: number; sec: 1 | 2 | 3 }) {
       return (
         <>
           {BG}
-          <StiltDog x={lerp(1300, 380, easeOut(ramp(t, S(i), S(i) + 1.2)))} y={FEET + 20} s={0.95} t={t * 1.6} leg={640} nlegs={sec === 1 ? 4 : 8} neck={W(i, /dog/) < t ? 260 * easeOut(ramp(t, W(i, /dog/), W(i, /dog/) + 0.5)) : 0} />
+          <StiltDog x={lerp(1300, 380, easeOut(ramp(t, S(i), S(i) + 1.2)))} y={FEET + 20} s={0.95} t={t * 1.6} leg={640} nlegs={sec === 1 ? 4 : sec === 2 ? 10 : 16} long={sec === 1 ? 1 : sec === 2 ? 1.8 : 2.6} neck={W(i, /dog/) < t ? 260 * easeOut(ramp(t, W(i, /dog/), W(i, /dog/) + 0.5)) : 0} />
           {walker(820, 0.7, { walk: 0, aL: 160, aR: 160 })}
           {sec === 3 && <Parade t={t} />}
         </>
@@ -428,6 +490,9 @@ function Parade({ t }: { t: number }) {
       <Can x={at(4)} y={FEET - 80 + bob(t, 30)} s={0.7} label="AIR" t={t} />
       <FractalTree x={at(5)} y={FEET} s={0.4} t={t} depth={5} />
       <Cart x={at(6)} y={FEET + bob(t + 0.1, 16)} s={0.6} t={t} />
+      <LegFish x={at(7)} y={FEET + 30} s={0.55} t={t * 1.5} />
+      <StiltDog x={at(8.5)} y={FEET + 30} s={0.4} t={t * 2} leg={420} long={3} nlegs={16} neck={200 + Math.sin(t * 4) * 120} />
+      <CompassBird x={at(10)} y={600 + Math.sin(t * 5) * 40} r={70} t={t} construct={0} legLen={260} eyes={5} />
     </>
   );
 }
@@ -886,6 +951,7 @@ function Breakdown({ t, i }: { t: number; i: number }) {
         {i === 83 && ["drwxr-xr-x  dog/", "-rw-r--r--  rock", "-rw-r--r--  moss", "drwxr-xr-x  block/", "-rwxr-xr-x  bird (round)", "-rw-r--r--  stick (really good)", "lrwxrwxrwx  sky -> puddle"].map((l, j) => <div key={"l" + j} style={{ color: j % 2 ? TEAL : MINT, opacity: ramp(t, S(i) + j * 0.18, S(i) + j * 0.18 + 0.1) }}>{l}</div>)}
       </div>
       {vis}
+      {i !== 81 && host(t, { x: lerp(120, 980, ramp(t, 166.96, 181.3)), y: 1100 + bob(t, 20), s: 0.42, walk: WALK(t) })}
       <Bot x={940} y={1090 - bounce(t) * 50} s={0.45} t={t} hop={bounce(t)} col={ACID} face={k % 2 ? "[OK]" : "^_^"} flip tall={1.5 + k * 0.4} />
       {hey !== undefined && t > hey && <Flash amount={0.35 * Math.exp(-(t - hey) * 8)} color={VAPOR} />}
       {hey !== undefined && t > hey && <Tear t={t} amount={Math.exp(-(t - hey) * 5)} seed={i} />}
@@ -956,14 +1022,22 @@ function Video() {
   const zoom = 1 + (h ? 0.035 : 0.01) * pulse(t, 8) + (h ? 0.025 * db + 0.06 * cut : 0);
   const tilt = h ? (beatIndex(t, DOWNBEATS) % 2 ? 1 : -1) * 1.6 * db + Math.sin(t * 0.9) * 1.2 : 0;
   const bar4 = beatIndex(t, DOWNBEATS) % 4 === 0;
+  // the world turns to jelly on the beat, more as the walk goes on; in the last chorus and the finale the colours flip on every bar
+  const wv = h ? weird(t) : 0;
+  const ph = (sinceBeat(t) / (60 / 136.83)) % 1;
+  const jelly = wv > 0.02 ? `skewX(${(Math.sin(ph * Math.PI * 2) * 3.5 * wv).toFixed(2)}deg) scale(${(1 + 0.07 * wv + 0.025 * wv * pulse(t, 9)).toFixed(4)}, ${(1 + 0.05 * wv - 0.035 * wv * pulse(t, 9)).toFixed(4)})` : undefined;
+  const hue = (between(t, 139.12, 166.96) || t >= 187.78) ? (beatIndex(t, DOWNBEATS) % 4) * 90 + (bar4 ? 0 : 0) : 0;
   return (
     <AbsoluteFill style={{ background: INK, fontVariantLigatures: "none", fontFeatureSettings: "'liga' 0, 'clig' 0", overflow: "hidden" }}>
       <Fonts />
       <Audio src={staticFile("song.mp3")} gainDb={-1.5} />
       <Mix lufs={-14} ceiling={-1.5} />
-      <Cam zoom={zoom} rot={tilt} cy={860}>
-        <Scene t={t} />
-      </Cam>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transformOrigin: "540px 1100px", transform: jelly, filter: hue ? `hue-rotate(${hue}deg)` : undefined }}>
+        <Cam zoom={zoom} rot={tilt} cy={860}>
+          <Scene t={t} />
+        </Cam>
+      </div>
+      <BeatPops t={t} />
       {h && <Tear t={t} amount={0.35 * cut + (bar4 ? 0.5 * db : 0)} seed={3} />}
       {h && <Flash amount={0.12 * cut} />}
       <Scan o={0.35} roll={h ? (t * 0.3) % 1 : 0} />

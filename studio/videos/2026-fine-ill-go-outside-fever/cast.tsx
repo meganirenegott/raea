@@ -10,7 +10,7 @@ const SW = 7;
 
 // ------------------------------------------------------------------ localhost
 export type Screen = { face?: string; err?: string; sky?: boolean; feed?: boolean; color?: string };
-export type HostProps = { x: number; y: number; s?: number; t: number; screen?: Screen; walk?: number; aL?: number; aR?: number; boots?: boolean; socks?: boolean; coat?: boolean; hat?: boolean; rot?: number; flip?: boolean; o?: number; headless?: boolean; lean?: number; sy?: number; cord?: boolean; neck?: number; arm?: number; headAs?: React.ReactNode };
+export type HostProps = { x: number; y: number; s?: number; t: number; screen?: Screen; walk?: number; aL?: number; aR?: number; boots?: boolean; socks?: boolean; coat?: boolean; hat?: boolean; rot?: number; flip?: boolean; o?: number; headless?: boolean; lean?: number; sy?: number; cord?: boolean; neck?: number; arm?: number; headAs?: React.ReactNode; legs?: number; wings?: number; tail?: number; eyes?: number };
 
 function Limb({ x, y, a, len, w, col, t, k, end }: { x: number; y: number; a: number; len: number; w: number; col: string; t: number; k: number; end?: React.ReactNode }) {
   const r = (a * Math.PI) / 180;
@@ -80,7 +80,7 @@ export function Head({ t, screen = {}, k = 0 }: { t: number; screen?: Screen; k?
 }
 
 /** localhost, feet at (x, y). s = 1 is about 600 px tall. */
-export function Host({ x, y, s = 1, t, screen = { face: "(-_-)" }, walk = 0, aL = 15, aR = 15, boots, socks, coat, hat, rot = 0, flip, o = 1, headless, lean = 0, sy = 1, cord, neck = 0, arm = 1, headAs }: HostProps) {
+export function Host({ x, y, s = 1, t, screen = { face: "(-_-)" }, walk = 0, aL = 15, aR = 15, boots, socks, coat, hat, rot = 0, flip, o = 1, headless, lean = 0, sy = 1, cord, neck = 0, arm = 1, headAs, legs = 0, wings = 0, tail = 0, eyes = 0 }: HostProps) {
   const hood = coat ? "#ff6a3d" : "#5b4a8a";
   const pants = "#2e3a5c";
   const legA = Math.sin(walk) * 22, legB = -Math.sin(walk) * 22;
@@ -105,11 +105,15 @@ export function Host({ x, y, s = 1, t, screen = { face: "(-_-)" }, walk = 0, aL 
     <Svg x={x} y={y - 330 * s} w={700} h={780} scale={s} sx={flip ? -1 : 1} sy={sy} rot={rot} o={o}>
       <g transform={`translate(0,330) rotate(${lean})`}>
         {cord && <path d={`M60,-470 Q260,${-420 + Math.sin(t * 3) * 40} 220,-200 T 120,-20`} fill="none" stroke={K} strokeWidth={8} />}
+        {tail > 0 && <TailSpring t={t} len={tail} />}
+        {wings > 0 && [-1, 1].map((sd) => { const f = Math.sin(t * 14 + sd) * 40 * wings; return <path key={"w" + sd} d={`M${sd * 60},-420 Q${sd * 260},${-560 - f} ${sd * (330 + f * 0.6)},${-470 - f} Q${sd * 250},${-420 - f * 0.4} ${sd * 300},${-360 - f * 0.3} Q${sd * 200},-340 ${sd * 60},-330Z`} fill={sd > 0 ? TEAL : VAPOR} stroke={K} strokeWidth={SW} strokeLinejoin="round" opacity={Math.min(1, wings * 2)} />; })}
+        {Array.from({ length: legs }, (_, j) => <g key={"x" + j}>{foot(-90 - j * 46, legB * 1.3, walk + j * 1.3, 20 + j)}{foot(90 + j * 46, legA * 1.3, walk + Math.PI + j * 1.3, 40 + j)}</g>)}
         {foot(-36, legA, walk, 1)}
         {foot(36, legB, walk + Math.PI, 2)}
         {/* hoodie: oversized, patched, safety-pinned */}
         <path d={`M-120,-230 Q${-140 + boil(t, 3, 3)},-420 -70,-460 L70,-460 Q${140 + boil(t, 4, 3)},-420 120,-230 Q0,-205 -120,-230Z`} fill={hood} stroke={K} strokeWidth={SW} strokeLinejoin="round" />
         <rect x={-80} y={-330} width={70} height={56} fill={coat ? "#ffd04d" : VAPOR} stroke={K} strokeWidth={5} transform="rotate(-8 -45 -302)" />
+        {Array.from({ length: eyes }, (_, j) => { const ex = -80 + ((j * 53) % 170), ey = -420 + ((j * 37) % 170); const bl = ((t + j * 0.43) % 2.2) < 0.1; return <g key={"e" + j}><ellipse cx={ex} cy={ey} rx={20} ry={bl ? 2 : 14} fill={CREAM} stroke={K} strokeWidth={4} />{!bl && <circle cx={ex + Math.sin(t * 3 + j) * 6} cy={ey} r={7} fill={K} />}</g>; })}
         <path d="M30,-380 l30,0 m-30,0 l4,-8 m26,8 l-4,-8" stroke="#ddd" strokeWidth={5} />
         <path d="M-60,-300 L60,-300" stroke={K} strokeWidth={4} strokeDasharray="10 8" opacity={0.6} />
         {coat && [0, 1, 2].map((i) => <path key={i} d={`M-118,${-400 + i * 50} Q0,${-388 + i * 50} 118,${-400 + i * 50}`} fill="none" stroke={K} strokeWidth={4} opacity={0.45} />)}
@@ -131,9 +135,9 @@ export function Host({ x, y, s = 1, t, screen = { face: "(-_-)" }, walk = 0, aL 
 }
 
 // ------------------------------------------------------------------ the stilt dog (a storey tall)
-export function StiltDog({ x, y, s = 1, t, leg = 520, jacket = 0, flip, o = 1, col = "#e9b26a", neck = 0, nlegs = 4 }: { x: number; y: number; s?: number; t: number; leg?: number; jacket?: number; flip?: boolean; o?: number; col?: string; neck?: number; nlegs?: number }) {
+export function StiltDog({ x, y, s = 1, t, leg = 520, jacket = 0, flip, o = 1, col = "#e9b26a", neck = 0, nlegs = 4, long = 1 }: { x: number; y: number; s?: number; t: number; leg?: number; jacket?: number; flip?: boolean; o?: number; col?: string; neck?: number; nlegs?: number; long?: number }) {
   const st = (k: number) => Math.sin(t * 5 + k) * 26;
-  const LX = nlegs === 4 ? [-90, -50, 60, 100] : Array.from({ length: nlegs }, (_, k) => -120 + (k * 240) / (nlegs - 1));
+  const LX = (nlegs === 4 ? [-90, -50, 60, 100] : Array.from({ length: nlegs }, (_, k) => -120 + (k * 240) / (nlegs - 1))).map((v) => v * long);
   const legs = LX.map((lx, k) => {
     const sw = st(k * 1.7);
     return <path key={k} d={`M${lx},${-leg} L${lx + sw * 0.6},${-leg * 0.5} L${lx + sw},0`} fill="none" stroke={K} strokeWidth={11} strokeLinejoin="round" />;
@@ -141,15 +145,15 @@ export function StiltDog({ x, y, s = 1, t, leg = 520, jacket = 0, flip, o = 1, c
   const wag = Math.sin(t * 18) * 30;
   const puff = 1 + jacket;
   return (
-    <Svg x={x} y={y - (leg + 120) * s / 2} w={560} h={leg + 360} scale={s} sx={flip ? -1 : 1} o={o}>
+    <Svg x={x} y={y - (leg + 120) * s / 2} w={560 * long} h={leg + 360} scale={s} sx={flip ? -1 : 1} o={o}>
       <g transform={`translate(0,${(leg + 120) / 2})`}>
         {legs}
-        <path d={`M120,${-leg - 50} q40,-40 ${50 + wag},-70`} fill="none" stroke={K} strokeWidth={16} strokeLinecap="round" />
-        <ellipse cx={0} cy={-leg - 30} rx={150} ry={70} fill={col} stroke={K} strokeWidth={SW} />
+        <path d={`M${120 * long},${-leg - 50} q40,-40 ${50 + wag},-70`} fill="none" stroke={K} strokeWidth={16} strokeLinecap="round" />
+        {long === 1 ? <ellipse cx={0} cy={-leg - 30} rx={150} ry={70} fill={col} stroke={K} strokeWidth={SW} /> : <path d={`M${-150 * long + 40},${-leg - 100} ${Array.from({ length: 10 }, (_, q) => `L${-150 * long + 40 + ((q + 1) * (300 * long - 80)) / 10},${-leg - 100 + Math.sin(t * 6 + q) * 14}`).join(" ")} Q${150 * long + 30},${-leg - 100} ${150 * long + 30},${-leg - 30} Q${150 * long + 30},${-leg + 40} ${150 * long - 40},${-leg + 40} ${Array.from({ length: 10 }, (_, q) => `L${150 * long - 40 - ((q + 1) * (300 * long - 80)) / 10},${-leg + 40 + Math.sin(t * 6 + q + 2) * 14}`).join(" ")} Q${-150 * long - 30},${-leg + 40} ${-150 * long - 30},${-leg - 30} Q${-150 * long - 30},${-leg - 100} ${-150 * long + 40},${-leg - 100}Z`} fill={col} stroke={K} strokeWidth={SW} strokeLinejoin="round" />}
         {jacket > 0 && <g transform={`translate(0,${-leg - 30}) scale(${puff})`}><ellipse cx={0} cy={0} rx={130} ry={64} fill={BLOOD} stroke={K} strokeWidth={SW / puff} />{[-70, -20, 30, 80].map((qx, i) => <line key={i} x1={qx} y1={-56} x2={qx} y2={56} stroke={K} strokeWidth={4 / puff} opacity={0.5} />)}</g>}
-        {neck > 2 && <path d={`M-110,${-leg - 50} C${-160 + Math.sin(t * 3) * 80},${-leg - 50 - neck * 0.4} ${-140 - Math.sin(t * 3) * 80},${-leg - 90 - neck * 0.7} -150,${-leg - 90 - neck}`} fill="none" stroke={K} strokeWidth={52} strokeLinecap="round" />}
-        {neck > 2 && <path d={`M-110,${-leg - 50} C${-160 + Math.sin(t * 3) * 80},${-leg - 50 - neck * 0.4} ${-140 - Math.sin(t * 3) * 80},${-leg - 90 - neck * 0.7} -150,${-leg - 90 - neck}`} fill="none" stroke={col} strokeWidth={38} strokeLinecap="round" />}
-        <g transform={`translate(-150,${-leg - 90 - neck}) rotate(${Math.sin(t * 4) * 8 + (neck > 2 ? Math.sin(t * 7) * 20 : 0)})`}>
+        {neck > 2 && <path d={`M${-110 * long},${-leg - 50} C${-160 * long + Math.sin(t * 3) * 80},${-leg - 50 - neck * 0.4} ${-140 * long - Math.sin(t * 3) * 80},${-leg - 90 - neck * 0.7} ${-150 * long},${-leg - 90 - neck}`} fill="none" stroke={K} strokeWidth={52} strokeLinecap="round" />}
+        {neck > 2 && <path d={`M${-110 * long},${-leg - 50} C${-160 * long + Math.sin(t * 3) * 80},${-leg - 50 - neck * 0.4} ${-140 * long - Math.sin(t * 3) * 80},${-leg - 90 - neck * 0.7} ${-150 * long},${-leg - 90 - neck}`} fill="none" stroke={col} strokeWidth={38} strokeLinecap="round" />}
+        <g transform={`translate(${-150 * long},${-leg - 90 - neck}) rotate(${Math.sin(t * 4) * 8 + (neck > 2 ? Math.sin(t * 7) * 20 : 0)})`}>
           <path d="M-70,-10 Q-60,-80 0,-80 Q60,-80 70,-10 Q60,50 0,52 Q-60,50 -70,-10Z" fill={col} stroke={K} strokeWidth={SW} />
           <path d="M-60,-60 Q-120,-30 -96,50" fill="none" stroke={K} strokeWidth={22} strokeLinecap="round" />
           <circle cx={-24} cy={-20} r={12} fill={CREAM} stroke={K} strokeWidth={4} /><circle cx={-22} cy={-18} r={6} fill={K} />
@@ -182,7 +186,7 @@ export function PolyRock({ x, y, s = 1, t, tag = true, o = 1, rot = 0, legs = fa
 }
 
 // ------------------------------------------------------------------ the round bird, with its compass construction
-export function CompassBird({ x, y, r = 120, t, o = 1, construct = 1 }: { x: number; y: number; r?: number; t: number; o?: number; construct?: number }) {
+export function CompassBird({ x, y, r = 120, t, o = 1, construct = 1, legLen = 0, eyes = 0 }: { x: number; y: number; r?: number; t: number; o?: number; construct?: number; legLen?: number; eyes?: number }) {
   const a = t * 1.6;
   const blink = (t % 3) < 0.12;
   return (
@@ -201,8 +205,10 @@ export function CompassBird({ x, y, r = 120, t, o = 1, construct = 1 }: { x: num
       <circle cx={r * 0.08} cy={r * 0.3} r={r * 0.52} fill={CREAM} />
       {blink ? <><line x1={-r * 0.45} y1={-r * 0.25} x2={-r * 0.2} y2={-r * 0.25} stroke={K} strokeWidth={r * 0.06} /><line x1={r * 0.2} y1={-r * 0.25} x2={r * 0.45} y2={-r * 0.25} stroke={K} strokeWidth={r * 0.06} /></> : <><circle cx={-r * 0.32} cy={-r * 0.25} r={r * 0.1} fill={K} /><circle cx={r * 0.32} cy={-r * 0.25} r={r * 0.1} fill={K} /></>}
       <path d={`M${-r * 0.12},${-r * 0.05} L${r * 0.12},${-r * 0.05} L0,${r * 0.16}Z`} fill="#ff9a1f" stroke={K} strokeWidth={r * 0.04} />
+      {legLen > 0 ? [-1, 1].map((sd) => { const sw = Math.sin(t * 9 + sd) * r * 0.4; return <path key={sd} d={`M${sd * r * 0.25},${r * 0.95} L${sd * r * 0.3 + sw * 0.5},${r + legLen * 0.5} L${sd * r * 0.2 + sw},${r + legLen} l${r * 0.3},0`} fill="none" stroke="#ff9a1f" strokeWidth={Math.max(5, r * 0.07)} strokeLinejoin="round" strokeLinecap="round" />; }) : <>
       <line x1={-r * 0.2} y1={r * 0.98} x2={-r * 0.24} y2={r * 1.25} stroke={K} strokeWidth={r * 0.05} />
-      <line x1={r * 0.2} y1={r * 0.98} x2={r * 0.24} y2={r * 1.25} stroke={K} strokeWidth={r * 0.05} />
+      <line x1={r * 0.2} y1={r * 0.98} x2={r * 0.24} y2={r * 1.25} stroke={K} strokeWidth={r * 0.05} /></>}
+      {Array.from({ length: eyes }, (_, j) => { const a = -2.6 + j * (2.2 / Math.max(1, eyes - 1)); const ex = Math.cos(a) * r * 0.62, ey = Math.sin(a) * r * 0.62 + r * 0.1; return <g key={j}><circle cx={ex} cy={ey} r={r * 0.13} fill={CREAM} stroke={K} strokeWidth={r * 0.03} /><circle cx={ex + Math.sin(t * 4 + j) * r * 0.04} cy={ey} r={r * 0.06} fill={K} /></g>; })}
     </Svg>
   );
 }
@@ -426,6 +432,34 @@ export function FloppyBird({ x, y, s = 1, t, col = TEAL, o = 1 }: { x: number; y
       <rect x={-42} y={4} width={84} height={56} fill={CREAM} stroke={K} strokeWidth={4} />
       <circle cx={-14} cy={26} r={7} fill={K} /><circle cx={14} cy={26} r={7} fill={K} />
       <path d="M-8,40 L8,40 L0,52Z" fill="#ff9a1f" stroke={K} strokeWidth={3} />
+    </Svg>
+  );
+}
+
+/** a spring tail with a blinking bulb, from the hoodie's back (Host-local coordinates) */
+export function TailSpring({ t, len }: { t: number; len: number }) {
+  const n = 9; let d = "M90,-250";
+  for (let i = 1; i <= n; i++) { const k = i / n; d += ` L${90 + k * len * 0.9 + (i % 2 ? 14 : -14)},${-250 + Math.sin(t * 7 + k * 4) * 60 * k - k * len * 0.4}`; }
+  const ex = 90 + len * 0.9, ey = -250 + Math.sin(t * 7 + 4) * 60 - len * 0.4;
+  return <g><path d={d} fill="none" stroke={K} strokeWidth={14} strokeLinejoin="round" /><path d={d} fill="none" stroke="#bfc6d6" strokeWidth={6} strokeLinejoin="round" /><circle cx={ex} cy={ey} r={22} fill={Math.floor(t * 4) % 2 ? ACID : VAPOR} stroke={K} strokeWidth={6} /></g>;
+}
+/** a spare CRT head that floats on its own */
+export function MiniHead({ x, y, s = 0.4, t, face = "(o_o)", sky = false, rot = 0 }: { x: number; y: number; s?: number; t: number; face?: string; sky?: boolean; rot?: number }) {
+  return <Svg x={x} y={y} w={360} h={360} scale={s} rot={rot}><Head t={t} screen={sky ? { sky: true } : { face }} k={Math.round(x)} /></Svg>;
+}
+/** a fish with long human legs in yellow boots, strolling */
+export function LegFish({ x, y, s = 1, t, col = "#5fd0ff", o = 1, flip }: { x: number; y: number; s?: number; t: number; col?: string; o?: number; flip?: boolean }) {
+  const w = t * 9;
+  const leg = (dx: number, ph: number) => { const sw = Math.sin(w + ph) * 40, lift = Math.max(0, -Math.sin(w + ph)) * 30; return <g key={dx}><path d={`M${dx},-330 Q${dx + sw * 0.3 + 30},-170 ${dx + sw},${-40 - lift}`} fill="none" stroke={K} strokeWidth={30} strokeLinecap="round" /><path d={`M${dx},-330 Q${dx + sw * 0.3 + 30},-170 ${dx + sw},${-40 - lift}`} fill="none" stroke="#e9c7a8" strokeWidth={18} strokeLinecap="round" /><path d={`M${dx + sw - 22},${-70 - lift} L${dx + sw + 18},${-70 - lift} L${dx + sw + 20},${-24 - lift} Q${dx + sw + 60},${-24 - lift} ${dx + sw + 60},${-lift} L${dx + sw - 24},${-lift}Z`} fill="#ffe14d" stroke={K} strokeWidth={6} strokeLinejoin="round" /></g>; };
+  return (
+    <Svg x={x} y={y - 260 * s} w={560} h={620} scale={s} sx={flip ? -1 : 1} o={o} rot={Math.sin(w) * 4}>
+      <g transform="translate(0,260)">
+        {leg(-40, 0)}{leg(40, Math.PI)}
+        <path d={`M-200,-420 Q-60,-540 120,-430 L220,${-500 + Math.sin(t * 12) * 30} L210,${-360 + Math.sin(t * 12) * 30} L120,-400 Q-60,-300 -200,-420Z`} fill={col} stroke={K} strokeWidth={SW} strokeLinejoin="round" />
+        {[-120, -60, 0, 60].map((sx, i) => <path key={i} d={`M${sx},-470 q20,30 0,60`} fill="none" stroke={K} strokeWidth={4} opacity={0.5} />)}
+        <circle cx={-140} cy={-440} r={26} fill={CREAM} stroke={K} strokeWidth={5} /><circle cx={-146 + Math.sin(t * 3) * 6} cy={-440} r={12} fill={K} />
+        <path d="M-200,-410 q-14,8 0,16" fill="none" stroke={K} strokeWidth={5} />
+      </g>
     </Svg>
   );
 }
