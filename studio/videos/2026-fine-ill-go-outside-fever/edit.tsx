@@ -9,8 +9,9 @@ import {
   TEAL, TERM, TYPE, Tear, Tmux, VAPOR, Win, backOut, beatIndex, between, boil, bounce, clamp, easeIn, easeInOut, easeOut, env, lerp, lineAt,
   outline, pop, pulse, ramp, rnd, sinceBeat, wordT,
 } from "./lib";
-import { Bot, Bust, Can, Cart, CompassBird, DiscoSnail, FloppyBird, FractalTree, Fridge, Host, HostProps, LegFish, MeltClock, MiniHead, Palm, PolyRock, Screen, StiltDog, StickyCrow } from "./cast";
+import { Bot, Bust, Can, Cart, CompassBird, DiscoSnail, FloppyBird, FractalTree, Fridge, Host, HostProps, FancyCan, LegFish, MeltClock, MiniHead, Palm, PolyRock, Screen, StiltDog, StickyCrow } from "./cast";
 import { Summon } from "./summon";
+import { Badge, Construction, Globe, Hud, Karaoke, Wipe, eraOf } from "./hud";
 import { Aisle, Den, DoorTunnel, FEET, Grass, Plaza, Relativity, Stair } from "./world";
 
 const FPS = 30;
@@ -130,7 +131,7 @@ function BeatPops({ t }: { t: number }) {
       const x = 90 + rnd(sd, 1) * 900, y = 440 + rnd(sd, 2) * 600;
       const sc = backOut(clamp(since / 0.12)) * (1 - ramp(since, 0.3, 0.45));
       const rot = (rnd(sd, 3) - 0.5) * 60 + since * 200;
-      const kind = Math.floor(rnd(sd, 4) * 7);
+      const kind = Math.floor(rnd(sd, 4) * (w > 0.3 ? 10 : 7));
       const k = `bp${bi}-${j}`;
       if (kind === 0) out.push(<Eye key={k} x={x} y={y} r={46 * sc} t={t} />);
       else if (kind === 1) out.push(<MiniHead key={k} x={x} y={y} s={0.42 * sc} t={t} face={["(°o°)", "\\(^o^)/", "(¬‿¬)", "(⊙_⊙)"][bi % 4]} rot={rot} />);
@@ -138,7 +139,10 @@ function BeatPops({ t }: { t: number }) {
       else if (kind === 3) out.push(<CompassBird key={k} x={x} y={y} r={60 * sc + 1} t={t} construct={0} eyes={Math.floor(w * 6)} />);
       else if (kind === 4) out.push(<T key={k} x={x} y={y - 40} size={90} font={RUBIK} color={[ACID, VAPOR, TEAL, PEACH][bi % 4]} rot={rot} scale={sc} shadow={outline(INK, 6, 12)} w={400}>{["!!", "+1", "^_^", "*", "OK", "WOW", "?!"][bi % 7]}</T>);
       else if (kind === 5) out.push(<Can key={k} x={x} y={y} s={0.55 * sc + 0.01} label={["AIR", "SKY", "MOSS", "SUN", "FUN"][bi % 5]} col={[MINT, PEACH, LILAC][bi % 3]} rot={rot} />);
-      else out.push(<PolyRock key={k} x={x} y={y + 60} s={0.4 * sc + 0.01} t={t * 2} tag={false} legs eye run={3} rot={rot * 0.3} />);
+      else if (kind === 6) out.push(<PolyRock key={k} x={x} y={y + 60} s={0.4 * sc + 0.01} t={t * 2} tag={false} legs eye run={3} rot={rot * 0.3} />);
+      else if (kind === 7) out.push(<Badge key={k} x={Math.min(800, x)} y={y} k={bi + j} t={t} s={sc} rot={rot * 0.3} />);
+      else if (kind === 8) out.push(<Globe key={k} x={x} y={y} r={70 * sc + 1} t={t} />);
+      else out.push(<Construction key={k} x={Math.max(280, Math.min(660, x))} y={y} s={0.6 * sc + 0.01} t={t} rot={rot * 0.2} />);
     }
   }
   return <>{out}</>;
@@ -167,6 +171,7 @@ function Floaters({ t, seed = 1, n = 7, o = 1 }: { t: number; seed?: number; n?:
 /** two helper bots that tag along, hopping on the beat */
 const pals = (t: number, x1 = 150, x2 = 930, y = FEET + 40, s = 0.5) => (
   <>
+    {t > 86 && [0, 1, 2, 3].slice(0, t > 139 ? 4 : 2).map((j) => <Bot key={"pp" + j} x={[300, 780, 60, 1020][j]} y={y + 60 - bounce(t + j * 0.11) * 70} s={s * 0.7} t={t + j} hop={bounce(t + j * 0.11)} col={[PEACH, ACID, VAPOR, TEAL][j]} face={["^o^", "o_O", ">_<", "♥_♥"][j]} flip={j % 2 === 0} tall={1 + j * 0.7} />)}
     <Bot x={x1} y={y - bounce(t) * 40} s={s} t={t} hop={bounce(t)} col={LILAC} face={t % 4 < 2 ? "^_^" : "o_o"} />
     <Bot x={x2} y={y - bounce(t + 0.2) * 40} s={s * 0.8} t={t + 1} hop={bounce(t + 0.2)} col={MINT} face="•ᴗ•" flip tall={2.2} />
   </>
@@ -345,13 +350,46 @@ function Pre1({ t, i }: { t: number; i: number }) {
 }
 
 // ------------------------------------------------------------------ the choruses
-function CanTower({ t, label, n = 6, y = 980 }: { t: number; label: string; n?: number; y?: number }) {
+const CANS = [
+  ["HEALTH", "VIBES", "SLEEP", "WATER", "SUNLIGHT", "SEROTONIN", "NAPS", "SNACKS", "HUGS", "QUIET"],
+  ["MENTAL", "HEALTH", "FRESH AIR", "DOG PETS", "BIRDSONG", "GOOD NEWS", "PUDDLES", "WIND", "MOSS", "NAPS"],
+  ["BRAIN", "JOY", "MOSS", "SKY", "???", "EVERYTHING", "DOGS", "LOL", "AIR", "SUN"],
+];
+const CANCOL = [TEAL, VAPOR, ACID, PEACH, LILAC, MINT, "#ffe14d", "#5fd0ff"];
+/** the canned goods evolve: a stacked pyramid, then a kick line, then everything pops open */
+function CanTower({ t, sec }: { t: number; sec: 1 | 2 | 3 }) {
+  const L = CANS[sec - 1];
+  if (sec === 1) {
+    const rows = [4, 3, 2, 1];
+    const out: React.ReactNode[] = [];
+    let k = 0;
+    rows.forEach((n, r) => {
+      for (let c = 0; c < n; c++, k++) {
+        const x = 540 + (c - (n - 1) / 2) * 190, y = 1000 - r * 175 + bob(t + k * 0.04, 18 + r * 6);
+        out.push(<FancyCan key={k} x={x} y={y} s={0.95} t={t} label={L[k % L.length]} col={CANCOL[k % 8]} shape={k % 5} rot={Math.sin(t * 6 + k) * 4} />);
+      }
+    });
+    return <>{out}</>;
+  }
+  if (sec === 2) {
+    return (
+      <>
+        {Array.from({ length: 10 }, (_, k) => {
+          const row = Math.floor(k / 5), c = k % 5;
+          const x = 140 + c * 200 + Math.sin(t * 4.3 + row) * 30, y = 700 + row * 300 - bounce(t + c * 0.06) * 40;
+          return <FancyCan key={k} x={x} y={y} s={0.8} t={t + (c % 2) * 0.23} label={L[k]} col={CANCOL[(k + 3) % 8]} shape={(k * 3) % 5} face legs kick={1} rot={Math.sin(t * 9 + c) * 8} />;
+        })}
+      </>
+    );
+  }
   return (
     <>
-      {Array.from({ length: n }, (_, k) => {
-        const row = Math.floor((Math.sqrt(8 * k + 1) - 1) / 2), col = k - (row * (row + 1)) / 2;
-        const x = 540 + (col - row / 2) * 170, yy = y - (3 - row) * 0 - row * -1 - (2 - row) * 0;
-        return <Can key={k} x={x} y={y - (Math.floor(Math.sqrt(n * 2)) - 1 - row) * 200 + bob(t + k * 0.05, 20)} s={1.1} label={label} col={[TEAL, VAPOR, ACID, PEACH, LILAC, MINT][k % 6]} rot={boil(t, k, 3)} />;
+      {Array.from({ length: 9 }, (_, k) => {
+        const row = Math.floor(k / 3), c = k % 3;
+        const x = 220 + c * 320, y = 620 + row * 230;
+        const at = S(65) + k * (60 / 136.83);
+        const open = clamp((t - at) / 0.18);
+        return <FancyCan key={k} x={x + Math.sin(t * 7 + k) * 12} y={y - bounce(t + k * 0.05) * 30} s={0.72} t={t} label={L[k]} col={CANCOL[(k + 5) % 8]} shape={(k * 2) % 5} face open={open * (0.8 + 0.2 * Math.sin(t * 10 + k))} rot={open > 0 ? Math.sin(t * 14 + k) * 10 : 0} />;
       })}
     </>
   );
@@ -374,9 +412,9 @@ function Chorus({ t, i, sec }: { t: number; i: number; sec: 1 | 2 | 3 }) {
         <>
           {BG}
           <Layer style={{ background: "rgba(20,8,31,0.35)" }} />
-          <CanTower t={t} label={sec === 1 ? "HEALTH" : sec === 2 ? "MENTAL" : "BRAIN"} n={6} y={1030} />
-          <T x={540} y={430} size={52} font={TERM} color={ACID} shadow={`3px 3px 0 ${INK}`}>{`aisle 9 · mental health · $0.00 · ${1 + beatIndex(t) % 9} left`}</T>
-          {walker(890, 0.55)}
+          <CanTower t={t} sec={sec} />
+          <T x={540} y={430} size={52} font={TERM} color={ACID} shadow={`3px 3px 0 ${INK}`} rot={Math.sin(t * 5) * 3} scale={1 + 0.1 * pulse(t, 9)}>{[`aisle 9 · mental health · $0.00 · ${1 + beatIndex(t) % 9} left`, `aisle 9 · NOW DANCING · ${10 - beatIndex(t) % 10} left`, `aisle 9 · CONTENTS MAY BOING`][sec - 1]}</T>
+          {sec === 1 && walker(960, 0.45)}
         </>
       );
     case 2: // boots: close-up on the melting floor
@@ -1049,13 +1087,14 @@ function Video() {
         </Cam>
       </div>
       <BeatPops t={t} />
+      <Wipe t={t} on={h && t < 187.6} />
       {h && <Tear t={t} amount={0.35 * cut + (bar4 ? 0.5 * db : 0)} seed={3} />}
       {h && <Flash amount={0.12 * cut} />}
       <Scan o={0.35} roll={h ? (t * 0.3) % 1 : 0} />
       <Grain frame={frame} o={0.7} />
       {t < 8.6 && <Ransom text="FINE, I'LL GO OUTSIDE" y={345} size={58} t={t} t0={0.1} seed={5} o={1 - ramp(t, 8.0, 8.6)} />}
-      <Tmux t={t} s={barAt(t)} />
-      <Lyric t={t} keys={KEYS} hide={t >= 187.78} />
+      <Hud t={t} s={{ ...barAt(t), legs: mutate(t).legs ?? 0, eyes: mutate(t).eyes ?? 0, weird: weird(t), hot: h, steps: Math.max(0, beatIndex(t) - beatIndex(37.26)) * 2 }} />
+      <Karaoke t={t} keys={KEYS} hide={t >= 187.78} weird={weird(t)} hot={h} />
     </AbsoluteFill>
   );
 }

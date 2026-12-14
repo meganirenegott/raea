@@ -115,6 +115,8 @@ export function Host({ x, y, s = 1, t, screen = { face: "(-_-)" }, walk = 0, aL 
         <rect x={-80} y={-330} width={70} height={56} fill={coat ? "#ffd04d" : VAPOR} stroke={K} strokeWidth={5} transform="rotate(-8 -45 -302)" />
         {Array.from({ length: eyes }, (_, j) => { const ex = -80 + ((j * 53) % 170), ey = -420 + ((j * 37) % 170); const bl = ((t + j * 0.43) % 2.2) < 0.1; return <g key={"e" + j}><ellipse cx={ex} cy={ey} rx={20} ry={bl ? 2 : 14} fill={CREAM} stroke={K} strokeWidth={4} />{!bl && <circle cx={ex + Math.sin(t * 3 + j) * 6} cy={ey} r={7} fill={K} />}</g>; })}
         <path d="M30,-380 l30,0 m-30,0 l4,-8 m26,8 l-4,-8" stroke="#ddd" strokeWidth={5} />
+        {[[-90, -400], [-60, -260], [-20, -430], [10, -300], [50, -420], [80, -280], [95, -360], [-95, -320], [30, -250], [-40, -360]].map(([dx, dy], j) => <circle key={"d" + j} cx={dx} cy={dy} r={6} fill={K} opacity={0.22} />)}
+        <path d="M-118,-300 l14,6 m6,-14 l14,6 m6,-14 l14,6" stroke={K} strokeWidth={4} opacity={0.5} />
         <path d="M-60,-300 L60,-300" stroke={K} strokeWidth={4} strokeDasharray="10 8" opacity={0.6} />
         {coat && [0, 1, 2].map((i) => <path key={i} d={`M-118,${-400 + i * 50} Q0,${-388 + i * 50} 118,${-400 + i * 50}`} fill="none" stroke={K} strokeWidth={4} opacity={0.45} />)}
         <Limb x={-100} y={-430} a={aL} len={210 * arm} w={30} col={hood} t={t} k={5} end={<circle r={20} fill="#e9c7a8" stroke={K} strokeWidth={6} />} />
@@ -150,6 +152,7 @@ export function StiltDog({ x, y, s = 1, t, leg = 520, jacket = 0, flip, o = 1, c
         {legs}
         <path d={`M${120 * long},${-leg - 50} q40,-40 ${50 + wag},-70`} fill="none" stroke={K} strokeWidth={16} strokeLinecap="round" />
         {long === 1 ? <ellipse cx={0} cy={-leg - 30} rx={150} ry={70} fill={col} stroke={K} strokeWidth={SW} /> : <path d={`M${-150 * long + 40},${-leg - 100} ${Array.from({ length: 10 }, (_, q) => `L${-150 * long + 40 + ((q + 1) * (300 * long - 80)) / 10},${-leg - 100 + Math.sin(t * 6 + q) * 14}`).join(" ")} Q${150 * long + 30},${-leg - 100} ${150 * long + 30},${-leg - 30} Q${150 * long + 30},${-leg + 40} ${150 * long - 40},${-leg + 40} ${Array.from({ length: 10 }, (_, q) => `L${150 * long - 40 - ((q + 1) * (300 * long - 80)) / 10},${-leg + 40 + Math.sin(t * 6 + q + 2) * 14}`).join(" ")} Q${-150 * long - 30},${-leg + 40} ${-150 * long - 30},${-leg - 30} Q${-150 * long - 30},${-leg - 100} ${-150 * long + 40},${-leg - 100}Z`} fill={col} stroke={K} strokeWidth={SW} strokeLinejoin="round" />}
+        {long === 1 && [[-60, -20, 34], [30, 10, 26], [90, -30, 20], [-10, 30, 16]].map(([sx, sy, r], j) => <ellipse key={"sp" + j} cx={sx} cy={-leg - 30 + sy} rx={r} ry={r * 0.7} fill="#9a5a2a" opacity={0.55} />)}
         {jacket > 0 && <g transform={`translate(0,${-leg - 30}) scale(${puff})`}><ellipse cx={0} cy={0} rx={130} ry={64} fill={BLOOD} stroke={K} strokeWidth={SW / puff} />{[-70, -20, 30, 80].map((qx, i) => <line key={i} x1={qx} y1={-56} x2={qx} y2={56} stroke={K} strokeWidth={4 / puff} opacity={0.5} />)}</g>}
         {neck > 2 && <path d={`M${-110 * long},${-leg - 50} C${-160 * long + Math.sin(t * 3) * 80},${-leg - 50 - neck * 0.4} ${-140 * long - Math.sin(t * 3) * 80},${-leg - 90 - neck * 0.7} ${-150 * long},${-leg - 90 - neck}`} fill="none" stroke={K} strokeWidth={52} strokeLinecap="round" />}
         {neck > 2 && <path d={`M${-110 * long},${-leg - 50} C${-160 * long + Math.sin(t * 3) * 80},${-leg - 50 - neck * 0.4} ${-140 * long - Math.sin(t * 3) * 80},${-leg - 90 - neck * 0.7} ${-150 * long},${-leg - 90 - neck}`} fill="none" stroke={col} strokeWidth={38} strokeLinecap="round" />}
@@ -460,6 +463,44 @@ export function LegFish({ x, y, s = 1, t, col = "#5fd0ff", o = 1, flip }: { x: n
         <circle cx={-140} cy={-440} r={26} fill={CREAM} stroke={K} strokeWidth={5} /><circle cx={-146 + Math.sin(t * 3) * 6} cy={-440} r={12} fill={K} />
         <path d="M-200,-410 q-14,8 0,16" fill="none" stroke={K} strokeWidth={5} />
       </g>
+    </Svg>
+  );
+}
+
+// ------------------------------------------------------------------ v5: canned goods with personality
+/** a can in one of five shapes, with an optional face, legs that kick, and a lid that pops a spring snake */
+export function FancyCan({ x, y, s = 1, t, label = "HEALTH", col = TEAL, shape = 0, face = false, legs = false, open = 0, rot = 0, o = 1, kick = 0 }: { x: number; y: number; s?: number; t: number; label?: string; col?: string; shape?: number; face?: boolean; legs?: boolean; open?: number; rot?: number; o?: number; kick?: number }) {
+  const W = [140, 110, 180, 150, 120][shape % 5], H = [180, 250, 120, 170, 220][shape % 5];
+  const top = -H / 2;
+  const fs = Math.min(36, (W - 16) / Math.max(4, label.length) * 1.7);
+  const pat = ["", `repeating-linear-gradient`, "", "", ""][0];
+  void pat;
+  const body = (() => {
+    if (shape % 5 === 3) return <><path d={`M${-W / 2 + 10},${top + 20} Q${-W / 2 - 10},${top + 40} ${-W / 2},${H / 2 - 20} Q${-W / 2},${H / 2} ${-W / 2 + 20},${H / 2} L${W / 2 - 20},${H / 2} Q${W / 2},${H / 2} ${W / 2},${H / 2 - 20} Q${W / 2 + 10},${top + 40} ${W / 2 - 10},${top + 20}Z`} fill={col} stroke={K} strokeWidth={6} opacity={0.92} /><rect x={-W / 2 + 6} y={top} width={W - 12} height={26} rx={6} fill={BLOOD} stroke={K} strokeWidth={5} /></>;
+    if (shape % 5 === 4) return <><rect x={-W / 2} y={top + 30} width={W} height={H - 30} rx={20} fill={col} stroke={K} strokeWidth={6} /><rect x={-20} y={top} width={40} height={34} fill="#ccc" stroke={K} strokeWidth={5} /><rect x={-10} y={top - 18} width={34} height={20} fill={BLOOD} stroke={K} strokeWidth={4} /></>;
+    return <><rect x={-W / 2} y={top} width={W} height={H} rx={12} fill={col} stroke={K} strokeWidth={6} /><ellipse cx={0} cy={top} rx={W / 2} ry={14} fill="#ddd" stroke={K} strokeWidth={6} /></>;
+  })();
+  const stripes = Array.from({ length: Math.floor(W / 22) }, (_, j) => <line key={j} x1={-W / 2 + 10 + j * 22} y1={top + 8} x2={-W / 2 + 10 + j * 22} y2={H / 2 - 6} stroke={K} strokeWidth={3} opacity={0.12} />);
+  const lid = open > 0;
+  const springLen = open * 220;
+  const kx = Math.sin(t * 9) * 26 * kick;
+  return (
+    <Svg x={x} y={y} w={W + 260} h={H + 520} scale={s} rot={rot} o={o}>
+      {legs && [-1, 1].map((sd) => { const ph = Math.sin(t * 9 + (sd > 0 ? Math.PI : 0)); const up = Math.max(0, ph) * 70 * kick; return <g key={sd}><path d={`M${sd * W * 0.2},${H / 2 - 4} L${sd * W * 0.25 + kx * 0.3},${H / 2 + 50 - up * 0.5} L${sd * W * 0.3 + sd * up},${H / 2 + 90 - up}`} fill="none" stroke={K} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" /><ellipse cx={sd * W * 0.3 + sd * up + sd * 12} cy={H / 2 + 92 - up} rx={22} ry={11} fill={VAPOR} stroke={K} strokeWidth={5} /></g>; })}
+      {body}
+      {stripes}
+      <rect x={-W / 2 + 4} y={-30} width={W - 8} height={62} fill={CREAM} stroke={K} strokeWidth={4} />
+      <text x={0} y={-6} textAnchor="middle" fontFamily="Archivo Black" fontSize={Math.min(20, fs * 0.7)} fill={K}>CANNED</text>
+      <text x={0} y={22} textAnchor="middle" fontFamily="Archivo Black" fontSize={fs} fill={BLOOD}>{label}</text>
+      {face && <g transform={`translate(0,${top + 34})`}><circle cx={-W * 0.18} cy={0} r={12} fill={CREAM} stroke={K} strokeWidth={4} /><circle cx={W * 0.18} cy={0} r={12} fill={CREAM} stroke={K} strokeWidth={4} /><circle cx={-W * 0.18 + Math.sin(t * 3) * 4} cy={1} r={5} fill={K} /><circle cx={W * 0.18 + Math.sin(t * 3) * 4} cy={1} r={5} fill={K} /><path d={`M${-W * 0.12},16 Q0,${30 + Math.sin(t * 9) * 8} ${W * 0.12},16`} fill="none" stroke={K} strokeWidth={4} /></g>}
+      {lid && (
+        <g>
+          <path d={(() => { let d = `M0,${top}`; const n = 10; for (let j = 1; j <= n; j++) d += ` L${(j % 2 ? 1 : -1) * 22 + Math.sin(t * 12 + j) * 6},${top - (springLen * j) / n}`; return d; })()} fill="none" stroke={K} strokeWidth={12} strokeLinejoin="round" />
+          <path d={(() => { let d = `M0,${top}`; const n = 10; for (let j = 1; j <= n; j++) d += ` L${(j % 2 ? 1 : -1) * 22 + Math.sin(t * 12 + j) * 6},${top - (springLen * j) / n}`; return d; })()} fill="none" stroke={ACID} strokeWidth={5} strokeLinejoin="round" />
+          <g transform={`translate(0,${top - springLen - 26}) rotate(${Math.sin(t * 10) * 20})`}><circle r={34} fill={[VAPOR, ACID, TEAL, PEACH][Math.abs(Math.round(x)) % 4]} stroke={K} strokeWidth={6} /><circle cx={-11} cy={-6} r={6} fill={K} /><circle cx={11} cy={-6} r={6} fill={K} /><path d="M-12,10 Q0,22 12,10" fill="none" stroke={K} strokeWidth={4} /></g>
+          <ellipse cx={-W * 0.5} cy={top - 40 - open * 60} rx={W / 2} ry={14} fill="#ddd" stroke={K} strokeWidth={6} transform={`rotate(${-40 - open * 200} ${-W * 0.5} ${top - 40 - open * 60})`} />
+        </g>
+      )}
     </Svg>
   );
 }

@@ -237,7 +237,7 @@ const PAPERS = [PAPER, "#ffe14d", VAPOR, TEAL, "#111", "#fff", ACID, PEACH, LILA
 const CUT_FONTS = [BLACK, ANTON, FRAK, TYPE, MARKER, RUBIK, SERIF, MAJOR, GLITCH];
 
 /** ransom-note letters, each cut from a different paper and font, slammed on one by one */
-export function Ransom({ text, x = 540, y, size = 120, t, t0, seed = 1, o = 1, w = 900 }: { text: string; x?: number; y: number; size?: number; t: number; t0: number; seed?: number; o?: number; w?: number }) {
+export function Ransom({ text, x = 540, y, size = 120, t, t0, seed = 1, o = 1, w = 900, jump = 0 }: { text: string; x?: number; y: number; size?: number; t: number; t0: number; seed?: number; o?: number; w?: number; jump?: number }) {
   if (o <= 0.01 || t < t0) return null;
   let idx = 0;
   return (
@@ -252,14 +252,14 @@ export function Ransom({ text, x = 540, y, size = 120, t, t0, seed = 1, o = 1, w
         const rot = (rnd(i, seed + 4) - 0.5) * 16 + boil(t, i, 1.2);
         const sz = size * (0.82 + rnd(i, seed + 5) * 0.3);
         return (
-          <span key={ci} style={{ display: "inline-block", margin: `0 ${size * 0.03}px`, padding: `${size * 0.04}px ${size * 0.08}px`, background: bg, color: dark ? CREAM : bg === VAPOR || bg === "#111" ? CREAM : INK, fontFamily: font, fontSize: sz, lineHeight: 1.0, transform: `rotate(${rot}deg) scale(${k}) translateY(${(rnd(i, seed + 6) - 0.5) * size * 0.15}px)`, boxShadow: `5px 6px 0 rgba(20,8,31,0.65)`, textTransform: rnd(i, seed + 7) > 0.5 ? "uppercase" : undefined }}>{ch}</span>
+          <span key={ci} style={{ display: "inline-block", margin: `0 ${size * 0.03}px`, padding: `${size * 0.04}px ${size * 0.08}px`, background: bg, color: dark ? CREAM : bg === VAPOR || bg === "#111" ? CREAM : INK, fontFamily: font, fontSize: sz, lineHeight: 1.0, transform: `rotate(${rot + (jump ? Math.sin(t * 9 + i) * 10 * jump : 0)}deg) scale(${k * (1 + 0.12 * jump * bounce(t + i * 0.05))}) translateY(${(rnd(i, seed + 6) - 0.5) * size * 0.15 - bounce(t + i * 0.05) * size * 0.35 * jump}px)`, boxShadow: `5px 6px 0 rgba(20,8,31,0.65)`, textTransform: rnd(i, seed + 7) > 0.5 ? "uppercase" : undefined }}>{ch}</span>
         );
       })}
     </div>
   );
 }
 
-function RansomKey({ t, i, k }: { t: number; i: number; k: Key }) {
+export function RansomKey({ t, i, k, jump = 0 }: { t: number; i: number; k: Key; jump?: number }) {
   const t0 = k.at ? wordT(i, k.at) - 0.06 : S(i);
   if (t < t0) return null;
   const out = 1 - ramp(t, E(i) - 0.08, E(i) + 0.02);
@@ -268,14 +268,14 @@ function RansomKey({ t, i, k }: { t: number; i: number; k: Key }) {
   const slam = 1 + 0.4 * Math.exp(-(t - t0) * 16);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, opacity: out, transform: `scale(${slam}) rotate(${(i % 2 ? 1 : -1) * 3}deg)`, transformOrigin: "540px 1220px" }}>
-      <Ransom text={k.w} y={1150} size={size} t={t} t0={t0} seed={i * 3 + 1} />
+      <Ransom text={k.w} y={1150} size={size} t={t} t0={t0} seed={i * 3 + 1} jump={jump} />
       <div style={{ position: "absolute", left: 120 + (i % 3) * 230, top: 1132, width: 130, height: 36, background: "rgba(255,246,224,0.65)", transform: `rotate(${(i % 2 ? 1 : -1) * 12}deg)` }} />
     </div>
   );
 }
 
 /** product packaging for discoveries: a label with a barcode */
-function Product({ t, i, k }: { t: number; i: number; k: Key }) {
+export function Product({ t, i, k }: { t: number; i: number; k: Key }) {
   const t0 = k.at ? wordT(i, k.at) - 0.06 : S(i);
   if (t < t0) return null;
   const out = 1 - ramp(t, E(i) - 0.08, E(i) + 0.02);

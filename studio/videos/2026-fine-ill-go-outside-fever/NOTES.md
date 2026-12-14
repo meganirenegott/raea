@@ -98,3 +98,35 @@ breakdown is a boot log; the final break is home, still, before one last explosi
   (the centipede dog, the leg-fish, the many-eyed bird, the rock with legs, the running gnome, the snail, the crow,
   floppy birds) and the fully mutated localhost dancing over a row of bots. The colour flips stop before the
   finale so it stays bright.
+
+## v5: the frame joins the party (`hud.tsx`)
+- **The status bar is alive.** It bounces on every beat, leans into the downbeats, and skews more as the song gets
+  weird. Its border and shadow cycle colours, the numbers scramble for a moment after each beat, and the grass
+  blocks ripple. It grows rows by section:
+  - from the first chorus: a second row of gauges that slide in every bar (steps, vitamin D, BPM, legs, eyes, sky %,
+    a mood sparkline, weird %, a visitor hit counter, RAM: grass, uptime, birds)
+  - in the second chorus: an equaliser that pumps
+  - from the last chorus: an old-web marquee ("U R VISITOR #000001 ★ UNDER CONSTRUCTION ★ SIGN MY GUESTBOOK")
+- **The lyric box has a personality per section:**
+  - the room: a plain terminal
+  - first chorus: neon, bouncing
+  - second verse: a chat window that says "localhost says:"
+  - second chorus: a rainbow border, rainbow words, and a round bird hopping word to word as the bouncing ball
+  - the Q&A: a man page
+  - the bridge: floating, with waving words
+  - last chorus: a jelly skew, an RGB split, and every word tilted and coloured
+  - breakdown: a green boot console
+  
+  In the hot sections the box flies in from alternate sides, and the ransom key letters jump on the beat more and
+  more.
+- **The canned goods evolve per chorus:**
+  - a pyramid of ten varied cans (health, vibes, sleep, sunlight, serotonin, hugs, ...) in five shapes
+  - a kick line of cans with faces and legs
+  - a grid of cans that pop open on the beat, each releasing a smiling spring snake
+- **Wipes at every cut in the hot sections**, cycling six patterns: diagonal stripes, an iris, tumbling blocks,
+  blinds, a giant CRT face sweeping across, and an old-web star burst.
+- **Old-web furniture and textures:**
+  - 88x31 badges (MADE WITH NOTEPAD, BEST VIEWED OUTSIDE, VALID GRASS 4.0), spinning www globes and
+    under-construction barriers join the beat stickers
+  - the hoodie gets polka dots and stitches, and the dog gets spots
+- **More bots per chorus:** two, then four, then six.
