@@ -1,0 +1,20 @@
+{
+  "slug": "2026-fine-ill-go-outside-fever",
+  "title": "Fine, I'll Go Outside (Fever Dream)",
+  "drive_name": "",
+  "subtitle": "localhost.exe: a CRT-headed homebody walks out through the fridge of OUTSIDE SUPPLY CO. and climbs Escher stairs into the sky",
+  "song": "Fine, I'll Go Outside",
+  "style": "indie-internet DIY / open-source zine fever dream: vaporwave dither skies, melting checker floors, marble busts, Escher stairs, Dali clocks, terminal karaoke, ransom-note key words, product-label discoveries, xerox grain and glitch tears",
+  "format": "1080x1920 (9:16), 30 fps",
+  "composition": "edit.tsx (with lib.tsx, cast.tsx, world.tsx)",
+  "art": "art/gen2.py",
+  "status": "draft",
+  "drive": {
+    "folder": null,
+    "files": {}
+  },
+  "youtube": {
+    "status": "not uploaded",
+    "url": null
+  }
+}

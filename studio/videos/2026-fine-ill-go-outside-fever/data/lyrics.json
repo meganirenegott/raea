@@ -1,0 +1,2716 @@
+[
+ {
+  "section": "INTRO",
+  "text": "It's cold. It's dark.",
+  "start": 1.12,
+  "words": [
+   {
+    "w": "It's",
+    "t": 1.12
+   },
+   {
+    "w": "cold.",
+    "t": 1.38
+   },
+   {
+    "w": "It's",
+    "t": 3.12
+   },
+   {
+    "w": "dark.",
+    "t": 3.36
+   }
+  ],
+  "sungEnd": 3.81,
+  "end": 4.68
+ },
+ {
+  "section": "INTRO",
+  "text": "I don't wanna. Fine.",
+  "start": 4.68,
+  "words": [
+   {
+    "w": "I",
+    "t": 4.68
+   },
+   {
+    "w": "don't",
+    "t": 4.76
+   },
+   {
+    "w": "wanna.",
+    "t": 4.92
+   },
+   {
+    "w": "Fine.",
+    "t": 7.1
+   }
+  ],
+  "sungEnd": 7.55,
+  "end": 8.7
+ },
+ {
+  "section": "V1",
+  "text": "I've been sitting here all day,",
+  "start": 8.92,
+  "words": [
+   {
+    "w": "I've",
+    "t": 8.92
+   },
+   {
+    "w": "been",
+    "t": 9.1
+   },
+   {
+    "w": "sitting",
+    "t": 9.3
+   },
+   {
+    "w": "here",
+    "t": 9.78
+   },
+   {
+    "w": "all",
+    "t": 10.02
+   },
+   {
+    "w": "day,",
+    "t": 10.24
+   }
+  ],
+  "sungEnd": 10.69,
+  "end": 11.84
+ },
+ {
+  "section": "V1",
+  "text": "scrolling all my time away.",
+  "start": 12.36,
+  "words": [
+   {
+    "w": "scrolling",
+    "t": 12.36
+   },
+   {
+    "w": "all",
+    "t": 12.9
+   },
+   {
+    "w": "my",
+    "t": 13.1
+   },
+   {
+    "w": "time",
+    "t": 13.34
+   },
+   {
+    "w": "away.",
+    "t": 13.64
+   }
+  ],
+  "sungEnd": 14.09,
+  "end": 15.24
+ },
+ {
+  "section": "V1",
+  "text": "Haven't moved since half past two.",
+  "start": 15.56,
+  "words": [
+   {
+    "w": "Haven't",
+    "t": 15.56
+   },
+   {
+    "w": "moved",
+    "t": 16.0
+   },
+   {
+    "w": "since",
+    "t": 16.64
+   },
+   {
+    "w": "half",
+    "t": 16.88
+   },
+   {
+    "w": "past",
+    "t": 17.08
+   },
+   {
+    "w": "two.",
+    "t": 17.34
+   }
+  ],
+  "sungEnd": 17.79,
+  "end": 18.94
+ },
+ {
+  "section": "V1",
+  "text": "Got a thousand things to do.",
+  "start": 19.12,
+  "words": [
+   {
+    "w": "Got",
+    "t": 19.12
+   },
+   {
+    "w": "a",
+    "t": 19.34
+   },
+   {
+    "w": "thousand",
+    "t": 19.52
+   },
+   {
+    "w": "things",
+    "t": 20.4
+   },
+   {
+    "w": "to",
+    "t": 20.66
+   },
+   {
+    "w": "do.",
+    "t": 20.88
+   }
+  ],
+  "sungEnd": 21.33,
+  "end": 22.48
+ },
+ {
+  "section": "V1",
+  "text": "One more video, one more scroll.",
+  "start": 22.66,
+  "words": [
+   {
+    "w": "One",
+    "t": 22.66
+   },
+   {
+    "w": "more",
+    "t": 22.86
+   },
+   {
+    "w": "video,",
+    "t": 23.08
+   },
+   {
+    "w": "one",
+    "t": 23.54
+   },
+   {
+    "w": "more",
+    "t": 23.72
+   },
+   {
+    "w": "scroll.",
+    "t": 23.9
+   }
+  ],
+  "sungEnd": 24.35,
+  "end": 24.4
+ },
+ {
+  "section": "V1",
+  "text": "My computer has consumed my soul.",
+  "start": 24.4,
+  "words": [
+   {
+    "w": "My",
+    "t": 24.4
+   },
+   {
+    "w": "computer",
+    "t": 24.62
+   },
+   {
+    "w": "has",
+    "t": 25.02
+   },
+   {
+    "w": "consumed",
+    "t": 25.18
+   },
+   {
+    "w": "my",
+    "t": 25.5
+   },
+   {
+    "w": "soul.",
+    "t": 25.7
+   }
+  ],
+  "sungEnd": 26.08,
+  "end": 26.08
+ },
+ {
+  "section": "V1",
+  "text": "Apparently, I need some air.",
+  "start": 26.08,
+  "words": [
+   {
+    "w": "Apparently,",
+    "t": 26.08
+   },
+   {
+    "w": "I",
+    "t": 26.88
+   },
+   {
+    "w": "need",
+    "t": 27.04
+   },
+   {
+    "w": "some",
+    "t": 27.28
+   },
+   {
+    "w": "air.",
+    "t": 27.58
+   }
+  ],
+  "sungEnd": 28.03,
+  "end": 28.22
+ },
+ {
+  "section": "V1",
+  "text": "Okay, I'll go out there.",
+  "start": 28.22,
+  "words": [
+   {
+    "w": "Okay,",
+    "t": 28.22
+   },
+   {
+    "w": "I'll",
+    "t": 28.66
+   },
+   {
+    "w": "go",
+    "t": 28.84
+   },
+   {
+    "w": "out",
+    "t": 29.06
+   },
+   {
+    "w": "there.",
+    "t": 29.28
+   }
+  ],
+  "sungEnd": 29.73,
+  "end": 30.06
+ },
+ {
+  "section": "PRE1",
+  "text": "Get up, get up. Put your socks on.",
+  "start": 30.06,
+  "words": [
+   {
+    "w": "Get",
+    "t": 30.06
+   },
+   {
+    "w": "up,",
+    "t": 30.24
+   },
+   {
+    "w": "get",
+    "t": 30.38
+   },
+   {
+    "w": "up.",
+    "t": 30.56
+   },
+   {
+    "w": "Put",
+    "t": 30.78
+   },
+   {
+    "w": "your",
+    "t": 30.92
+   },
+   {
+    "w": "socks",
+    "t": 31.04
+   },
+   {
+    "w": "on.",
+    "t": 31.4
+   }
+  ],
+  "sungEnd": 31.82,
+  "end": 31.82
+ },
+ {
+  "section": "PRE1",
+  "text": "Get up, get up. Get your shoes on.",
+  "start": 31.82,
+  "words": [
+   {
+    "w": "Get",
+    "t": 31.82
+   },
+   {
+    "w": "up,",
+    "t": 32.0
+   },
+   {
+    "w": "get",
+    "t": 32.14
+   },
+   {
+    "w": "up.",
+    "t": 32.32
+   },
+   {
+    "w": "Get",
+    "t": 32.56
+   },
+   {
+    "w": "your",
+    "t": 32.68
+   },
+   {
+    "w": "shoes",
+    "t": 32.8
+   },
+   {
+    "w": "on.",
+    "t": 33.18
+   }
+  ],
+  "sungEnd": 33.63,
+  "end": 33.68
+ },
+ {
+  "section": "PRE1",
+  "text": "Grab your keys and grab your coat.",
+  "start": 33.68,
+  "words": [
+   {
+    "w": "Grab",
+    "t": 33.68
+   },
+   {
+    "w": "your",
+    "t": 33.96
+   },
+   {
+    "w": "keys",
+    "t": 34.16
+   },
+   {
+    "w": "and",
+    "t": 34.4
+   },
+   {
+    "w": "grab",
+    "t": 34.56
+   },
+   {
+    "w": "your",
+    "t": 34.86
+   },
+   {
+    "w": "coat.",
+    "t": 35.04
+   }
+  ],
+  "sungEnd": 35.48,
+  "end": 35.48
+ },
+ {
+  "section": "PRE1",
+  "text": "Here we go, here we go.",
+  "start": 35.48,
+  "words": [
+   {
+    "w": "Here",
+    "t": 35.48
+   },
+   {
+    "w": "we",
+    "t": 35.72
+   },
+   {
+    "w": "go,",
+    "t": 35.94
+   },
+   {
+    "w": "here",
+    "t": 36.38
+   },
+   {
+    "w": "we",
+    "t": 36.6
+   },
+   {
+    "w": "go.",
+    "t": 36.82
+   }
+  ],
+  "sungEnd": 37.26,
+  "end": 37.26
+ },
+ {
+  "section": "CH1",
+  "text": "Fine! I'll go for a walk",
+  "start": 37.26,
+  "words": [
+   {
+    "w": "Fine!",
+    "t": 37.26
+   },
+   {
+    "w": "I'll",
+    "t": 37.96
+   },
+   {
+    "w": "go",
+    "t": 38.14
+   },
+   {
+    "w": "for",
+    "t": 38.34
+   },
+   {
+    "w": "a",
+    "t": 38.66
+   },
+   {
+    "w": "walk",
+    "t": 38.8
+   }
+  ],
+  "sungEnd": 39.25,
+  "end": 39.44
+ },
+ {
+  "section": "CH1",
+  "text": "for my stupid mental health!",
+  "start": 39.44,
+  "words": [
+   {
+    "w": "for",
+    "t": 39.44
+   },
+   {
+    "w": "my",
+    "t": 39.66
+   },
+   {
+    "w": "stupid",
+    "t": 39.86
+   },
+   {
+    "w": "mental",
+    "t": 40.32
+   },
+   {
+    "w": "health!",
+    "t": 40.78
+   }
+  ],
+  "sungEnd": 41.22,
+  "end": 41.22
+ },
+ {
+  "section": "CH1",
+  "text": "Put my stupid little boots on,",
+  "start": 41.22,
+  "words": [
+   {
+    "w": "Put",
+    "t": 41.22
+   },
+   {
+    "w": "my",
+    "t": 41.44
+   },
+   {
+    "w": "stupid",
+    "t": 41.62
+   },
+   {
+    "w": "little",
+    "t": 42.12
+   },
+   {
+    "w": "boots",
+    "t": 42.54
+   },
+   {
+    "w": "on,",
+    "t": 42.82
+   }
+  ],
+  "sungEnd": 43.0,
+  "end": 43.0
+ },
+ {
+  "section": "CH1",
+  "text": "do a kindness for myself.",
+  "start": 43.0,
+  "words": [
+   {
+    "w": "do",
+    "t": 43.0
+   },
+   {
+    "w": "a",
+    "t": 43.22
+   },
+   {
+    "w": "kindness",
+    "t": 43.42
+   },
+   {
+    "w": "for",
+    "t": 43.86
+   },
+   {
+    "w": "myself.",
+    "t": 44.08
+   }
+  ],
+  "sungEnd": 44.53,
+  "end": 44.74
+ },
+ {
+  "section": "CH1",
+  "text": "There might be a dog!",
+  "start": 44.74,
+  "words": [
+   {
+    "w": "There",
+    "t": 44.74
+   },
+   {
+    "w": "might",
+    "t": 44.98
+   },
+   {
+    "w": "be",
+    "t": 45.42
+   },
+   {
+    "w": "a",
+    "t": 45.68
+   },
+   {
+    "w": "dog!",
+    "t": 45.86
+   }
+  ],
+  "sungEnd": 46.31,
+  "end": 46.52
+ },
+ {
+  "section": "CH1",
+  "text": "There might be a rock!",
+  "start": 46.52,
+  "words": [
+   {
+    "w": "There",
+    "t": 46.52
+   },
+   {
+    "w": "might",
+    "t": 46.74
+   },
+   {
+    "w": "be",
+    "t": 47.18
+   },
+   {
+    "w": "a",
+    "t": 47.46
+   },
+   {
+    "w": "rock!",
+    "t": 47.62
+   }
+  ],
+  "sungEnd": 48.06,
+  "end": 48.06
+ },
+ {
+  "section": "CH1",
+  "text": "There might be something wonderful",
+  "start": 48.06,
+  "words": [
+   {
+    "w": "There",
+    "t": 48.06
+   },
+   {
+    "w": "might",
+    "t": 48.28
+   },
+   {
+    "w": "be",
+    "t": 48.48
+   },
+   {
+    "w": "something",
+    "t": 48.72
+   },
+   {
+    "w": "wonderful",
+    "t": 49.62
+   }
+  ],
+  "sungEnd": 50.07,
+  "end": 50.48
+ },
+ {
+  "section": "CH1",
+  "text": "just around the block!",
+  "start": 50.48,
+  "words": [
+   {
+    "w": "just",
+    "t": 50.48
+   },
+   {
+    "w": "around",
+    "t": 50.8
+   },
+   {
+    "w": "the",
+    "t": 51.14
+   },
+   {
+    "w": "block!",
+    "t": 51.32
+   }
+  ],
+  "sungEnd": 51.77,
+  "end": 51.8
+ },
+ {
+  "section": "POST1",
+  "text": "Go outside, hey! You might have fun.",
+  "start": 51.8,
+  "words": [
+   {
+    "w": "Go",
+    "t": 51.8
+   },
+   {
+    "w": "outside,",
+    "t": 52.02
+   },
+   {
+    "w": "hey!",
+    "t": 52.72
+   },
+   {
+    "w": "You",
+    "t": 53.36
+   },
+   {
+    "w": "might",
+    "t": 53.58
+   },
+   {
+    "w": "have",
+    "t": 53.82
+   },
+   {
+    "w": "fun.",
+    "t": 54.02
+   }
+  ],
+  "sungEnd": 54.47,
+  "end": 55.34
+ },
+ {
+  "section": "POST1",
+  "text": "Go outside, hey! You don't need the sun.",
+  "start": 55.34,
+  "words": [
+   {
+    "w": "Go",
+    "t": 55.34
+   },
+   {
+    "w": "outside,",
+    "t": 55.56
+   },
+   {
+    "w": "hey!",
+    "t": 56.24
+   },
+   {
+    "w": "You",
+    "t": 56.48
+   },
+   {
+    "w": "don't",
+    "t": 56.88
+   },
+   {
+    "w": "need",
+    "t": 57.34
+   },
+   {
+    "w": "the",
+    "t": 57.74
+   },
+   {
+    "w": "sun.",
+    "t": 57.98
+   }
+  ],
+  "sungEnd": 58.43,
+  "end": 58.44
+ },
+ {
+  "section": "POST1",
+  "text": "Dog, rock, bird, tree.",
+  "start": 58.44,
+  "words": [
+   {
+    "w": "Dog,",
+    "t": 58.44
+   },
+   {
+    "w": "rock,",
+    "t": 58.9
+   },
+   {
+    "w": "bird,",
+    "t": 59.32
+   },
+   {
+    "w": "tree.",
+    "t": 59.7
+   }
+  ],
+  "sungEnd": 60.0,
+  "end": 60.0
+ },
+ {
+  "section": "POST1",
+  "text": "What's out there for me?",
+  "start": 60.0,
+  "words": [
+   {
+    "w": "What's",
+    "t": 60.0
+   },
+   {
+    "w": "out",
+    "t": 60.46
+   },
+   {
+    "w": "there",
+    "t": 60.86
+   },
+   {
+    "w": "for",
+    "t": 61.26
+   },
+   {
+    "w": "me?",
+    "t": 61.52
+   }
+  ],
+  "sungEnd": 61.96,
+  "end": 61.96
+ },
+ {
+  "section": "POST1",
+  "text": "Dog, rock, bird, tree.",
+  "start": 61.96,
+  "words": [
+   {
+    "w": "Dog,",
+    "t": 61.96
+   },
+   {
+    "w": "rock,",
+    "t": 62.4
+   },
+   {
+    "w": "bird,",
+    "t": 62.84
+   },
+   {
+    "w": "tree.",
+    "t": 63.22
+   }
+  ],
+  "sungEnd": 63.5,
+  "end": 63.5
+ },
+ {
+  "section": "POST1",
+  "text": "Let's go out and see.",
+  "start": 63.5,
+  "words": [
+   {
+    "w": "Let's",
+    "t": 63.5
+   },
+   {
+    "w": "go",
+    "t": 63.94
+   },
+   {
+    "w": "out",
+    "t": 64.46
+   },
+   {
+    "w": "and",
+    "t": 64.8
+   },
+   {
+    "w": "see.",
+    "t": 65.02
+   }
+  ],
+  "sungEnd": 65.47,
+  "end": 65.48
+ },
+ {
+  "section": "V2",
+  "text": "There could be a really good stick,",
+  "start": 65.48,
+  "words": [
+   {
+    "w": "There",
+    "t": 65.48
+   },
+   {
+    "w": "could",
+    "t": 65.68
+   },
+   {
+    "w": "be",
+    "t": 65.92
+   },
+   {
+    "w": "a",
+    "t": 66.2
+   },
+   {
+    "w": "really",
+    "t": 66.32
+   },
+   {
+    "w": "good",
+    "t": 66.54
+   },
+   {
+    "w": "stick,",
+    "t": 66.74
+   }
+  ],
+  "sungEnd": 67.14,
+  "end": 67.14
+ },
+ {
+  "section": "V2",
+  "text": "a dog in a jacket that's extra thick,",
+  "start": 67.14,
+  "words": [
+   {
+    "w": "a",
+    "t": 67.14
+   },
+   {
+    "w": "dog",
+    "t": 67.24
+   },
+   {
+    "w": "in",
+    "t": 67.48
+   },
+   {
+    "w": "a",
+    "t": 67.56
+   },
+   {
+    "w": "jacket",
+    "t": 67.66
+   },
+   {
+    "w": "that's",
+    "t": 67.88
+   },
+   {
+    "w": "extra",
+    "t": 68.14
+   },
+   {
+    "w": "thick,",
+    "t": 68.5
+   }
+  ],
+  "sungEnd": 68.88,
+  "end": 68.88
+ },
+ {
+  "section": "V2",
+  "text": "a crow with secrets, a tiny cat,",
+  "start": 68.88,
+  "words": [
+   {
+    "w": "a",
+    "t": 68.88
+   },
+   {
+    "w": "crow",
+    "t": 68.96
+   },
+   {
+    "w": "with",
+    "t": 69.18
+   },
+   {
+    "w": "secrets,",
+    "t": 69.38
+   },
+   {
+    "w": "a",
+    "t": 69.76
+   },
+   {
+    "w": "tiny",
+    "t": 69.88
+   },
+   {
+    "w": "cat,",
+    "t": 70.28
+   }
+  ],
+  "sungEnd": 70.64,
+  "end": 70.64
+ },
+ {
+  "section": "V2",
+  "text": "a mushroom wearing a mushroom hat.",
+  "start": 70.64,
+  "words": [
+   {
+    "w": "a",
+    "t": 70.64
+   },
+   {
+    "w": "mushroom",
+    "t": 70.72
+   },
+   {
+    "w": "wearing",
+    "t": 71.2
+   },
+   {
+    "w": "a",
+    "t": 71.52
+   },
+   {
+    "w": "mushroom",
+    "t": 71.6
+   },
+   {
+    "w": "hat.",
+    "t": 72.08
+   }
+  ],
+  "sungEnd": 72.5,
+  "end": 72.5
+ },
+ {
+  "section": "V2",
+  "text": "Somebody's garden, a ridiculous gnome,",
+  "start": 72.5,
+  "words": [
+   {
+    "w": "Somebody's",
+    "t": 72.5
+   },
+   {
+    "w": "garden,",
+    "t": 72.94
+   },
+   {
+    "w": "a",
+    "t": 73.2
+   },
+   {
+    "w": "ridiculous",
+    "t": 73.26
+   },
+   {
+    "w": "gnome,",
+    "t": 73.8
+   }
+  ],
+  "sungEnd": 74.18,
+  "end": 74.18
+ },
+ {
+  "section": "V2",
+  "text": "a little free library on my way home,",
+  "start": 74.18,
+  "words": [
+   {
+    "w": "a",
+    "t": 74.18
+   },
+   {
+    "w": "little",
+    "t": 74.26
+   },
+   {
+    "w": "free",
+    "t": 74.46
+   },
+   {
+    "w": "library",
+    "t": 74.7
+   },
+   {
+    "w": "on",
+    "t": 75.16
+   },
+   {
+    "w": "my",
+    "t": 75.26
+   },
+   {
+    "w": "way",
+    "t": 75.36
+   },
+   {
+    "w": "home,",
+    "t": 75.6
+   }
+  ],
+  "sungEnd": 75.92,
+  "end": 75.92
+ },
+ {
+  "section": "V2",
+  "text": "a puddle with a whole sky inside.",
+  "start": 75.92,
+  "words": [
+   {
+    "w": "a",
+    "t": 75.92
+   },
+   {
+    "w": "puddle",
+    "t": 76.0
+   },
+   {
+    "w": "with",
+    "t": 76.22
+   },
+   {
+    "w": "a",
+    "t": 76.36
+   },
+   {
+    "w": "whole",
+    "t": 76.46
+   },
+   {
+    "w": "sky",
+    "t": 76.86
+   },
+   {
+    "w": "inside.",
+    "t": 77.14
+   }
+  ],
+  "sungEnd": 77.59,
+  "end": 77.74
+ },
+ {
+  "section": "V2",
+  "text": "There's some pretty cool stuff outside.",
+  "start": 77.74,
+  "words": [
+   {
+    "w": "There's",
+    "t": 77.74
+   },
+   {
+    "w": "some",
+    "t": 77.88
+   },
+   {
+    "w": "pretty",
+    "t": 77.98
+   },
+   {
+    "w": "cool",
+    "t": 78.22
+   },
+   {
+    "w": "stuff",
+    "t": 78.6
+   },
+   {
+    "w": "outside.",
+    "t": 78.9
+   }
+  ],
+  "sungEnd": 79.35,
+  "end": 79.42
+ },
+ {
+  "section": "PRE2",
+  "text": "Get up, get up. A little adventure.",
+  "start": 79.42,
+  "words": [
+   {
+    "w": "Get",
+    "t": 79.42
+   },
+   {
+    "w": "up,",
+    "t": 79.6
+   },
+   {
+    "w": "get",
+    "t": 79.76
+   },
+   {
+    "w": "up.",
+    "t": 79.94
+   },
+   {
+    "w": "A",
+    "t": 80.26
+   },
+   {
+    "w": "little",
+    "t": 80.4
+   },
+   {
+    "w": "adventure.",
+    "t": 80.7
+   }
+  ],
+  "sungEnd": 81.15,
+  "end": 81.2
+ },
+ {
+  "section": "PRE2",
+  "text": "Get up, get up. A change of temperature.",
+  "start": 81.2,
+  "words": [
+   {
+    "w": "Get",
+    "t": 81.2
+   },
+   {
+    "w": "up,",
+    "t": 81.38
+   },
+   {
+    "w": "get",
+    "t": 81.52
+   },
+   {
+    "w": "up.",
+    "t": 81.68
+   },
+   {
+    "w": "A",
+    "t": 81.98
+   },
+   {
+    "w": "change",
+    "t": 82.14
+   },
+   {
+    "w": "of",
+    "t": 82.46
+   },
+   {
+    "w": "temperature.",
+    "t": 82.58
+   }
+  ],
+  "sungEnd": 83.03,
+  "end": 83.08
+ },
+ {
+  "section": "PRE2",
+  "text": "Don't need a plan, don't need a goal.",
+  "start": 83.08,
+  "words": [
+   {
+    "w": "Don't",
+    "t": 83.08
+   },
+   {
+    "w": "need",
+    "t": 83.28
+   },
+   {
+    "w": "a",
+    "t": 83.4
+   },
+   {
+    "w": "plan,",
+    "t": 83.48
+   },
+   {
+    "w": "don't",
+    "t": 83.74
+   },
+   {
+    "w": "need",
+    "t": 83.94
+   },
+   {
+    "w": "a",
+    "t": 84.22
+   },
+   {
+    "w": "goal.",
+    "t": 84.38
+   }
+  ],
+  "sungEnd": 84.6,
+  "end": 84.6
+ },
+ {
+  "section": "PRE2",
+  "text": "Just take your body for a stroll.",
+  "start": 84.6,
+  "words": [
+   {
+    "w": "Just",
+    "t": 84.6
+   },
+   {
+    "w": "take",
+    "t": 84.82
+   },
+   {
+    "w": "your",
+    "t": 85.04
+   },
+   {
+    "w": "body",
+    "t": 85.26
+   },
+   {
+    "w": "for",
+    "t": 85.7
+   },
+   {
+    "w": "a",
+    "t": 85.92
+   },
+   {
+    "w": "stroll.",
+    "t": 86.08
+   }
+  ],
+  "sungEnd": 86.53,
+  "end": 86.58
+ },
+ {
+  "section": "CH2",
+  "text": "Fine! I'll go for a walk",
+  "start": 86.58,
+  "words": [
+   {
+    "w": "Fine!",
+    "t": 86.58
+   },
+   {
+    "w": "I'll",
+    "t": 87.28
+   },
+   {
+    "w": "go",
+    "t": 87.44
+   },
+   {
+    "w": "for",
+    "t": 87.66
+   },
+   {
+    "w": "a",
+    "t": 87.96
+   },
+   {
+    "w": "walk",
+    "t": 88.14
+   }
+  ],
+  "sungEnd": 88.59,
+  "end": 88.76
+ },
+ {
+  "section": "CH2",
+  "text": "for my stupid mental health!",
+  "start": 88.76,
+  "words": [
+   {
+    "w": "for",
+    "t": 88.76
+   },
+   {
+    "w": "my",
+    "t": 88.98
+   },
+   {
+    "w": "stupid",
+    "t": 89.16
+   },
+   {
+    "w": "mental",
+    "t": 89.64
+   },
+   {
+    "w": "health!",
+    "t": 90.08
+   }
+  ],
+  "sungEnd": 90.52,
+  "end": 90.52
+ },
+ {
+  "section": "CH2",
+  "text": "Put my stupid little boots on,",
+  "start": 90.52,
+  "words": [
+   {
+    "w": "Put",
+    "t": 90.52
+   },
+   {
+    "w": "my",
+    "t": 90.74
+   },
+   {
+    "w": "stupid",
+    "t": 90.92
+   },
+   {
+    "w": "little",
+    "t": 91.42
+   },
+   {
+    "w": "boots",
+    "t": 91.82
+   },
+   {
+    "w": "on,",
+    "t": 92.12
+   }
+  ],
+  "sungEnd": 92.3,
+  "end": 92.3
+ },
+ {
+  "section": "CH2",
+  "text": "do a kindness for myself.",
+  "start": 92.3,
+  "words": [
+   {
+    "w": "do",
+    "t": 92.3
+   },
+   {
+    "w": "a",
+    "t": 92.52
+   },
+   {
+    "w": "kindness",
+    "t": 92.72
+   },
+   {
+    "w": "for",
+    "t": 93.14
+   },
+   {
+    "w": "myself.",
+    "t": 93.38
+   }
+  ],
+  "sungEnd": 93.83,
+  "end": 94.02
+ },
+ {
+  "section": "CH2",
+  "text": "There might be a dog!",
+  "start": 94.02,
+  "words": [
+   {
+    "w": "There",
+    "t": 94.02
+   },
+   {
+    "w": "might",
+    "t": 94.26
+   },
+   {
+    "w": "be",
+    "t": 94.7
+   },
+   {
+    "w": "a",
+    "t": 94.94
+   },
+   {
+    "w": "dog!",
+    "t": 95.12
+   }
+  ],
+  "sungEnd": 95.57,
+  "end": 95.76
+ },
+ {
+  "section": "CH2",
+  "text": "There might be two!",
+  "start": 95.76,
+  "words": [
+   {
+    "w": "There",
+    "t": 95.76
+   },
+   {
+    "w": "might",
+    "t": 96.02
+   },
+   {
+    "w": "be",
+    "t": 96.46
+   },
+   {
+    "w": "two!",
+    "t": 96.86
+   }
+  ],
+  "sungEnd": 97.31,
+  "end": 97.32
+ },
+ {
+  "section": "CH2",
+  "text": "There might be something marvelous",
+  "start": 97.32,
+  "words": [
+   {
+    "w": "There",
+    "t": 97.32
+   },
+   {
+    "w": "might",
+    "t": 97.52
+   },
+   {
+    "w": "be",
+    "t": 97.74
+   },
+   {
+    "w": "something",
+    "t": 97.96
+   },
+   {
+    "w": "marvelous",
+    "t": 98.86
+   }
+  ],
+  "sungEnd": 99.31,
+  "end": 99.56
+ },
+ {
+  "section": "CH2",
+  "text": "I never thought I'd run into!",
+  "start": 99.56,
+  "words": [
+   {
+    "w": "I",
+    "t": 99.56
+   },
+   {
+    "w": "never",
+    "t": 99.74
+   },
+   {
+    "w": "thought",
+    "t": 100.12
+   },
+   {
+    "w": "I'd",
+    "t": 100.46
+   },
+   {
+    "w": "run",
+    "t": 100.86
+   },
+   {
+    "w": "into!",
+    "t": 101.14
+   }
+  ],
+  "sungEnd": 101.59,
+  "end": 102.56
+ },
+ {
+  "section": "INT",
+  "text": "Too cold? Wear a coat.",
+  "start": 102.56,
+  "words": [
+   {
+    "w": "Too",
+    "t": 102.56
+   },
+   {
+    "w": "cold?",
+    "t": 102.8
+   },
+   {
+    "w": "Wear",
+    "t": 103.24
+   },
+   {
+    "w": "a",
+    "t": 103.5
+   },
+   {
+    "w": "coat.",
+    "t": 103.66
+   }
+  ],
+  "sungEnd": 104.11,
+  "end": 104.32
+ },
+ {
+  "section": "INT",
+  "text": "Too wet? Puddle boats.",
+  "start": 104.32,
+  "words": [
+   {
+    "w": "Too",
+    "t": 104.32
+   },
+   {
+    "w": "wet?",
+    "t": 104.56
+   },
+   {
+    "w": "Puddle",
+    "t": 104.98
+   },
+   {
+    "w": "boats.",
+    "t": 105.44
+   }
+  ],
+  "sungEnd": 105.89,
+  "end": 106.06
+ },
+ {
+  "section": "INT",
+  "text": "Too dark? Christmas lights.",
+  "start": 106.06,
+  "words": [
+   {
+    "w": "Too",
+    "t": 106.06
+   },
+   {
+    "w": "dark?",
+    "t": 106.3
+   },
+   {
+    "w": "Christmas",
+    "t": 106.68
+   },
+   {
+    "w": "lights.",
+    "t": 107.16
+   }
+  ],
+  "sungEnd": 107.4,
+  "end": 107.4
+ },
+ {
+  "section": "INT",
+  "text": "Too tired? Five minutes is all right.",
+  "start": 107.4,
+  "words": [
+   {
+    "w": "Too",
+    "t": 107.4
+   },
+   {
+    "w": "tired?",
+    "t": 107.62
+   },
+   {
+    "w": "Five",
+    "t": 108.06
+   },
+   {
+    "w": "minutes",
+    "t": 108.26
+   },
+   {
+    "w": "is",
+    "t": 108.56
+   },
+   {
+    "w": "all",
+    "t": 108.74
+   },
+   {
+    "w": "right.",
+    "t": 108.94
+   }
+  ],
+  "sungEnd": 109.16,
+  "end": 109.16
+ },
+ {
+  "section": "INT",
+  "text": "Don't wanna walk a mile? Don't.",
+  "start": 109.16,
+  "words": [
+   {
+    "w": "Don't",
+    "t": 109.16
+   },
+   {
+    "w": "wanna",
+    "t": 109.36
+   },
+   {
+    "w": "walk",
+    "t": 109.58
+   },
+   {
+    "w": "a",
+    "t": 109.72
+   },
+   {
+    "w": "mile?",
+    "t": 109.82
+   },
+   {
+    "w": "Don't.",
+    "t": 110.24
+   }
+  ],
+  "sungEnd": 110.69,
+  "end": 110.9
+ },
+ {
+  "section": "INT",
+  "text": "Don't wanna stay a while? Don't.",
+  "start": 110.9,
+  "words": [
+   {
+    "w": "Don't",
+    "t": 110.9
+   },
+   {
+    "w": "wanna",
+    "t": 111.1
+   },
+   {
+    "w": "stay",
+    "t": 111.3
+   },
+   {
+    "w": "a",
+    "t": 111.48
+   },
+   {
+    "w": "while?",
+    "t": 111.56
+   },
+   {
+    "w": "Don't.",
+    "t": 112.0
+   }
+  ],
+  "sungEnd": 112.45,
+  "end": 112.64
+ },
+ {
+  "section": "INT",
+  "text": "Wanna turn around? You can.",
+  "start": 112.64,
+  "words": [
+   {
+    "w": "Wanna",
+    "t": 112.64
+   },
+   {
+    "w": "turn",
+    "t": 112.86
+   },
+   {
+    "w": "around?",
+    "t": 113.04
+   },
+   {
+    "w": "You",
+    "t": 113.54
+   },
+   {
+    "w": "can.",
+    "t": 113.74
+   }
+  ],
+  "sungEnd": 114.19,
+  "end": 114.62
+ },
+ {
+  "section": "INT",
+  "text": "This is not an exercise exam.",
+  "start": 114.62,
+  "words": [
+   {
+    "w": "This",
+    "t": 114.62
+   },
+   {
+    "w": "is",
+    "t": 114.86
+   },
+   {
+    "w": "not",
+    "t": 115.06
+   },
+   {
+    "w": "an",
+    "t": 115.36
+   },
+   {
+    "w": "exercise",
+    "t": 115.56
+   },
+   {
+    "w": "exam.",
+    "t": 116.2
+   }
+  ],
+  "sungEnd": 116.65,
+  "end": 116.84
+ },
+ {
+  "section": "BR",
+  "text": "You don't have to go too far.",
+  "start": 116.84,
+  "words": [
+   {
+    "w": "You",
+    "t": 116.84
+   },
+   {
+    "w": "don't",
+    "t": 117.04
+   },
+   {
+    "w": "have",
+    "t": 117.3
+   },
+   {
+    "w": "to",
+    "t": 117.68
+   },
+   {
+    "w": "go",
+    "t": 117.9
+   },
+   {
+    "w": "too",
+    "t": 118.34
+   },
+   {
+    "w": "far.",
+    "t": 119.0
+   }
+  ],
+  "sungEnd": 119.45,
+  "end": 120.34
+ },
+ {
+  "section": "BR",
+  "text": "You don't have to raise the bar.",
+  "start": 120.34,
+  "words": [
+   {
+    "w": "You",
+    "t": 120.34
+   },
+   {
+    "w": "don't",
+    "t": 120.54
+   },
+   {
+    "w": "have",
+    "t": 120.8
+   },
+   {
+    "w": "to",
+    "t": 121.16
+   },
+   {
+    "w": "raise",
+    "t": 121.4
+   },
+   {
+    "w": "the",
+    "t": 122.08
+   },
+   {
+    "w": "bar.",
+    "t": 122.5
+   }
+  ],
+  "sungEnd": 122.95,
+  "end": 123.84
+ },
+ {
+  "section": "BR",
+  "text": "You don't have to change your life.",
+  "start": 123.84,
+  "words": [
+   {
+    "w": "You",
+    "t": 123.84
+   },
+   {
+    "w": "don't",
+    "t": 124.04
+   },
+   {
+    "w": "have",
+    "t": 124.3
+   },
+   {
+    "w": "to",
+    "t": 124.7
+   },
+   {
+    "w": "change",
+    "t": 124.88
+   },
+   {
+    "w": "your",
+    "t": 125.62
+   },
+   {
+    "w": "life.",
+    "t": 126.0
+   }
+  ],
+  "sungEnd": 126.45,
+  "end": 127.36
+ },
+ {
+  "section": "BR",
+  "text": "You don't even have to like it.",
+  "start": 127.36,
+  "words": [
+   {
+    "w": "You",
+    "t": 127.36
+   },
+   {
+    "w": "don't",
+    "t": 127.54
+   },
+   {
+    "w": "even",
+    "t": 127.84
+   },
+   {
+    "w": "have",
+    "t": 128.4
+   },
+   {
+    "w": "to",
+    "t": 129.08
+   },
+   {
+    "w": "like",
+    "t": 129.5
+   },
+   {
+    "w": "it.",
+    "t": 130.04
+   }
+  ],
+  "sungEnd": 130.38,
+  "end": 130.38
+ },
+ {
+  "section": "BR",
+  "text": "Take your brain out for a spin.",
+  "start": 130.38,
+  "words": [
+   {
+    "w": "Take",
+    "t": 130.38
+   },
+   {
+    "w": "your",
+    "t": 130.58
+   },
+   {
+    "w": "brain",
+    "t": 130.68
+   },
+   {
+    "w": "out",
+    "t": 131.06
+   },
+   {
+    "w": "for",
+    "t": 131.24
+   },
+   {
+    "w": "a",
+    "t": 131.48
+   },
+   {
+    "w": "spin.",
+    "t": 131.64
+   }
+  ],
+  "sungEnd": 132.09,
+  "end": 132.14
+ },
+ {
+  "section": "BR",
+  "text": "You can always come back in.",
+  "start": 132.14,
+  "words": [
+   {
+    "w": "You",
+    "t": 132.14
+   },
+   {
+    "w": "can",
+    "t": 132.3
+   },
+   {
+    "w": "always",
+    "t": 132.58
+   },
+   {
+    "w": "come",
+    "t": 132.98
+   },
+   {
+    "w": "back",
+    "t": 133.2
+   },
+   {
+    "w": "in.",
+    "t": 133.52
+   }
+  ],
+  "sungEnd": 133.68,
+  "end": 133.68
+ },
+ {
+  "section": "BR",
+  "text": "The internet will still be there.",
+  "start": 133.68,
+  "words": [
+   {
+    "w": "The",
+    "t": 133.68
+   },
+   {
+    "w": "internet",
+    "t": 133.96
+   },
+   {
+    "w": "will",
+    "t": 134.5
+   },
+   {
+    "w": "still",
+    "t": 134.68
+   },
+   {
+    "w": "be",
+    "t": 134.96
+   },
+   {
+    "w": "there.",
+    "t": 135.2
+   }
+  ],
+  "sungEnd": 135.65,
+  "end": 136.8
+ },
+ {
+  "section": "BR",
+  "text": "But first, go get some air.",
+  "start": 137.14,
+  "words": [
+   {
+    "w": "But",
+    "t": 137.14
+   },
+   {
+    "w": "first,",
+    "t": 137.36
+   },
+   {
+    "w": "go",
+    "t": 138.02
+   },
+   {
+    "w": "get",
+    "t": 138.22
+   },
+   {
+    "w": "some",
+    "t": 138.44
+   },
+   {
+    "w": "air.",
+    "t": 138.74
+   }
+  ],
+  "sungEnd": 139.12,
+  "end": 139.12
+ },
+ {
+  "section": "CH3",
+  "text": "Fine! I'll go for a walk",
+  "start": 139.12,
+  "words": [
+   {
+    "w": "Fine!",
+    "t": 139.12
+   },
+   {
+    "w": "I'll",
+    "t": 139.78
+   },
+   {
+    "w": "go",
+    "t": 139.98
+   },
+   {
+    "w": "for",
+    "t": 140.2
+   },
+   {
+    "w": "a",
+    "t": 140.5
+   },
+   {
+    "w": "walk",
+    "t": 140.66
+   }
+  ],
+  "sungEnd": 141.11,
+  "end": 141.28
+ },
+ {
+  "section": "CH3",
+  "text": "for my stupid mental health!",
+  "start": 141.28,
+  "words": [
+   {
+    "w": "for",
+    "t": 141.28
+   },
+   {
+    "w": "my",
+    "t": 141.5
+   },
+   {
+    "w": "stupid",
+    "t": 141.68
+   },
+   {
+    "w": "mental",
+    "t": 142.16
+   },
+   {
+    "w": "health!",
+    "t": 142.6
+   }
+  ],
+  "sungEnd": 143.02,
+  "end": 143.02
+ },
+ {
+  "section": "CH3",
+  "text": "Put my stupid little boots on,",
+  "start": 143.02,
+  "words": [
+   {
+    "w": "Put",
+    "t": 143.02
+   },
+   {
+    "w": "my",
+    "t": 143.24
+   },
+   {
+    "w": "stupid",
+    "t": 143.42
+   },
+   {
+    "w": "little",
+    "t": 143.92
+   },
+   {
+    "w": "boots",
+    "t": 144.3
+   },
+   {
+    "w": "on,",
+    "t": 144.62
+   }
+  ],
+  "sungEnd": 144.8,
+  "end": 144.8
+ },
+ {
+  "section": "CH3",
+  "text": "do a kindness for myself.",
+  "start": 144.8,
+  "words": [
+   {
+    "w": "do",
+    "t": 144.8
+   },
+   {
+    "w": "a",
+    "t": 145.02
+   },
+   {
+    "w": "kindness",
+    "t": 145.2
+   },
+   {
+    "w": "for",
+    "t": 145.66
+   },
+   {
+    "w": "myself.",
+    "t": 145.86
+   }
+  ],
+  "sungEnd": 146.31,
+  "end": 146.5
+ },
+ {
+  "section": "CH3",
+  "text": "There might be a dog!",
+  "start": 146.5,
+  "words": [
+   {
+    "w": "There",
+    "t": 146.5
+   },
+   {
+    "w": "might",
+    "t": 146.74
+   },
+   {
+    "w": "be",
+    "t": 147.18
+   },
+   {
+    "w": "a",
+    "t": 147.44
+   },
+   {
+    "w": "dog!",
+    "t": 147.6
+   }
+  ],
+  "sungEnd": 148.05,
+  "end": 148.26
+ },
+ {
+  "section": "CH3",
+  "text": "There might be a rock!",
+  "start": 148.26,
+  "words": [
+   {
+    "w": "There",
+    "t": 148.26
+   },
+   {
+    "w": "might",
+    "t": 148.48
+   },
+   {
+    "w": "be",
+    "t": 148.92
+   },
+   {
+    "w": "a",
+    "t": 149.18
+   },
+   {
+    "w": "rock!",
+    "t": 149.34
+   }
+  ],
+  "sungEnd": 149.76,
+  "end": 149.76
+ },
+ {
+  "section": "CH3",
+  "text": "There might be something excellent",
+  "start": 149.76,
+  "words": [
+   {
+    "w": "There",
+    "t": 149.76
+   },
+   {
+    "w": "might",
+    "t": 150.0
+   },
+   {
+    "w": "be",
+    "t": 150.2
+   },
+   {
+    "w": "something",
+    "t": 150.42
+   },
+   {
+    "w": "excellent",
+    "t": 151.38
+   }
+  ],
+  "sungEnd": 151.83,
+  "end": 152.18
+ },
+ {
+  "section": "CH3",
+  "text": "just around the block!",
+  "start": 152.18,
+  "words": [
+   {
+    "w": "just",
+    "t": 152.18
+   },
+   {
+    "w": "around",
+    "t": 152.48
+   },
+   {
+    "w": "the",
+    "t": 152.84
+   },
+   {
+    "w": "block!",
+    "t": 153.02
+   }
+  ],
+  "sungEnd": 153.47,
+  "end": 153.48
+ },
+ {
+  "section": "POST3",
+  "text": "Go outside, hey! You might have fun.",
+  "start": 153.48,
+  "words": [
+   {
+    "w": "Go",
+    "t": 153.48
+   },
+   {
+    "w": "outside,",
+    "t": 153.7
+   },
+   {
+    "w": "hey!",
+    "t": 154.38
+   },
+   {
+    "w": "You",
+    "t": 155.02
+   },
+   {
+    "w": "might",
+    "t": 155.22
+   },
+   {
+    "w": "have",
+    "t": 155.44
+   },
+   {
+    "w": "fun.",
+    "t": 155.66
+   }
+  ],
+  "sungEnd": 156.11,
+  "end": 156.92
+ },
+ {
+  "section": "POST3",
+  "text": "Go outside, you don't need the sun.",
+  "start": 156.92,
+  "words": [
+   {
+    "w": "Go",
+    "t": 156.92
+   },
+   {
+    "w": "outside,",
+    "t": 157.18
+   },
+   {
+    "w": "you",
+    "t": 158.06
+   },
+   {
+    "w": "don't",
+    "t": 158.48
+   },
+   {
+    "w": "need",
+    "t": 158.92
+   },
+   {
+    "w": "the",
+    "t": 159.34
+   },
+   {
+    "w": "sun.",
+    "t": 159.54
+   }
+  ],
+  "sungEnd": 159.99,
+  "end": 160.02
+ },
+ {
+  "section": "POST3",
+  "text": "Dog, rock, bird, tree.",
+  "start": 160.02,
+  "words": [
+   {
+    "w": "Dog,",
+    "t": 160.02
+   },
+   {
+    "w": "rock,",
+    "t": 160.44
+   },
+   {
+    "w": "bird,",
+    "t": 160.86
+   },
+   {
+    "w": "tree.",
+    "t": 161.26
+   }
+  ],
+  "sungEnd": 161.54,
+  "end": 161.54
+ },
+ {
+  "section": "POST3",
+  "text": "What's out there for me?",
+  "start": 161.54,
+  "words": [
+   {
+    "w": "What's",
+    "t": 161.54
+   },
+   {
+    "w": "out",
+    "t": 162.04
+   },
+   {
+    "w": "there",
+    "t": 162.4
+   },
+   {
+    "w": "for",
+    "t": 162.8
+   },
+   {
+    "w": "me?",
+    "t": 163.06
+   }
+  ],
+  "sungEnd": 163.48,
+  "end": 163.48
+ },
+ {
+  "section": "POST3",
+  "text": "Dog, rock, bird, tree.",
+  "start": 163.48,
+  "words": [
+   {
+    "w": "Dog,",
+    "t": 163.48
+   },
+   {
+    "w": "rock,",
+    "t": 163.92
+   },
+   {
+    "w": "bird,",
+    "t": 164.36
+   },
+   {
+    "w": "tree.",
+    "t": 164.74
+   }
+  ],
+  "sungEnd": 165.0,
+  "end": 165.0
+ },
+ {
+  "section": "POST3",
+  "text": "Let's go out and...",
+  "start": 165.0,
+  "words": [
+   {
+    "w": "Let's",
+    "t": 165.0
+   },
+   {
+    "w": "go",
+    "t": 165.44
+   },
+   {
+    "w": "out",
+    "t": 165.92
+   },
+   {
+    "w": "and...",
+    "t": 166.34
+   }
+  ],
+  "sungEnd": 166.79,
+  "end": 166.96
+ },
+ {
+  "section": "BD",
+  "text": "Saw a dog! Hey!",
+  "start": 166.96,
+  "words": [
+   {
+    "w": "Saw",
+    "t": 166.96
+   },
+   {
+    "w": "a",
+    "t": 167.66
+   },
+   {
+    "w": "dog!",
+    "t": 167.8
+   },
+   {
+    "w": "Hey!",
+    "t": 168.3
+   }
+  ],
+  "sungEnd": 168.75,
+  "end": 168.92
+ },
+ {
+  "section": "BD",
+  "text": "Found a rock! Hey!",
+  "start": 168.92,
+  "words": [
+   {
+    "w": "Found",
+    "t": 168.92
+   },
+   {
+    "w": "a",
+    "t": 169.36
+   },
+   {
+    "w": "rock!",
+    "t": 169.56
+   },
+   {
+    "w": "Hey!",
+    "t": 170.02
+   }
+  ],
+  "sungEnd": 170.4,
+  "end": 170.4
+ },
+ {
+  "section": "BD",
+  "text": "Touched some moss! Hey!",
+  "start": 170.4,
+  "words": [
+   {
+    "w": "Touched",
+    "t": 170.4
+   },
+   {
+    "w": "some",
+    "t": 170.86
+   },
+   {
+    "w": "moss!",
+    "t": 171.3
+   },
+   {
+    "w": "Hey!",
+    "t": 171.78
+   }
+  ],
+  "sungEnd": 172.23,
+  "end": 172.4
+ },
+ {
+  "section": "BD",
+  "text": "Walked a block! Hey!",
+  "start": 172.4,
+  "words": [
+   {
+    "w": "Walked",
+    "t": 172.4
+   },
+   {
+    "w": "a",
+    "t": 172.84
+   },
+   {
+    "w": "block!",
+    "t": 173.0
+   },
+   {
+    "w": "Hey!",
+    "t": 173.48
+   }
+  ],
+  "sungEnd": 173.9,
+  "end": 173.9
+ },
+ {
+  "section": "BD",
+  "text": "Saw a bird, it was round.",
+  "start": 173.9,
+  "words": [
+   {
+    "w": "Saw",
+    "t": 173.9
+   },
+   {
+    "w": "a",
+    "t": 174.36
+   },
+   {
+    "w": "bird,",
+    "t": 174.78
+   },
+   {
+    "w": "it",
+    "t": 175.9
+   },
+   {
+    "w": "was",
+    "t": 176.12
+   },
+   {
+    "w": "round.",
+    "t": 176.36
+   }
+  ],
+  "sungEnd": 176.81,
+  "end": 177.36
+ },
+ {
+  "section": "BD",
+  "text": "Look at all the stuff, stuff I found.",
+  "start": 177.36,
+  "words": [
+   {
+    "w": "Look",
+    "t": 177.36
+   },
+   {
+    "w": "at",
+    "t": 177.64
+   },
+   {
+    "w": "all",
+    "t": 177.88
+   },
+   {
+    "w": "the",
+    "t": 178.04
+   },
+   {
+    "w": "stuff,",
+    "t": 178.2
+   },
+   {
+    "w": "stuff",
+    "t": 178.86
+   },
+   {
+    "w": "I",
+    "t": 179.5
+   },
+   {
+    "w": "found.",
+    "t": 179.74
+   }
+  ],
+  "sungEnd": 180.19,
+  "end": 181.34
+ },
+ {
+  "section": "OUT",
+  "text": "I feel better.",
+  "start": 183.86,
+  "words": [
+   {
+    "w": "I",
+    "t": 183.86
+   },
+   {
+    "w": "feel",
+    "t": 183.98
+   },
+   {
+    "w": "better.",
+    "t": 184.2
+   }
+  ],
+  "sungEnd": 184.65,
+  "end": 185.8
+ },
+ {
+  "section": "OUT",
+  "text": "How annoying.",
+  "start": 186.5,
+  "words": [
+   {
+    "w": "How",
+    "t": 186.5
+   },
+   {
+    "w": "annoying.",
+    "t": 186.68
+   }
+  ],
+  "sungEnd": 187.13,
+  "end": 188.28
+ }
+]
