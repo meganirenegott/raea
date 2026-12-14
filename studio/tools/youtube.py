@@ -4,8 +4,9 @@ usage: python youtube.py videos/<slug>   (writes out/chapters.txt, out/<slug>.sr
 
 Chapters start at each lyric section (data/lyrics.json). video.json "youtube.chapters" can title them by section code
 ({"MIGRATION": "Migration: the whale with a town on its back"}); otherwise the code is the title. The description is
-youtube.txt from the video folder (the hand-written top: the idea, what to look for), then the chapters, then the
-lyrics, then video.json "youtube.hashtags".
+youtube.txt from the video folder (the hand-written top: the idea, what to look for) with video.json "youtube.credits"
+({"Lyrics": "...", "Music": "..., made with Suno", "Visuals": "..., made with code"}) set under its first paragraph,
+then the chapters, then the lyrics, then video.json "youtube.hashtags".
 """
 import json, os, sys
 
@@ -52,8 +53,11 @@ srt = [f"{i + 1}\n{ts(l['start'])} --> {ts(l['end'])}\n{l['text']}\n" for i, l i
 open(os.path.join(d, f"out/{os.path.basename(os.path.normpath(d))}.srt"), "w").write("\n".join(srt))
 
 parts = []
-if os.path.exists(os.path.join(d, "youtube.txt")):
-    parts.append(open(os.path.join(d, "youtube.txt")).read().strip())
+top = open(os.path.join(d, "youtube.txt")).read().strip() if os.path.exists(os.path.join(d, "youtube.txt")) else ""
+credits = "\n".join(f"{k}: {v}" for k, v in (YT.get("credits") or {}).items())
+if top or credits:
+    first, _, rest = top.partition("\n\n")
+    parts.append("\n\n".join(x for x in (first, credits, rest) if x))
 parts.append("CHAPTERS\n" + "\n".join(f"{a} {b}" for a, b in chapters))
 lyrics, prev = [], None
 for l in L:

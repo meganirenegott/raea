@@ -82,7 +82,5 @@ right 140 px or bottom 420 px, lyric ideas not shown, scenes that read as static
   (`studio/docs/DRIVE.md` describes an optional refresh-token setup the user chose not to use for now.)
 - Set `status` to `final` in `video.json`, then commit code, `video.json` and `NOTES.md`, and push to
   `origin` (the user's fork). Large files are git-ignored by design: never force-add them.
-- YouTube: write `youtube.txt` (the description's top) and `video.json` "youtube" (title, tags, chapter titles,
-  `thumbnail_at` on a frame without lyrics), then `./studio.sh publish <slug>` uploads a **private draft** with
-  captions and thumbnail, and gives the user the Studio link to approve. Making it public is always the user's step.
-  Setup and the API's private-only lock: `studio/docs/YOUTUBE.md`.
+- YouTube: the `youtube` skill (a private draft with credits, AI disclosure, chapters, captions, thumbnail,
+  playlist, then the user's review). Making it public is always the user's step.

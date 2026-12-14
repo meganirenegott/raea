@@ -63,3 +63,8 @@ EDIT=teaser-<name> ./studio.sh finish <slug>       # <Title>-Teaser-<name>(-HQ).
 - `./studio.sh drive <slug>` uploads them next to the full video. Check the token first, as described in the `music-video` skill.
 - Add a "Teasers" section to the video's `NOTES.md` (the idea of each, its moments).
 - Commit the cut lists and tools, then push. Merge into main when the user asked for that on this video.
+
+## Posting
+Teasers go on YouTube as Shorts once the full video is public, with **Related video** set to it. The same
+disclosure rule as the full video applies (`youtube` skill): credits naming every AI tool in the description,
+and the "altered or synthetic content" label on when any AI tool made part of it.

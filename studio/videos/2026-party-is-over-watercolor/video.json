@@ -60,10 +60,17 @@
     "video_id": "RJ4ZCAqSUgk",
     "thumbnail": "youtube-thumbnail.jpg",
     "thumbnail_sent": "8620662246b1e6273585feb858b32c82fbad70bb",
-    "synthetic": true,
     "playlist": "Watercolor Music Videos",
     "playlist_description": "Music videos by Mimi Maximillion, painted in watercolor with code: whales carrying towns, guests who will not leave, and the sea after hours.",
-    "playlist_id": "PLDV_q_F3R6dE"
+    "playlist_id": "PLDV_q_F3R6dE",
+    "credits": {
+      "Lyrics": "Mimi Maximillion",
+      "Music": "Mimi Maximillion, made with Suno",
+      "Visuals": "Mimi Maximillion, made with code"
+    },
+    "ai_tools": [
+      "Suno"
+    ]
   },
   "final": "The-Party-Is-Over-Watercolor.mp4",
   "duration_s": 298.0,

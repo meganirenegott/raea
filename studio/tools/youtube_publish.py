@@ -7,9 +7,13 @@ usage: python youtube_publish.py whoami                 (checks the login: print
        python youtube_publish.py draft videos/<slug> --dry-run   (build everything, send nothing)
 
 What `draft` sends (run `studio.sh youtube <slug>` first; studio.sh publish does):
-- the video: out/<Title>-HQ.mp4 (from video.json "final"), as Private, category Music, not made for kids, and the
-  "altered or synthetic content" answer from video.json youtube.synthetic (true when, say, the song's voice is AI-made;
-  default false: the art is stylized animation drawn by code);
+- the video: out/<Title>-HQ.mp4 (from video.json "final"), as Private, category Music, not made for kids, and
+  YouTube's "altered or synthetic content" label ON whenever video.json youtube.ai_tools names any AI tool.
+
+The studio's disclosure rule (lean towards transparency): video.json "youtube" must hold `credits` (who made the
+lyrics, music and visuals, and with what) and `ai_tools` (every AI tool used to make any part, e.g. ["Suno"]; [] if
+none). Every tool in ai_tools must be named in the credits, and any AI tool turns the synthetic-content label on.
+Publishing refuses until both are filled in.
 - the title and tags from video.json "youtube", the description from out/youtube-description.txt;
 - the lyric captions out/<slug>.srt as English subtitles;
 - into the playlist video.json youtube.playlist (by title; made, public, if the channel has none by that name);
@@ -159,12 +163,22 @@ def draft(d, dry):
     for p in (hq, desc_path, srt):
         if not os.path.exists(p):
             sys.exit(f"missing {p}: run studio.sh finish (or fetch) and studio.sh youtube first")
+    # the disclosure rule: credits and AI tools stated, every AI tool credited, and labelled on YouTube
+    if not yt.get("credits") or "ai_tools" not in yt:
+        sys.exit('video.json "youtube" needs "credits" (Lyrics/Music/Visuals and what they were made with) and "ai_tools" '
+                 '(every AI tool used, [] if none) before publishing: see the disclosure rule in docs/YOUTUBE.md')
+    said = " ".join(yt["credits"].values()).lower()
+    missing = [x for x in yt["ai_tools"] if x.lower() not in said]
+    if missing:
+        sys.exit(f"the credits don't name {', '.join(missing)}: say what each AI tool made, e.g. \"Music: ..., made with {missing[0]}\"")
+    if "synthetic" in yt and bool(yt["synthetic"]) != bool(yt["ai_tools"]):
+        sys.exit('video.json youtube.synthetic disagrees with ai_tools: drop "synthetic"; the label follows ai_tools')
     title = yt.get("title") or v.get("title") or slug
     if len(title) > 100:
         sys.exit(f"the title is {len(title)} characters; YouTube allows 100")
     snippet = {"title": title, "description": open(desc_path).read(), "tags": yt.get("tags") or [],
                "categoryId": "10", "defaultLanguage": "en", "defaultAudioLanguage": "en"}
-    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": bool(yt.get("synthetic"))}
+    status = {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": bool(yt["ai_tools"])}
     if yt.get("thumbnail"):
         thumb = os.path.join(d, yt["thumbnail"])
         if not os.path.exists(thumb):
