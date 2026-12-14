@@ -186,7 +186,7 @@ export function Plaza({ t, scroll = 0, sun = 1, busts = true, palms = true, tree
       <MeltFloor t={t} y={hor} h={1920 - hor} />
       {palms && [0, 1, 2, 3, 4].map((k) => <Palm key={"p" + k} x={par(k, 300, 0.6) + 80} y={hor + 60} s={0.8} t={t + k} />)}
       {trees && [0, 1, 2, 3].map((k) => <FractalTree key={"f" + k} x={par(k, 360, 0.6) + 100} y={hor + 80} s={0.6} t={t + k} depth={6} hue={k} />)}
-      {busts && [0, 1, 2].map((k) => <Bust key={"b" + k} x={par(k, 480, 1.0) + 120} y={hor + 330} s={0.6} t={t + k} id={`p${k}`} shades={k === 1} />)}
+      {busts && [0, 1, 2].map((k) => <Bust key={"b" + k} x={par(k, 480, 1.0) + 120} y={hor + 330} s={0.6} t={t + k} id={`p${k}`} shades={k === 1} legs />)}
     </Layer>
   );
 }

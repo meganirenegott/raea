@@ -57,3 +57,17 @@ breakdown is a boot log; the final break is home, still, before one last explosi
 - The lying-in-the-grass label covered the head: moved up. The exam sheet lost its line breaks: `pre`.
 - The finale title covered localhost: the figure is smaller and lower, and `$ exit` moved down.
 - The boot-log stilt dog vanished on black: a grass strip and lilac glow behind it.
+
+## v3: crazier (iteration on the user's notes)
+- **"Dog, rock, bird, tree"** is no longer a card grid. Each word (about 0.42 s) is its own blast, and each of the
+  four times is built differently (`summon.tsx`):
+  - 24 BLAST: a dog whose neck shoots up, a rock that crashes, grows chicken legs and an eye and runs while its
+    pebbles run off, a bird that divides 1 → 64, a tree that grows eyes.
+  - 26 TOTEM: they land on each other into one creature (an eight-legged stilt dog, the rock, the bird, the tree).
+  - 74 KALEIDO: each one mirrored four ways and spinning.
+  - 76 HEADS: localhost's head is swapped for each in turn on a spring neck, and a choir of bots shows the word.
+- **Robot whimsy:** localhost has an antenna and an accordion-spring neck that shoots its head up at every discovery.
+  Helper bots (radio bodies, spring legs on wheels, noodle arms) tag along, cheer and dance in the finale.
+- **Stranger proportions:** marble busts walk on chicken legs, the snail's eyes are on long stalks, and the thick-jacket
+  dog has six legs and a growing neck. Rocks with legs walk the horizon, and floppy-disk birds fly overhead.
+- **More motion:** a zoom punch on every line cut, a slow camera sway in the hot sections, a squash on the beat.
