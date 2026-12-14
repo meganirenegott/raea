@@ -17,6 +17,9 @@ studio/studio.sh publish whoami                              # YouTube
 If both pass, stop here. If only one fails, give only that link.
 
 ## 2. Give the user this message, before any form
+The user also keeps these steps as a page: https://claude.ai/artifact/Nr7KYtRiCDxyNEGfzuVQM4 ("Google token, every hour").
+Link it first, then the message. For an upload by hand in YouTube Studio, which uses no API quota, the page is
+https://claude.ai/artifact/PrSabgbbmqxNBjMi6BjeJB ("YouTube upload by hand"), with `studio.sh publish kit <slug>`.
 The form covers the chat, so the user must have the steps first. Copy the message below as it is.
 
 > **Your Google token (about 1 minute)**
