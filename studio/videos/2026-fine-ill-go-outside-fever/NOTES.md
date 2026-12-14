@@ -71,3 +71,5 @@ breakdown is a boot log; the final break is home, still, before one last explosi
 - **Stranger proportions:** marble busts walk on chicken legs, the snail's eyes are on long stalks, and the thick-jacket
   dog has six legs and a growing neck. Rocks with legs walk the horizon, and floppy-disk birds fly overhead.
 - **More motion:** a zoom punch on every line cut, a slow camera sway in the hot sections, a squash on the beat.
+- Fixed: the line-cut flash ran on negative time in the 0.12 s before each line (lines switch early), which blew
+  frames out to white at every cut; it is now clamped. The "dog, rock, bird, tree" flashes are softer.

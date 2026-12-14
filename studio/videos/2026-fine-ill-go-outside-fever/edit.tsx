@@ -952,7 +952,7 @@ function Video() {
   const h = hot(t);
   const db = pulse(t, 7, DOWNBEATS);
   const i = lineAt(t);
-  const cut = i >= 0 ? Math.exp(-(t - S(i)) * 18) : 0;
+  const cut = i >= 0 ? Math.exp(-Math.max(0, t - S(i)) * 18) : 0;
   const zoom = 1 + (h ? 0.035 : 0.01) * pulse(t, 8) + (h ? 0.025 * db + 0.06 * cut : 0);
   const tilt = h ? (beatIndex(t, DOWNBEATS) % 2 ? 1 : -1) * 1.6 * db + Math.sin(t * 0.9) * 1.2 : 0;
   const bar4 = beatIndex(t, DOWNBEATS) % 4 === 0;

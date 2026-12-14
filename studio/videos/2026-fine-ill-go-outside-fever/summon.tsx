@@ -21,7 +21,7 @@ function phaseAt(t: number, i: number) {
   const ts = RE.map((re) => wordT(i, re));
   let ph = 0;
   for (let k = 0; k < 4; k++) if (t >= ts[k] - 0.04) ph = k;
-  return { ph, u: t - ts[ph], ts };
+  return { ph, u: Math.max(0, t - ts[ph]), ts };
 }
 
 /** the big arcade word for the current thing */
