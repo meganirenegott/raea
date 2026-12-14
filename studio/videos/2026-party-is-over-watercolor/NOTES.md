@@ -146,7 +146,7 @@ like the fridge and houseplants.
 - More texture: the nautilus has iridescence, ocelli and a jet of bubbles. The far neighbourhoods are storybook houses with a
   lighthouse, and a lighthouse now stands beside home in the ending.
 
-## Teasers (15 s, 9:16): `data/teaser-<name>.json`, `tools/teaser.sh`
+## Teasers (9:16): `data/teaser-<name>.json`, `tools/teaser.sh`
 
 Two promos that share no scene and no part of the song. Each cut list is the single source for both the
 picture (`tools/teaser.js` replays the renderer at `vis + (teaser time - at)` with `CUT` set, showing only the
@@ -168,5 +168,21 @@ Pass-4 teasers (the pass-3 pair is kept in `out/pass3-teasers/`):
   town-whale with its lighthouse in the instrumental swell, then the coral keys on "The universe has keys and would
   like to lock up." with the title as the brain-coral key flies to the door.
 
+The 15 s cuts felt rushed on YouTube, so the posted Shorts are 30 s re-cuts of the same two ideas, with longer
+shots and no fade-in (the first frame is the Short's preview): **stay-30** (36 s: parlour, pufferfish, the cuttlefish
+and the chairs, back to the parlour for the title) and **manor-30** (28.6 s: manor, whale town, coral keys).
+
 Render: `tools/teaser.sh home stills 1 6.9 14` to look, then `tools/teaser.sh home 4`, then
 `EDIT=teaser-home studio/studio.sh finish 2026-party-is-over-watercolor`. Method: the `teaser` skill.
+
+## YouTube (published)
+Video https://youtu.be/0TFYjPPDaPI, public, with Shorts stay-30 and manor-30 linking to it (`video.json` `youtube`).
+- **Outro** (`render/outro.js`, `tools/outro.sh`): 15 s after the last fade, made after the first upload because the
+  end screen covered "go home." and the lighthouse. The house on its rock, dark now, the lighthouse sweeping, the
+  title in the night sky, open water below for the end-screen boxes; a quiet sea under it. The master is 5:13. The
+  first draft without it (RJ4ZCAqSUgk, in `youtube.replaced_drafts`) is to be deleted once the API quota allows,
+  as the user asked; `out/*-HQ.mp4.no-outro.mp4` is its file and can go too.
+- **Thumbnail** (`render/hero.js`, `tools/hero.js`): composed key art, rendered crisp (`window.CRISP`).
+- **Channel** (`render/brand.js`, `tools/brand.js`): banner `channel-banner.jpg`; profile picture
+  `channel-avatar.png` (the hermit's manor, the user's pick); subscribe button `subscribe-button.png`.
+- The Drive archive still holds the pass-4 master without the outro.

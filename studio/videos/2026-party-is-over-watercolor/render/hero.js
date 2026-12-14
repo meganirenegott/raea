@@ -35,7 +35,8 @@ function heroScene(t) {
   nautilus({ x: 360, y: 540, s: 40, t, a: .9, dir: -1, seed: 2, rot: .3 });
   for (let i = 0; i < 5; i++) jelly({ x: [40, 300, 470, 720, 1040][i], y: [380, 120, 560, 150, 300][i], r: [22, 18, 16, 20, 24][i], t: t * .6, hue: [320, 40, 190, 280, 200][i], a: .85, seed: 60 + i, tent: .6, bright: .8 });
   bokeh(t, .6, 14, 4);
-  onLayer('near', () => { for (let i = 0; i < 3; i++) jelly({ x: [-30, 1110, 560][i], y: [120, 560, 640][i], r: 70, t: t * .4, hue: [280, 190, 320][i], a: .35, seed: 70 + i }); });
+  // the out-of-focus foreground jellies read as smudges in a crisp still, so only the soft version keeps them
+  if (!window.CRISP) onLayer('near', () => { for (let i = 0; i < 3; i++) jelly({ x: [-30, 1110, 560][i], y: [120, 560, 640][i], r: 70, t: t * .4, hue: [280, 190, 320][i], a: .35, seed: 70 + i }); });
 }
 // the title, set like the teaser card but placed for a 16:9 frame (top centre, clear of the town)
 function heroTitle(c) {
@@ -47,14 +48,16 @@ function heroTitle(c) {
     T.save(); T.translate(540, y);
     const g = T.createLinearGradient(0, -size * .75, 0, size * .1);
     g.addColorStop(0, 'rgb(255,248,228)'); g.addColorStop(1, 'rgb(255,206,150)');
-    T.shadowColor = 'rgba(0,10,30,.75)'; T.shadowBlur = size * .35; T.fillStyle = g; T.fillText(txt, 0, 0);
-    T.shadowColor = 'rgba(255,190,120,.6)'; T.shadowBlur = size * .25; T.fillText(txt, 0, 0);
+    const k = c.crisp == null ? 1 : c.crisp; // a still wants a clean letter edge, not a halo
+    T.shadowColor = 'rgba(0,10,30,.75)'; T.shadowBlur = size * (.35 - .2 * k); T.fillStyle = g; T.fillText(txt, 0, 0);
+    T.shadowColor = 'rgba(255,190,120,.6)'; T.shadowBlur = size * (.25 - .17 * k); T.fillText(txt, 0, 0);
+    if (k) { T.shadowBlur = 0; T.lineJoin = 'round'; T.lineWidth = size * .028; T.strokeStyle = `rgba(30,22,48,${.5 * k})`; T.strokeText(txt, 0, 0); T.fillText(txt, 0, 0); }
     T.restore();
   }
   T.setTransform(1, 0, 0, 1, 0, 0);
 }
 window.heroRender = (card) => {
-  heroGrade(); window.drawScenes = heroScene; window.drawCard = heroTitle;
+  heroGrade(); window.drawScenes = heroScene; window.drawCard = heroTitle; window.CRISP = card.crisp == null ? 1 : card.crisp;
   CUT = { lines: [-9, -8], fade: 1, card };
   renderAt(HERO_T);
   return document.getElementById('gl').toDataURL('image/png');

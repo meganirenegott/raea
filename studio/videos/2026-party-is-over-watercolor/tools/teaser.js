@@ -18,7 +18,7 @@ function frameArgs(i, tau) {
   const s = shots[i], next = shots[i + 1];
   const t = s.vis + (tau - s.at);
   const lines = s.lines || [s.vis - .3, s.vis + ((next ? next.at : cut.end) - s.at)];
-  const fade = Math.min(ease(tau / cut.fade_in), 1 - ease((tau - (cut.end - cut.fade_out)) / cut.fade_out));
+  const fade = Math.min(cut.fade_in > 0 ? ease(tau / cut.fade_in) : 1, cut.fade_out > 0 ? 1 - ease((tau - (cut.end - cut.fade_out)) / cut.fade_out) : 1); // 0 = no fade
   const c = cut.card, card = c && tau >= c.at ? { e: tau - c.at, y: c.y, title: c.title, sub: c.sub } : null;
   return [t, { lines, fade, card }];
 }

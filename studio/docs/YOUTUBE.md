@@ -90,7 +90,12 @@ the full video and captions cut to the teaser's own lyric lines. Set its **Relat
 
 **Subscribe button:** `studio/studio.sh publish watermark <png>` sets the channel's watermark, a small image in the
 corner of every video that subscribes on click (square, 150×150, under 1 MB; the watercolor video's `tools/badge.js`
-paints a lighthouse one). **End screens** are not in the API: add them in Studio (Editor → End screen).
+paints a lighthouse one). **End screens** are not in the API: add them in Studio (Editor → End screen), over the video's outro (about 15 s
+of open picture after the last lyric; the watercolor video's `tools/outro.sh` appends one to a finished master).
+The watermark shows only in the desktop web player of public videos.
+
+**Banner and profile picture** (`tools/brand.js` in the watercolor video): 2048×1152 with the name in the middle
+1235×338, and 800×800 readable at 98 px. Upload both in Studio → Customization → Branding.
 
 Custom thumbnails need a phone-verified channel (<https://www.youtube.com/verify>); without it, publish still makes the
 draft and says the thumbnail was skipped. Re-run after verifying.
@@ -100,7 +105,8 @@ draft and says the thumbnail was skipped. Re-run after verifying.
   `oauth2.googleapis.com` network secret) is missing or wrong.
 - **"… refresh token was refused":** revoked, mistyped, or made with another client: redo step 2, update the variable.
 - **401 or "lacks the youtube.force-ssl scope":** redo step 2 with exactly that scope.
-- **quotaExceeded:** the API allows about 6 uploads a day by default; it resets at midnight Pacific time.
+- **quotaExceeded:** 10,000 units a day; an upload costs 1,600, so about 6 a day with captions and thumbnails. It
+  resets at midnight Pacific time. A re-upload (new file) is a new video: see the youtube skill's replace steps.
 - Revoke access any time at <https://myaccount.google.com/permissions>.
 
 ## By hand (YouTube Studio)

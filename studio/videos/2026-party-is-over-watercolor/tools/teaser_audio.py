@@ -26,7 +26,7 @@ for i, s in enumerate(shots):
     if i: seg[:k] *= ramp
     if i < len(shots) - 1: seg[-k:] *= ramp[::-1]
     out[n0: n0 + len(seg)] += seg[: len(out) - n0]
-fi, fo = int(cut["fade_in"] * SR * .5), int(cut["fade_out"] * SR)
+fi, fo = max(int(cut["fade_in"] * SR * .5), int(.01 * SR)), max(int(cut["fade_out"] * SR), int(.01 * SR))  # 10 ms at least: no click
 out[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)[:, None]
 out[-fo:] *= (np.cos(np.linspace(0, np.pi / 2, fo)) ** 2)[:, None].astype(np.float32)
 dst = f"out/teaser-{name}/sound.wav"
