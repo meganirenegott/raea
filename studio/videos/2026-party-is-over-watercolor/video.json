@@ -26,7 +26,7 @@
   "youtube": {
     "status": "private draft",
     "url": "https://youtu.be/RJ4ZCAqSUgk",
-    "title": "The Party Is Over (Watercolor Music Video)",
+    "title": "Mimi Maximillion \u2013 The Party Is Over (Watercolor Music Video)",
     "tags": [
       "watercolor",
       "music video",
@@ -59,7 +59,8 @@
     },
     "video_id": "RJ4ZCAqSUgk",
     "thumbnail": "youtube-thumbnail.jpg",
-    "thumbnail_sent": "8620662246b1e6273585feb858b32c82fbad70bb"
+    "thumbnail_sent": "8620662246b1e6273585feb858b32c82fbad70bb",
+    "synthetic": true
   },
   "final": "The-Party-Is-Over-Watercolor.mp4",
   "duration_s": 298.0,
