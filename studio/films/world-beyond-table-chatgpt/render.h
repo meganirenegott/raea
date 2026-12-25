@@ -10,7 +10,7 @@ vector<unsigned char> output;
 R view,lamp;V eye,source;
 float focal,ss,focus;
 V sun=unit(V(-.74,1,.37));
-float haze=0;
+float haze=0; V track;
 float sq(float x){return x*x;}
 float quart(float x){x*=x;return x*x;}
 float pow16(float x){return quart(quart(x));}
@@ -31,13 +31,27 @@ void fill(V a,V b,V c,int id,vector<Pixel>&target,V ta={0,0,0},V tb={1,0,0},V tc
  float sx=f.y/denom,sy=-f.x/denom,tx=-e.y/denom,ty=e.x/denom;
  for(int y=y0;y<=y1;y++){
   float u0=sy*(y-a.y),v0=ty*(y-a.y);
-  for(int x=x0;x<=x1;x++){
+  int left=x0,right=x1;
+  if(x1-x0>=12){
+   float xmin=1e12f,xmax=-xmin;
+   auto cut=[&](V a,V b){
+    if((a.y<=y&&y<=b.y)||(b.y<=y&&y<=a.y)){
+     if(a.y==b.y){xmin=x0;xmax=x1;return;}
+     float xx=a.x+(y-a.y)*(b.x-a.x)/(b.y-a.y);
+     xmin=min(xmin,xx);xmax=max(xmax,xx);
+    }
+   };
+   cut(a,b);cut(b,c);cut(c,a);
+   if(xmin>xmax)continue;
+   left=max(left,int(xmin)-1);right=min(right,int(xmax)+1);
+  }
+  for(int x=left;x<=right;x++){
    float u=u0+sx*(x-a.x),v=v0+tx*(x-a.x);
-   if(u<-.000001f||v<-.000001f||u+v>1.000001f)continue;
+   if(x1-x0<12||x<=left+2||x>=right-2)if(u<-.000001f||v<-.000001f||u+v>1.000001f)continue;
    float z=a.z+e.z*u+f.z*v;int i=y*w+x;
    if constexpr(sunpass){shadow[i]=max(shadow[i],z);}
    else if(z>target[i].iz){
-    V k=ta*((1-u-v)*a.z)+tb*(u*b.z)+tc*(v*c.z);
+    V k=(tb.x==1&&tc.y==1)?V(u*b.z,v*c.z):ta*((1-u-v)*a.z)+tb*(u*b.z)+tc*(v*c.z);
     target[i]={z,id,k.x/z,k.y/z};
    }
   }
@@ -121,7 +135,9 @@ V lit(int x,int y){
  V c=texture(p,n,mat,depth);
  float rnd=noise(x,y)-.5f;
  float nd=max(dot(n,sun),0.f);
- float vis=nd>0?shade(p,n):0,ao=occlusion(x,y,depth,n);
+ float vis=nd>0?shade(p,n):0,ao=depth-focus>15?1:occlusion(x,y,depth,n);
+ if(m==RUBBER)vis*=1-.72f*smooth(32.44,33.44,filmTime)*(1-smooth(33.5,33.73,filmTime))*smooth(64.1,66.3,p.x);
+ if(m!=RUBBER&&abs(p.x-orb.x)<1.6f&&abs(p.y-orb.y)<1.42f&&abs(p.z-orb.z)<1.6f)ao*=.5f+.5f*smooth(.85,1.43,len(p-orb));
  float t=smooth(-.38f,.12f,quicksin(.33f*(p.x+.74f*p.y)+.22f*p.z));
  float beam=(.64f+.36f*t);
  float diff=vis*sqrt(nd)*beam;
@@ -140,7 +156,7 @@ V lit(int x,int y){
   spec=vis*quart(h)*270+glint*110+rim*51;
  }else if(m==CERAMIC||m==RUBBER){
   spec=vis*(h*22+quart(h)*(m==CERAMIC?123:58))+glint*32+rim*33;
-  if(m==RUBBER){result+=V(28,3,1)*ao;result+=V(42,16,5)*(back*back);}
+  if(m==RUBBER){result+=V(32,3,1)*ao+V(39,7,2)*(1-vis);result+=V(42,16,5)*(back*back);}
  }else if(m==WOOD)spec=vis*(h*20+quart(h)*18)+rim*16;
  else if(m==FUR)spec=back*back*22+rim*37;
  else spec=vis*h*14+rim*10;
@@ -180,13 +196,21 @@ void finish(int x,int y){
   float u=sat(dot(dif,dif)/15000)*.13f;
   col+=dif*(-u);
  }
+ // A short panning shutter. Keep the tracked subject sharp.
+ if(d>0 && (abs(track.x)+abs(track.y))>.012 && mesh[pix[i].id].m.k!=RUBBER){
+  int u=roundf(std::clamp(track.x*d*focal*.052f,-4.f,4.f)),v=roundf(std::clamp(-track.y*d*focal*.052f,-4.f,4.f));
+  if((u||v)&&x>8&&x<W-9&&y>8&&y<H-9){
+   int k=u+v*W;
+   col=col*.52f+(color[i-k]+color[i+k])*.154f+(color[i-2*k]+color[i+2*k])*.086f;
+  }
+ }
  float r=sq(x/float(W)-.5f)+.78f*sq(y/float(H)-.5f);
  float v=1.045f-.69f*r-.51f*r*r;
  col=col*v+V(3,4,8);
  output[i*3]=tone(col.x);output[i*3+1]=tone(col.y);output[i*3+2]=tone(col.z);
 }
 void draw(Shot sh,int width){
- W=width;H=W*9/16;S=W<700?640:1536;
+ W=width;H=W*9/16;S=W<700?416:1408;
  eye=sh.eye;view=basis(unit(eye-sh.aim))*rz(sh.roll);
  focus=len(eye-orb);focal=.5f*H/tanf(sh.fov*PI/360);
  lamp=basis(sun);ss=S/max(34.f,focus*2.25f);
