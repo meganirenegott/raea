@@ -40,3 +40,27 @@ The optional guide reads the regular and bold static IBM Plex Sans and bold Play
 ## Restart safely
 
 Rerun the native command after interruption. Completed chunks are reused by media checksum. A source change does not invalidate them automatically. Force affected chunks with REDO=1 JOBS=4 python run.py native 6 7 or set REDO=1 for the full film. Invalidate all later sections after any angular history or timing change. The original 30 chunks are indexed 0 through 29. Each contains 120 frames except the last 101. Allow at least 3 GB of free disk space. A different CPU, compiler, math library or codec version can change individual pixels and output hashes. The archived movie is the reference for comparison.
+
+## Verify or recover a release
+
+The master is the first-generation native render. Use the unsuffixed MP4 for upload. Preview is a smaller 540p copy. The optional single-file Screening copy in Drive fits below the transfer limit and is for viewing. To regenerate that copy and repeat the playback and kit checks from the production directory, run the following after the regular build.
+
+```bash
+bash drive.sh
+bash playback.sh
+python check_kit.py
+```
+
+The extra playback check uses FFplay with virtual audio and display devices. The optional kit check uses Pillow 13.0.0 and PyMuPDF 1.26.6. The kit includes 11 film stills, the separate thumbnail and a four-page illustrated PDF. manifest.json records the parameters and checksums for the three main encodes. Use Quality.md to interpret it. The private source archive includes individual verification logs in evidence/.
+
+The Drive transfer limit required splitting two large files for transport. For a local recovery, place restore.py, the matching .parts.json index and all matching .mp4.partNN files together in a fresh directory. From that directory, run the command below. It checks the size and SHA-256 of each part and the joined MP4 and refuses to overwrite the destination. The release has three parts and the master has five. The single-file downloads in ChatGPT need no assembly.
+
+```bash
+python3 restore.py
+```
+
+To make fresh transport parts after rebuilding the film, run the following in the production directory.
+
+```bash
+python archive.py out/The-World-Beyond-the-Table-ChatGPT.mp4 out/The-World-Beyond-the-Table-ChatGPT-Master.mp4
+```

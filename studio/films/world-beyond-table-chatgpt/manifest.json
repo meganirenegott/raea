@@ -1,0 +1,1301 @@
+{
+  "frames": 3581,
+  "shots": 32,
+  "cues": 44,
+  "start_utc": "2026-12-25T23:28:45.898679+00:00",
+  "end_utc": "2026-12-25T23:42:57.090153+00:00",
+  "render_span_seconds": 851.19,
+  "selected_chunk_seconds": 4715.58,
+  "all_centers_inside_with_radius": true,
+  "minimum_visible_ball_pixels": 3871,
+  "peak_triangles": 159951,
+  "weakest_disc_ratios": [
+    [
+      1805,
+      0.7803
+    ],
+    [
+      1806,
+      0.8295
+    ],
+    [
+      1357,
+      0.8415
+    ],
+    [
+      1358,
+      0.8503
+    ],
+    [
+      1356,
+      0.8613
+    ],
+    [
+      1438,
+      0.871
+    ],
+    [
+      1359,
+      0.8749
+    ],
+    [
+      1807,
+      0.8766
+    ]
+  ],
+  "captions": 29,
+  "release": [
+    {
+      "file": "The-World-Beyond-the-Table-ChatGPT.mp4",
+      "scope": "delivery",
+      "checks": {
+        "mp4": true,
+        "faststart": true,
+        "duration": true,
+        "one_picture_one_sound": true,
+        "stream_durations": true,
+        "starts_at_zero": true,
+        "landscape_16_9": true,
+        "minimum_1080p": true,
+        "h264_420": true,
+        "progressive": true,
+        "rec709": true,
+        "24fps": true,
+        "ffprobe_frame_count": true,
+        "48k_stereo_aac_lc": true,
+        "all_presentation_times": true,
+        "full_video_decode": true,
+        "full_audio_decode": true,
+        "all_audio_windows": true,
+        "sync_half_frame": true,
+        "score_similarity": true
+      },
+      "warnings": [],
+      "reference_sha256": "d2ac86f2d50dc02d6c88b08c4fc22c2c85b5354f01ef97d7afcefa2f0bbe1af1",
+      "sha256": "3e046435fb0de0e4709dfb4a489642ccf557dd82bdd7a4647cb5ff75a479ff12",
+      "bytes": 236301498,
+      "duration_s": 149.213,
+      "source_s": 149.2135,
+      "mp4_boxes": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "High",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "field_order": "progressive",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "time_base": "1/12288",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "start_time": "0.000000",
+          "duration": "149.208333",
+          "nb_frames": "3581",
+          "bit_rate": "12357891"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate": "48000",
+          "start_time": "0.000000",
+          "duration": "149.213000",
+          "nb_frames": "6996",
+          "bit_rate": "306268"
+        }
+      ],
+      "picture": {
+        "decoded_frames": 3581,
+        "review_size": [
+          240,
+          135
+        ],
+        "identical_pairs": 0,
+        "min_vermilion_component_px": 35,
+        "review_ranges": {
+          "blank_or_near_uniform": [],
+          "identical_at_review_size_4plus": [],
+          "low_motion_12plus": [],
+          "vermilion_component_under_6px": []
+        },
+        "largest_changes": [
+          2900,
+          1438,
+          1477,
+          1281,
+          404,
+          1122,
+          1805,
+          484,
+          1556,
+          884,
+          2975,
+          164,
+          2110,
+          1043,
+          3059,
+          540,
+          3378,
+          3139,
+          2268,
+          363,
+          811,
+          2426,
+          330,
+          3218
+        ],
+        "columns": [
+          "mean_Y",
+          "sd_Y",
+          "mean_abs_RGB_change",
+          "red_px",
+          "largest_red_px",
+          "largest_red_center_x",
+          "largest_red_center_y"
+        ]
+      },
+      "decoded_audio_s": 149.22666666666666,
+      "max_abs_lag_ms": 0.0,
+      "min_correlation": 0.999842,
+      "max_abs_gain_dB": 0.019,
+      "technical_pass": true,
+      "joins": [
+        [
+          120,
+          2.2392,
+          false
+        ],
+        [
+          240,
+          1.5567,
+          false
+        ],
+        [
+          360,
+          15.2973,
+          false
+        ],
+        [
+          480,
+          6.1074,
+          false
+        ],
+        [
+          600,
+          2.7903,
+          false
+        ],
+        [
+          720,
+          1.9298,
+          false
+        ],
+        [
+          840,
+          5.076,
+          false
+        ],
+        [
+          960,
+          16.9585,
+          false
+        ],
+        [
+          1080,
+          8.6113,
+          false
+        ],
+        [
+          1200,
+          11.8948,
+          false
+        ],
+        [
+          1320,
+          5.9401,
+          false
+        ],
+        [
+          1440,
+          1.1375,
+          false
+        ],
+        [
+          1560,
+          1.9396,
+          false
+        ],
+        [
+          1680,
+          9.6481,
+          false
+        ],
+        [
+          1800,
+          0.9285,
+          false
+        ],
+        [
+          1920,
+          6.146,
+          false
+        ],
+        [
+          2040,
+          9.5788,
+          false
+        ],
+        [
+          2160,
+          8.847,
+          false
+        ],
+        [
+          2280,
+          12.694,
+          false
+        ],
+        [
+          2400,
+          4.9633,
+          false
+        ],
+        [
+          2520,
+          2.0023,
+          false
+        ],
+        [
+          2640,
+          8.3242,
+          false
+        ],
+        [
+          2760,
+          1.4154,
+          false
+        ],
+        [
+          2880,
+          11.9491,
+          false
+        ],
+        [
+          3000,
+          21.5708,
+          false
+        ],
+        [
+          3120,
+          14.1273,
+          false
+        ],
+        [
+          3240,
+          4.5892,
+          false
+        ],
+        [
+          3360,
+          1.5035,
+          false
+        ],
+        [
+          3480,
+          0.5029,
+          false
+        ]
+      ],
+      "biggest_non_cut_changes": [
+        [
+          2103,
+          33.1634
+        ],
+        [
+          2102,
+          33.0246
+        ],
+        [
+          2101,
+          32.5481
+        ],
+        [
+          2104,
+          32.4693
+        ],
+        [
+          2105,
+          31.9137
+        ],
+        [
+          2100,
+          31.7959
+        ],
+        [
+          2106,
+          31.4279
+        ],
+        [
+          2107,
+          30.9412
+        ],
+        [
+          2108,
+          30.548
+        ],
+        [
+          2099,
+          30.4013
+        ]
+      ]
+    },
+    {
+      "file": "The-World-Beyond-the-Table-ChatGPT-Master.mp4",
+      "scope": "delivery",
+      "checks": {
+        "mp4": true,
+        "faststart": true,
+        "duration": true,
+        "one_picture_one_sound": true,
+        "stream_durations": true,
+        "starts_at_zero": true,
+        "landscape_16_9": true,
+        "minimum_1080p": true,
+        "h264_420": true,
+        "progressive": true,
+        "rec709": true,
+        "24fps": true,
+        "ffprobe_frame_count": true,
+        "48k_stereo_aac_lc": true,
+        "all_presentation_times": true,
+        "full_video_decode": true,
+        "full_audio_decode": true,
+        "all_audio_windows": true,
+        "sync_half_frame": true,
+        "score_similarity": true
+      },
+      "warnings": [],
+      "reference_sha256": "d2ac86f2d50dc02d6c88b08c4fc22c2c85b5354f01ef97d7afcefa2f0bbe1af1",
+      "sha256": "7643ceaddcd4eeeec2acc7dac20dcfddbca192f095f5888061be3f5c8a163b96",
+      "bytes": 424401483,
+      "duration_s": 149.213,
+      "source_s": 149.2135,
+      "mp4_boxes": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "High",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "field_order": "progressive",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "time_base": "1/12288",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "start_time": "0.000000",
+          "duration": "149.208333",
+          "nb_frames": "3581",
+          "bit_rate": "22443346"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate": "48000",
+          "start_time": "0.000000",
+          "duration": "149.213000",
+          "nb_frames": "6996",
+          "bit_rate": "306267"
+        }
+      ],
+      "picture": {
+        "decoded_frames": 3581,
+        "review_size": [
+          240,
+          135
+        ],
+        "identical_pairs": 1,
+        "min_vermilion_component_px": 35,
+        "review_ranges": {
+          "blank_or_near_uniform": [],
+          "identical_at_review_size_4plus": [],
+          "low_motion_12plus": [],
+          "vermilion_component_under_6px": []
+        },
+        "largest_changes": [
+          2900,
+          1438,
+          1477,
+          1281,
+          404,
+          1122,
+          1805,
+          484,
+          1556,
+          884,
+          2975,
+          164,
+          2110,
+          1043,
+          3059,
+          540,
+          3378,
+          3139,
+          2268,
+          363,
+          811,
+          2426,
+          330,
+          3218
+        ],
+        "columns": [
+          "mean_Y",
+          "sd_Y",
+          "mean_abs_RGB_change",
+          "red_px",
+          "largest_red_px",
+          "largest_red_center_x",
+          "largest_red_center_y"
+        ]
+      },
+      "decoded_audio_s": 149.22666666666666,
+      "max_abs_lag_ms": 0.0,
+      "min_correlation": 0.999842,
+      "max_abs_gain_dB": 0.019,
+      "technical_pass": true,
+      "joins": [
+        [
+          120,
+          2.1987,
+          false
+        ],
+        [
+          240,
+          1.5274,
+          false
+        ],
+        [
+          360,
+          15.2855,
+          false
+        ],
+        [
+          480,
+          6.0953,
+          false
+        ],
+        [
+          600,
+          2.7765,
+          false
+        ],
+        [
+          720,
+          1.8835,
+          false
+        ],
+        [
+          840,
+          5.0407,
+          false
+        ],
+        [
+          960,
+          16.9751,
+          false
+        ],
+        [
+          1080,
+          8.6047,
+          false
+        ],
+        [
+          1200,
+          11.8795,
+          false
+        ],
+        [
+          1320,
+          5.9107,
+          false
+        ],
+        [
+          1440,
+          1.302,
+          false
+        ],
+        [
+          1560,
+          1.8949,
+          false
+        ],
+        [
+          1680,
+          9.648,
+          false
+        ],
+        [
+          1800,
+          0.8947,
+          false
+        ],
+        [
+          1920,
+          6.1265,
+          false
+        ],
+        [
+          2040,
+          9.5538,
+          false
+        ],
+        [
+          2160,
+          8.8299,
+          false
+        ],
+        [
+          2280,
+          12.6696,
+          false
+        ],
+        [
+          2400,
+          4.9462,
+          false
+        ],
+        [
+          2520,
+          1.9691,
+          false
+        ],
+        [
+          2640,
+          8.3067,
+          false
+        ],
+        [
+          2760,
+          1.4321,
+          false
+        ],
+        [
+          2880,
+          11.9483,
+          false
+        ],
+        [
+          3000,
+          21.5836,
+          false
+        ],
+        [
+          3120,
+          14.1198,
+          false
+        ],
+        [
+          3240,
+          4.5581,
+          false
+        ],
+        [
+          3360,
+          1.456,
+          false
+        ],
+        [
+          3480,
+          0.6356,
+          false
+        ]
+      ],
+      "biggest_non_cut_changes": [
+        [
+          2103,
+          33.1534
+        ],
+        [
+          2102,
+          33.0188
+        ],
+        [
+          2101,
+          32.5314
+        ],
+        [
+          2104,
+          32.4715
+        ],
+        [
+          2105,
+          31.9129
+        ],
+        [
+          2100,
+          31.7904
+        ],
+        [
+          2106,
+          31.4169
+        ],
+        [
+          2107,
+          30.9317
+        ],
+        [
+          2108,
+          30.5477
+        ],
+        [
+          2099,
+          30.4111
+        ]
+      ]
+    },
+    {
+      "file": "The-World-Beyond-the-Table-ChatGPT-Preview.mp4",
+      "scope": "preview",
+      "checks": {
+        "mp4": true,
+        "faststart": true,
+        "duration": true,
+        "one_picture_one_sound": true,
+        "stream_durations": true,
+        "starts_at_zero": true,
+        "landscape_16_9": true,
+        "h264_420": true,
+        "progressive": true,
+        "rec709": true,
+        "24fps": true,
+        "ffprobe_frame_count": true,
+        "48k_stereo_aac_lc": true,
+        "all_presentation_times": true,
+        "full_video_decode": true,
+        "full_audio_decode": true,
+        "all_audio_windows": true,
+        "sync_half_frame": true,
+        "score_similarity": true
+      },
+      "warnings": [],
+      "reference_sha256": "d2ac86f2d50dc02d6c88b08c4fc22c2c85b5354f01ef97d7afcefa2f0bbe1af1",
+      "sha256": "8e3c6cf5d523d012197f12a82b035908ca0270087027c97c439236f025c6d921",
+      "bytes": 33561883,
+      "duration_s": 149.213,
+      "source_s": 149.2135,
+      "mp4_boxes": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "profile": "High",
+          "width": 960,
+          "height": 540,
+          "pix_fmt": "yuv420p",
+          "field_order": "progressive",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "time_base": "1/12288",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709",
+          "color_range": "tv",
+          "start_time": "0.000000",
+          "duration": "149.208333",
+          "nb_frames": "3581",
+          "bit_rate": "1487577"
+        },
+        {
+          "codec_name": "aac",
+          "profile": "LC",
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0",
+          "time_base": "1/48000",
+          "channels": 2,
+          "channel_layout": "stereo",
+          "sample_rate": "48000",
+          "start_time": "0.000000",
+          "duration": "149.213000",
+          "nb_frames": "6996",
+          "bit_rate": "306268"
+        }
+      ],
+      "picture": {
+        "decoded_frames": 3581,
+        "review_size": [
+          240,
+          135
+        ],
+        "identical_pairs": 0,
+        "min_vermilion_component_px": 35,
+        "review_ranges": {
+          "blank_or_near_uniform": [],
+          "identical_at_review_size_4plus": [],
+          "low_motion_12plus": [],
+          "vermilion_component_under_6px": []
+        },
+        "largest_changes": [
+          2900,
+          1438,
+          1477,
+          1281,
+          404,
+          1122,
+          1805,
+          484,
+          1556,
+          884,
+          2975,
+          164,
+          2110,
+          1043,
+          3059,
+          540,
+          3378,
+          3139,
+          2268,
+          363,
+          811,
+          2426,
+          330,
+          3218
+        ],
+        "columns": [
+          "mean_Y",
+          "sd_Y",
+          "mean_abs_RGB_change",
+          "red_px",
+          "largest_red_px",
+          "largest_red_center_x",
+          "largest_red_center_y"
+        ]
+      },
+      "decoded_audio_s": 149.22666666666666,
+      "max_abs_lag_ms": 0.0,
+      "min_correlation": 0.999842,
+      "max_abs_gain_dB": 0.019,
+      "technical_pass": true,
+      "joins": [
+        [
+          120,
+          2.1747,
+          false
+        ],
+        [
+          240,
+          1.5341,
+          false
+        ],
+        [
+          360,
+          15.4442,
+          false
+        ],
+        [
+          480,
+          6.2446,
+          false
+        ],
+        [
+          600,
+          2.872,
+          false
+        ],
+        [
+          720,
+          1.9445,
+          false
+        ],
+        [
+          840,
+          5.1404,
+          false
+        ],
+        [
+          960,
+          16.9458,
+          false
+        ],
+        [
+          1080,
+          8.6916,
+          false
+        ],
+        [
+          1200,
+          11.8975,
+          false
+        ],
+        [
+          1320,
+          6.0399,
+          false
+        ],
+        [
+          1440,
+          1.077,
+          false
+        ],
+        [
+          1560,
+          1.8961,
+          false
+        ],
+        [
+          1680,
+          9.7408,
+          false
+        ],
+        [
+          1800,
+          0.6581,
+          false
+        ],
+        [
+          1920,
+          6.2817,
+          false
+        ],
+        [
+          2040,
+          9.5054,
+          false
+        ],
+        [
+          2160,
+          8.7674,
+          false
+        ],
+        [
+          2280,
+          12.7789,
+          false
+        ],
+        [
+          2400,
+          4.9573,
+          false
+        ],
+        [
+          2520,
+          1.8045,
+          false
+        ],
+        [
+          2640,
+          8.2971,
+          false
+        ],
+        [
+          2760,
+          1.154,
+          false
+        ],
+        [
+          2880,
+          11.9705,
+          false
+        ],
+        [
+          3000,
+          21.5337,
+          false
+        ],
+        [
+          3120,
+          14.2073,
+          false
+        ],
+        [
+          3240,
+          4.6099,
+          false
+        ],
+        [
+          3360,
+          1.3705,
+          false
+        ],
+        [
+          3480,
+          0.3679,
+          false
+        ]
+      ],
+      "biggest_non_cut_changes": [
+        [
+          2103,
+          33.262
+        ],
+        [
+          2102,
+          33.1012
+        ],
+        [
+          2101,
+          32.6174
+        ],
+        [
+          2104,
+          32.5008
+        ],
+        [
+          2105,
+          32.0062
+        ],
+        [
+          2100,
+          31.9379
+        ],
+        [
+          2106,
+          31.4931
+        ],
+        [
+          2107,
+          30.9636
+        ],
+        [
+          2108,
+          30.6177
+        ],
+        [
+          2099,
+          30.5163
+        ]
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "first": 0,
+      "last": 119,
+      "frames": 120,
+      "elapsed_s": 135.049,
+      "started": 1798241325.8986795,
+      "executable": "ef6e40dcd6d64ed314a3e1020b3eb373ceef94e68c5d91e810ee0099cd96d90e",
+      "sha256": "c3a01ec5dda59f7ed9920e529343900db2c049048810dead50d7eb1a93f5348b",
+      "file": "0000-0120.mp4"
+    },
+    {
+      "first": 120,
+      "last": 239,
+      "frames": 120,
+      "elapsed_s": 131.871,
+      "started": 1798241325.8997328,
+      "executable": "ef6e40dcd6d64ed314a3e1020b3eb373ceef94e68c5d91e810ee0099cd96d90e",
+      "sha256": "1f827fc64942d6e68f9ab79464ed0afec98d85da665902f0f5260bc515e4cd3e",
+      "file": "0120-0240.mp4"
+    },
+    {
+      "first": 240,
+      "last": 359,
+      "frames": 120,
+      "elapsed_s": 139.184,
+      "started": 1798241325.9030912,
+      "executable": "ef6e40dcd6d64ed314a3e1020b3eb373ceef94e68c5d91e810ee0099cd96d90e",
+      "sha256": "c4272b37b8a0f9970b72bf6e4c9feb68030ec06c286de25e905f62bae4987a99",
+      "file": "0240-0360.mp4"
+    },
+    {
+      "first": 360,
+      "last": 479,
+      "frames": 120,
+      "elapsed_s": 147.231,
+      "started": 1798241539.8465767,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "23430d2e9b39b2e1e07be3b585857a93262422f61fe1a23aae49521df9a073bb",
+      "file": "0360-0480.mp4"
+    },
+    {
+      "first": 480,
+      "last": 599,
+      "frames": 120,
+      "elapsed_s": 151.707,
+      "started": 1798241325.9051845,
+      "executable": "ef6e40dcd6d64ed314a3e1020b3eb373ceef94e68c5d91e810ee0099cd96d90e",
+      "sha256": "f2fe17526d7d954883d339046a4d3a53da1b1bdfea97eee298b5125a5d3302ab",
+      "file": "0480-0600.mp4"
+    },
+    {
+      "first": 600,
+      "last": 719,
+      "frames": 120,
+      "elapsed_s": 150.452,
+      "started": 1798241325.9081192,
+      "executable": "ef6e40dcd6d64ed314a3e1020b3eb373ceef94e68c5d91e810ee0099cd96d90e",
+      "sha256": "436a8f1fdae51537344740ca3c01ae415eb97b38fb022012e7478599ee9ef2fb",
+      "file": "0600-0720.mp4"
+    },
+    {
+      "first": 720,
+      "last": 839,
+      "frames": 120,
+      "elapsed_s": 151.679,
+      "started": 1798241539.846535,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "5cdcd4bfb8e9cfb4c68711e7a6a1af379e14d3f26b34ae2bc64d0b20c7c638dd",
+      "file": "0720-0840.mp4"
+    },
+    {
+      "first": 840,
+      "last": 959,
+      "frames": 120,
+      "elapsed_s": 178.51,
+      "started": 1798241651.8585715,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "78ff03896aa3f7f485c44193c14931623eaafcbb5210da53e6643736a500a6e1",
+      "file": "0840-0960.mp4"
+    },
+    {
+      "first": 960,
+      "last": 1079,
+      "frames": 120,
+      "elapsed_s": 194.105,
+      "started": 1798241651.8617134,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "81bef76489c2beae0dfcd22cb5f44cc8ded9e6b62e9c6d5a9013e433e41fbaa9",
+      "file": "0960-1080.mp4"
+    },
+    {
+      "first": 1080,
+      "last": 1199,
+      "frames": 120,
+      "elapsed_s": 211.288,
+      "started": 1798241651.8782933,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "34cb5c0bc626ae83760fa8e6339da265433c7c4a94a31bb56c0caf165edb3b26",
+      "file": "1080-1200.mp4"
+    },
+    {
+      "first": 1200,
+      "last": 1319,
+      "frames": 120,
+      "elapsed_s": 194.152,
+      "started": 1798241651.8907342,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "5dce1372af5e25f3711f147958ff091d2475e8c06f1233be0718acee7fbaee7c",
+      "file": "1200-1320.mp4"
+    },
+    {
+      "first": 1320,
+      "last": 1439,
+      "frames": 120,
+      "elapsed_s": 185.449,
+      "started": 1798241830.3958483,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "e2dfac9f8da4f1c8fe357409ef6d7cc38ce41a970181120eefaf5c9f657dd36f",
+      "file": "1320-1440.mp4"
+    },
+    {
+      "first": 1440,
+      "last": 1559,
+      "frames": 120,
+      "elapsed_s": 144.346,
+      "started": 1798241539.8473039,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "219416210863fd25064e63a89046662b949ed89e037307c663f55207285cad50",
+      "file": "1440-1560.mp4"
+    },
+    {
+      "first": 1560,
+      "last": 1679,
+      "frames": 120,
+      "elapsed_s": 169.488,
+      "started": 1798241684.2133112,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "102ad56d4aa65df705294edb29e91de6a178a09aea9105ea4786bad355fed672",
+      "file": "1560-1680.mp4"
+    },
+    {
+      "first": 1680,
+      "last": 1799,
+      "frames": 120,
+      "elapsed_s": 184.516,
+      "started": 1798241687.162621,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "504415bab104389232b7fe9de98d151f6b5d9c58a105d77f43fb7e8d0307977f",
+      "file": "1680-1800.mp4"
+    },
+    {
+      "first": 1800,
+      "last": 1919,
+      "frames": 120,
+      "elapsed_s": 151.289,
+      "started": 1798241691.5449388,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "069ad44cccbbd0785a72d4ddfd9ddd09b11b0885c805e9685d38aee41f4b4a6f",
+      "file": "1800-1920.mp4"
+    },
+    {
+      "first": 1920,
+      "last": 2039,
+      "frames": 120,
+      "elapsed_s": 161.388,
+      "started": 1798241842.844405,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "01e1a27b5afa1f539b5d6b5d790f70cf6f442bec46b5e23073fc04be79435e18",
+      "file": "1920-2040.mp4"
+    },
+    {
+      "first": 2040,
+      "last": 2159,
+      "frames": 120,
+      "elapsed_s": 184.342,
+      "started": 1798241651.8545198,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "2e61b982e14776daa1ba4e2e2c87da46109688fd1825515eb8c4a881ddd946ea",
+      "file": "2040-2160.mp4"
+    },
+    {
+      "first": 2160,
+      "last": 2279,
+      "frames": 120,
+      "elapsed_s": 170.119,
+      "started": 1798241853.7580845,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "99ce9fc1056060683cad64758af08cbd71656a4d3fc3c98e6fb6e0afdc8bd2b9",
+      "file": "2160-2280.mp4"
+    },
+    {
+      "first": 2280,
+      "last": 2399,
+      "frames": 120,
+      "elapsed_s": 163.397,
+      "started": 1798241871.7749681,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "ddb37f2052f47d3227bf9b6a350570ca57c76ca313b7820e2ab4deb29a8e0b54",
+      "file": "2280-2400.mp4"
+    },
+    {
+      "first": 2400,
+      "last": 2519,
+      "frames": 120,
+      "elapsed_s": 137.045,
+      "started": 1798242004.2462754,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "9d6fa447643258391b12379dc8a7c33bce7c7d9d4a78ffccf837a0a6f1281d14",
+      "file": "2400-2520.mp4"
+    },
+    {
+      "first": 2520,
+      "last": 2639,
+      "frames": 120,
+      "elapsed_s": 147.652,
+      "started": 1798242023.8996904,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "4fe2272ea1ad8826d18a6b990cc900d08d015fb3a94243aef780e8676e750747",
+      "file": "2520-2640.mp4"
+    },
+    {
+      "first": 2640,
+      "last": 2759,
+      "frames": 120,
+      "elapsed_s": 141.899,
+      "started": 1798242035.1911526,
+      "executable": "fe4299aaa7014823509cc4bf9462e9404fc008cab163742053bfc7bf7bc2c9d7",
+      "sha256": "09351a910af570b69ab6d1d3b83aeb43ffc5a168616023a6fb73a93a183fd63d",
+      "file": "2640-2760.mp4"
+    },
+    {
+      "first": 2760,
+      "last": 2879,
+      "frames": 120,
+      "elapsed_s": 127.798,
+      "started": 1798241836.2944531,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "1a860d9d1fb9d91cd1b2d03bdb09f89ebeead980949029e6b806a26bf2b7fcbc",
+      "file": "2760-2880.mp4"
+    },
+    {
+      "first": 2880,
+      "last": 2999,
+      "frames": 120,
+      "elapsed_s": 128.319,
+      "started": 1798241845.983056,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "97a911f21027c006c2ab73daae76b6fdd3cb628d13b06a37bd72e730287b4d75",
+      "file": "2880-3000.mp4"
+    },
+    {
+      "first": 3000,
+      "last": 3119,
+      "frames": 120,
+      "elapsed_s": 145.762,
+      "started": 1798241846.0669367,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "c62a442ffe2213e52c280c44e233544b7da28851cea40cc393dcef02d3e5c10b",
+      "file": "3000-3120.mp4"
+    },
+    {
+      "first": 3120,
+      "last": 3239,
+      "frames": 120,
+      "elapsed_s": 163.26,
+      "started": 1798241863.2319698,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "09ce46f0cd513d6572903a8962a9e984e0234479f2c543db8f0dec255b989d1b",
+      "file": "3120-3240.mp4"
+    },
+    {
+      "first": 3240,
+      "last": 3359,
+      "frames": 120,
+      "elapsed_s": 168.37,
+      "started": 1798241964.1125402,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "b88fc4933f1fa91bcbc27a7524c4bcede25f949cd1fe724318965e0483c94872",
+      "file": "3240-3360.mp4"
+    },
+    {
+      "first": 3360,
+      "last": 3479,
+      "frames": 120,
+      "elapsed_s": 141.818,
+      "started": 1798241974.3855515,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "4b84a6094f2a10ad786958f748a2623cefd9430bf30e130015ad952ae4343ab2",
+      "file": "3360-3480.mp4"
+    },
+    {
+      "first": 3480,
+      "last": 3580,
+      "frames": 101,
+      "elapsed_s": 114.092,
+      "started": 1798241991.879855,
+      "executable": "4e09f70706fc8c615e4c39a1a6047d7282ff65e0e1fb15e2cd0e6ab166834ede",
+      "sha256": "5705158ee09f26a4dc6bada37f4360d813205bb0a0b25390cf82f07b1d0b505c",
+      "file": "3480-3581.mp4"
+    }
+  ]
+}
