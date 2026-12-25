@@ -1,0 +1,13 @@
+interface:
+  display_name: Music Video Studio
+  short_description: Build and review beat-timed animation and lyric videos
+  default_prompt: Use $music-video to plan and render a review cut from my track.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
