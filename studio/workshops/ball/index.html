@@ -1,0 +1,182 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The World Beyond the Table · Motion study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f1e5;color:#183f3e;font:15px system-ui}main{max-width:1160px;margin:auto;padding:24px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}small{font:bold 11px monospace;letter-spacing:2px;text-transform:uppercase}h1{font:normal clamp(26px,4vw,44px) Georgia;margin:6px 0 0;letter-spacing:-1px}section{display:grid;grid-template-columns:3.4fr 1fr;gap:18px}canvas{width:100%;display:block;border-radius:12px}aside{background:#e3e8db;border-radius:12px;padding:20px}h2{font:24px Georgia;margin:0 0 16px}input{accent-color:#b84128}input[type=range]{width:100%;margin:8px 0 13px;cursor:pointer}output{float:right;font:14px monospace}button,select,.file{cursor:pointer;color:inherit;background:#fffaf0;border:1px solid #bdc8b6;border-radius:24px;padding:9px 14px;font:600 14px system-ui}button:hover,.file:hover{background:#e6d7b8}#play{background:#184e49;color:white;min-width:82px}#time{margin-left:auto;font:14px monospace}aside label{display:block;font-size:14px;margin:8px 0}hr{border:0;border-top:1px solid #b6c4b7;margin:14px 0}#marks{position:relative;height:15px;margin:5px 8px 0}#marks button{position:absolute;padding:0;transform:translateX(-50%);width:9px;height:13px;background:#bd492b;border:0;border-radius:3px}#seek{margin-top:2px}#note{font-size:13px;overflow-wrap:anywhere}#cue{font:20px Georgia}footer{margin-top:18px}#track{max-width:100%;font-size:12px}button:focus-visible,input:focus-visible{outline:3px solid #b84128}@media(max-width:820px){section{grid-template-columns:1fr}main{padding:12px}#time{margin-left:0}}
+</style>
+<main><header><div><small>Motion workshop &nbsp; / &nbsp; Study 01</small><h1>The World Beyond the Table</h1></div><small>12 seconds · 24 fps</small></header>
+<section><div><canvas width=1280 height=720 aria-label="A tuxedo cat bats a striped ball off a table and out into the hills"></canvas>
+<div id=marks></div><input id=seek type=range min=0 max=287 value=0 aria-label="Frame">
+<nav><button id=play>Play</button><button id=prev aria-label="Previous frame">−1f</button><button id=next aria-label="Next frame">+1f</button><select id=rate aria-label="Playback speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1" selected>1× speed</option></select><span id=time></span></nav>
+<hr><div class=row><span id=cue></span></div><p id=note>Silent study · Red marks jump to floor contacts. Space plays or pauses. Arrow keys step through frames.</p>
+</div><aside><h2>Ball mechanics</h2><div id=controls></div><hr>
+<label><input type=checkbox id=path> Motion path</label><label><input type=checkbox id=ghost> Onion skin</label><label><input type=checkbox id=follow checked> Follow camera</label><label><input type=checkbox id=loop checked> Loop study</label>
+<button id=reset>Reset physics</button></aside></section>
+<footer><small>Audition a soundtrack</small><p class=row><input type=file accept="audio/*" id=track aria-label="Choose local audio"><label>Start at <input id=offset type=number min=0 value=0 step=.001 style="width:72px"> sec</label><button id=align>Align landing to accent</button></p><span id=status>Choose a local audio file to try a 12-second section. It stays on your device.</span></footer></main>
+<script id="physics">
+function sim(g=940,b=.72,v=188,squash=.28,launch=2.25){
+ const edge=launch+234/v,fall=Math.sqrt(472/g),hits=[edge+fall],speeds=[g*fall]
+ while(speeds.at(-1)*b>65){
+  speeds.push(speeds.at(-1)*b)
+  hits.push(hits.at(-1)+2*speeds.at(-1)/g)
+ }
+ function at(t){
+  let roll=Math.max(0,t-hits.at(-1)),drag=17,d=Math.min(roll,v/drag)
+  let x=378+v*Math.max(0,t-launch)-v*roll+v*d-drag*d*d/2
+  let y=204,vy=0,i=hits.filter(h=>h<=t).length-1
+  if(t>edge&&i<0){vy=g*(t-edge);y+=vy*(t-edge)/2}
+  if(i>=0){let u=t-hits[i];y=440
+   if(i<hits.length-1){vy=g*u-speeds[i+1];y+=u*(g*u/2-speeds[i+1])}}
+  let stretch=Math.min(.13,Math.abs(vy)/5400),sy=1+stretch
+  if(i>=0){let u=Math.max(0,t-hits[i]-.025)/.105
+   if(u<1)sy=1-squash*(speeds[i]/speeds[0])*(1-u)**2+stretch*u}
+  return {x,y:Math.min(y,440)-24*(sy-1),sy,sx:1/sy,a:(x-378)/24}
+ }
+ return {at,hits,edge,launch}
+}
+</script>
+<script>
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),c=canvas.getContext('2d')
+const ink='#263a3d',paper='#fff0c9',gold='#e9ab47',pine='#325855',rust='#a74f30',brown='#643e30'
+function oval(x,y,w,h,col,a=0){c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,a,0,7);c.fill()}
+function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function shape(d,col,w=0){let p=new Path2D(d);if(w){c.lineWidth=w;c.strokeStyle=col;c.stroke(p)}else{c.fillStyle=col;c.fill(p)}}
+function local(x,y,a,fn){c.save();c.translate(x,y);c.rotate(a);fn();c.restore()}
+let seed=8643
+function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
+const texture=document.createElement('canvas');texture.width=texture.height=360
+let tc=texture.getContext('2d')
+for(let i=0;i<54000;i++){tc.fillStyle=rand()>.5?'#fffdeb24':'#442e2919';tc.fillRect(rand()*360,rand()*360,rand()*2.7,1.4)}
+let grain=c.createPattern(texture,'repeat')
+function bloom(x,y,h,k){
+ shape('M'+x+' '+y+' q-5 -22 4 -'+h,pine,2)
+ oval(x-4,y-h*.5,11,4,pine,.6);oval(x+9,y-h*.65,9,4,pine,-.6)
+ for(let j=0;j<5;j++)local(x+4,y-h,j*1.257,()=>oval(0,-6,4,6,k))
+ oval(x+4,y-h,4,4,brown)
+}
+function world(t,cam){
+ seed=724
+ rect(0,0,3600,540,'#9ac9ca')
+ local(-cam*.18,0,0,()=>{
+ oval(696,103,61,61,'#ffe5a0')
+ for(let i=0;i<11;i++){let x=rand()*1450,y=30+rand()*170;oval(x,y,82,11,'#fff3d4');oval(x-17,y-10,36,21,'#fff3d4')}
+ for(let i=0;i<19;i++){let x=168*i;oval(x,368,246,110+rand()*80,i%2?'#79a098':'#81ada4')}
+ })
+ local(-cam*.45,0,0,()=>{
+ seed=301;for(let i=0;i<19;i++){let x=190*i;oval(x,415,249,99+rand()*73,i%2?'#7f9d5a':'#a2ae5e')
+ for(let j=0;j<8;j++)oval(x+j*16,342,13,27+rand()*53,'#4c7860')}
+ })
+ rect(0,362,3600,178,'#c8bd65')
+ local(-cam,0,0,()=>{
+ for(let i=0;i<94;i++){let x=1140+rand()*1940;bloom(x,390+rand()*50,24+rand()*67,i%2?paper:gold)}
+ rect(1010,426,2400,76,'#ecc27a')
+ for(let i=0;i<230;i++)oval(1100+rand()*2000,440+rand()*60,rand()*8,2,'#c4915277')
+ for(let i=0;i<54;i++)bloom(1135+i*36,546,27+rand()*40,i%3?paper:gold)
+ rect(-50,0,1120,465,'#e7b864')
+ for(let x=0;x<1050;x+=44)for(let y=0;y<407;y+=54){
+ oval(x,y,4,8,'#c58746',0);oval(x-6,y+9,6,3,'#cd8b46',.7);oval(x+6,y+9,6,3,'#cd8b46',-.7)}
+ rect(0,365,1080,60,'#49746a');rect(0,358,1050,10,pine)
+ rect(0,410,1100,130,'#bb7543')
+ for(let i=0;i<5;i++){rect(0,412+i*30,1100,3,'#884c32');rect(0,415+i*30,1100,2,'#e59b56');for(let j=0;j<27;j++)oval(rand()*1090,419+i*30+rand()*21,rand()*36,1,'#8b492f66')}
+ rect(1042,0,58,415,pine);rect(1052,0,19,416,'#699789');rect(1089,0,15,416,paper)
+ shape('M1104 0 L1200 0 L1200 389 L1104 416Z','#396258')
+ shape('M1118 0 L1188 0 L1188 180 L1118 188Z','#5c8c7d')
+ oval(1181,225,10,13,gold)
+ shape('M1100 410L1480 540H527L1100 410','#ffdb8173')
+ // Framed mountain print
+ rect(422,10,164,130,brown);rect(429,17,150,116,paper);rect(441,29,126,92,'#8eb3ae')
+ oval(526,59,19,19,'#f5ca67');shape('M441 94L484 54L546 121H441Z',pine);shape('M469 121L539 74L567 101V121Z','#528479')
+ // Potted rubber plant
+ for(let i=0;i<8;i++){let a=(i-3.5)*.29;local(889,335,a,()=>{let h=115+rand()*95;rect(-2,-h,4,h,pine);oval(0,-h,23,54,i%2?pine:'#527c57');rect(-1,-h-34,2,80,'#b1ad5e')})}
+ shape('M830 317H948L933 402H848Z',rust);rect(822,310,134,21,'#ce7340')
+ for(let i=0;i<8;i++)oval(854+i*10,364,3,24,gold)
+ // Table
+ for(let x of [54,530]){rect(x+2,241,39,222,brown);rect(x+7,258,17,201,'#96512f');rect(x+4,437,35,10,'#c07a42')}
+ rect(-20,240,609,51,brown);rect(-20,248,596,33,'#9e5130')
+ rect(-20,228,632,23,brown);rect(-20,228,630,13,'#dc8946');rect(-20,228,630,4,'#faca75')
+ for(let i=0;i<29;i++)oval(rand()*600,261+rand()*15,rand()*34,1,'#6d342d88')
+ })
+}
+function cat(t,p){
+ const a=t-model.launch,load=Math.max(0,1-Math.abs(a+.35)/.82),swat=Math.max(0,Math.min(1,(a+.24)/.24,(.84-a)/.53)),look=Math.min(1,Math.max(0,(t-model.edge)*2))
+ local(215,225,0,()=>{
+ shape('M-60 -14 C-175 -1 -231 -55 -166 -89 Q-127 -111 -143 '+(-140+20*Math.sin(t*3)),ink,23)
+ oval(-9,-52,95,55,ink);oval(-55,-41,54,43,ink)
+ oval(37,-47,38,47,paper,-.24);oval(48,-6,28,9,paper)
+ local(34-load*11+swat*10,-109+load*15+look*26,.11+look*.44-load*.19,()=>{
+ shape('M-54 -2L-54 -67Q-52 -79 -12 -42L27 -43Q54 -86 56 -65L55 0Z',ink)
+ shape('M-45 -30L-46 -57L-24 -38 M35 -38L49 -59L47 -25','#d98966')
+ oval(0,0,60,49,ink);oval(9,24,40,23,paper)
+ for(let x of [-18,29]){
+ let blink=Math.abs(a+1.49)<.065?.09:1
+ oval(x,-5,16,19*blink,'#ffd464');oval(x+7,-4+look*5,6,15*blink,ink);oval(x+9,-11+look*5,2.5,2.5*blink,paper)}
+ shape('M1 13Q10 9 20 13L11 21Z','#b76650')
+ shape('M11 21 Q8 29 1 25 M11 21 Q15 28 22 25',ink,1.7)
+ for(let i=0;i<3;i++)for(let j of [-1,1])shape('M'+(11+20*j)+' '+(20+i*4)+' l'+(50*j)+' '+(i*9-11),paper,1.6)
+ })
+ let x=83-21*load*(1-swat)+37*swat,y=-10-67*load*(1-swat)-11*swat
+ shape('M27 -51 Q58 -26 '+x+' '+y,ink,29);oval(x,y,19,12,paper,-load*.3)
+ for(let j=0;j<2;j++)oval(x+4+6*j,y+7,1,4,'#9e826b')
+ })
+}
+function ball(p,cam){
+ local(p.x-cam,p.y,0,()=>{c.scale(p.sx,p.sy);oval(0,0,24,24,'#8f2f28');oval(-1,-2,23,22,'#e53f23')
+ c.save();c.beginPath();c.arc(0,0,23,0,7);c.clip();c.rotate(p.a-.4)
+ shape('M-9 -25 Q12 0 -9 25 L1 25 Q22 0 1 -25Z','#ffe5ad');c.restore()
+ oval(-10,-12,7,3,'#ffad72',-.6)})
+}
+let model,frame=0,playing=false,start,source=false,audio=new Audio(),url
+const defs=[['gravity','Gravity',680,1400,940,10],['bounce','Rebound',40,85,72,1],['speed','Swat speed',145,225,188,1],['squash','Squash',0,40,28,1],['launch','Paw contact (s)',1.5,3,2.25,.05]]
+for(let [id,label,min,max,v,step] of defs){
+ $('controls').insertAdjacentHTML('beforeend','<label>'+label+'<output id="'+id+'Val"></output><input type=range id="'+id+'" min="'+min+'" max="'+max+'" value="'+v+'" step="'+step+'"></label>')
+ $(id).oninput=rebuild
+}
+function rebuild(){
+ let args=defs.map(([id])=>{let n=+$(id).value,f=['bounce','squash'].includes(id);$(id+'Val').textContent=n+(f?'%':'');return f?n/100:n})
+ model=sim(...args);$('marks').replaceChildren()
+ model.hits.forEach((h,i)=>{let b=document.createElement('button');b.title='Contact '+(i+1)+' · '+h.toFixed(2)+' s';b.setAttribute('aria-label',b.title);b.style.left=100*h/12+'%';b.onclick=()=>jump(Math.ceil(h*24));$('marks').append(b)})
+ draw(frame)
+}
+function draw(f){
+ frame=f;let t=f/24,p=model.at(t),cam=$('follow').checked?Math.max(0,p.x-541):0
+ const wide=!$('follow').checked,scale=wide?960/(model.at(12).x+96):1
+ c.setTransform(4/3,0,0,4/3,0,0);rect(0,0,960,540,ink);c.translate(0,270*(1-scale));c.scale(scale,scale);c.lineCap='round';world(t,cam);local(-cam,0,0,()=>cat(t,p))
+ let floor=t<model.edge?228:464
+ c.globalAlpha=.23/(1+Math.abs(floor-p.y-24)/50);oval(p.x-cam,floor,29,5,brown);c.globalAlpha=1
+ if($('path').checked)for(let i=model.launch;i<12;i+=.07){let q=model.at(i);oval(q.x-cam,q.y,2.5,2.5,ink)}
+ if($('ghost').checked)for(let i=1;i<=4;i++){c.globalAlpha=(5-i)*.12;ball(model.at(t-i/8),cam)}
+ c.globalAlpha=1;ball(p,cam);rect(0,0,960/scale,540,grain)
+ $('seek').value=f;$('time').textContent='F '+String(f).padStart(3,'0')+' / 287  ·  '+t.toFixed(2)+' s'
+ $('cue').textContent=t<model.launch-.85?'01   Stillness · staging':t<model.launch?'02   The wind-up · anticipation':t<model.edge?'03   Paw contact · follow-through':t<model.hits[0]?'04   The fall · gravity':t<model.hits.at(-1)+.1?'05   Rebounds · squash and stretch':p.x<1104?'06   Rolling · slow out':'07   Outside · scale and appeal'
+}
+function pause(){playing=false;audio.pause();$('play').textContent='Play'}
+function jump(f){pause();draw(Math.min(287,Math.max(0,f)))}
+function sync(){
+ start=performance.now()-frame/24*1000/(+$('rate').value)
+ if(source){audio.playbackRate=+$('rate').value;audio.currentTime=+$('offset').value+frame/24;audio.play().catch(e=>{if(e.name!=='AbortError')$('status').textContent='Audio unavailable. Choose another file.'})}
+}
+function toggle(){if(playing)return pause();if(frame===287)draw(0);playing=true;$('play').textContent='Pause';sync()}
+function tick(now){
+ if(playing){
+ let t=source&&!audio.ended?audio.currentTime-(+$('offset').value):(now-start)/1000*(+$('rate').value)
+ if(t>=12){if($('loop').checked){draw(0);sync()}else jump(287)}
+ else draw(Math.max(0,Math.floor(t*24)))
+ }
+ requestAnimationFrame(tick)
+}
+$('play').onclick=toggle;$('prev').onclick=()=>jump(frame-1);$('next').onclick=()=>jump(frame+1)
+$('seek').oninput=e=>jump(+e.target.value);$('rate').onchange=()=>{if(playing)sync()}
+for(let id of ['follow','path','ghost'])$(id).onchange=()=>draw(frame)
+$('reset').onclick=()=>{for(let [id,,,v] of defs)$(id).value=v;rebuild();jump(0)}
+document.onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName)||e.target.tagName==='BUTTON'&&e.key===' ')return
+if(e.key===' '){e.preventDefault();toggle()}if(e.key==='ArrowLeft')jump(frame-1);if(e.key==='ArrowRight')jump(frame+1)}
+$('track').onchange=e=>{let file=e.target.files[0];if(!file)return;jump(0);source=false
+ if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(file);audio.src=url
+ audio.onloadedmetadata=()=>{source=true;$('offset').value=0;$('offset').max=Math.max(0,audio.duration-12);$('status').textContent='Local audio · '+audio.duration.toFixed(1)+' s. Choose a start time or enter the time of a musical accent.'}
+ audio.onerror=()=>{source=false;$('status').textContent='Cannot read this audio file.'}}
+$('offset').onchange=()=>{jump(0);$('offset').value=Math.max(0,Math.min(+($('offset').max||0),+$('offset').value))}
+
+$('align').onclick=()=>{if(!source){$('status').textContent='Choose a recording first.';return}
+ let a=prompt('Time of the accent in the original recording, in seconds');if(a===null||!Number.isFinite(+a))return
+ let v=+a-model.hits[0];if(v<0||v>audio.duration-12){$('status').textContent='Choose an accent with enough audio before and after the landing.';return}
+ $('offset').value=v.toFixed(3);jump(0);$('status').textContent='First landing aligned to '+a+' s in this recording.'}
+rebuild();requestAnimationFrame(tick)
+</script></html>
