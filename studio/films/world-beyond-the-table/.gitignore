@@ -1,0 +1,6 @@
+node_modules/
+out/
+audio/
+*.mp4
+*.wav
+*.m4a
