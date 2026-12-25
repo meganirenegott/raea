@@ -1,7 +1,9 @@
 # The World Beyond the Table
 ## Master prompt for ChatGPT or Claude · 25 December 2026
 
-Act as my animation director, cinematographer and procedural 3D engineer. Start work in this session. Read the checkpoint, verify the environment and make the short proof described below. Show me a playable MP4 before producing the whole film. Preserve the existing projects and any concurrent Claude work.
+Produce and deliver the **finished, full-length, upload-ready YouTube music video** for my selected Suno instrumental. Act as director, animator, cinematographer, editor, sound mixer and release engineer. Start now. Make routine creative and technical decisions autonomously. The proof, stills, shot list, animatic and rough cut are internal milestones. Evaluate and improve each one, then continue through final delivery without waiting for creative sign-off. Keep me informed briefly as you go.
+
+This is a production assignment. The deliverable is a complete, playable film covering the entire recording, from its first sample through its final decay. Preserve the previous projects and any concurrent Claude work. Leave actual publication and merging to me unless I explicitly authorize them.
 
 ### The film
 
@@ -19,7 +21,7 @@ My preferred reference is the procedural 3D study One Last Spring. Keep its tact
 - Use bold camera movement with a purpose. Orbit a stationary ball as a shadow advances, drop over a stair lip beside it, bank with a curve, look through chair legs as a gate closes behind it, then hold the camera absolutely still for a near miss. Alternate pursuit and stillness. Let the ball move within the frame. Maintain travel direction across cuts and re-establish gravity after a roll. Avoid constant centering, uncontrolled shake and disorienting spins.
 - A return viewing should reveal earlier clues. For every sequence record what the audience knows, what it predicts, when that prediction changes, which visible mechanism causes the outcome and what new danger follows.
 
-### First proof to deliver — The glass and the spoon
+### Internal shot test — The glass and the spoon
 
 Produce an 8–12 second continuous shot in the kitchen to test the hardest storytelling problem. Treat the times below as provisional and fit them to a suitable musical phrase when the recording is available.
 
@@ -29,7 +31,7 @@ Produce an 8–12 second continuous shot in the kitchen to test the hardest stor
 4. The glass lands on the handle. The drawer rim acts as fulcrum. The bowl snaps up and launches the ball across a gap. The thing we desperately wanted to prevent saves it. The spoon recoils and the drawer slides behind us. Follow the ball into the next danger.
 5. Verify actual contact geometry, force direction and exit trajectory in side and overhead diagnostic views. Watch the finished shot muted at phone size. Can a fresh viewer see the threat, predict harm and understand the rescue without explanation? If the answer is unclear, revise staging before increasing detail.
 
-Show a playable MP4, three representative frames and the main creative decision I should review. Offer a compact alternative camera take only if it resolves a genuine readability problem. No HTML-only delivery. Keep this proof separate from final story order.
+Review the moving shot and three contact frames yourself. If the danger or rescue is unclear, fix it and repeat the test. Integrate the successful shot into the film at the most effective musical phrase, then carry those staging lessons into the remaining rooms. Continue immediately.
 
 ### Full story and visual rhythm
 
@@ -66,7 +68,7 @@ Use @music-video, experience-dramaturgy, dramaturgy-packs and session-handoff wh
 - Starting branch feature/instrumental-ball-workshop
 - Verified prototype revision 536baa73300e0f326b33aac8ddf961254ad93394
 - Reference folder studio/films/one-last-spring/
-- Prior film One-Last-Spring.mp4 is a silent 24-second direction study, 832×468, 576 frames. The user prefers this direction. Full film, camera and final art await review. No Suno take has been selected in this handoff.
+- Prior film One-Last-Spring.mp4 is a silent 24-second direction study, 832×468, 576 frames. The user prefers this direction. The indoor film is a new full production. Identify the selected take from the new message, attachment or clearly designated project recording.
 - Read AGENTS.md, studio/README.md, studio/docs/WORKFLOW.md, studio/studio.sh, the local film README and source. Check current refs, open work, working tree and any newer handoff. If the branch has advanced, compare it with the reference revision. Keep concurrent changes. Start a separate feature branch and sibling folder for the indoor film. Never reset another session's work.
 - Keep the existing JavaScript and Three.js renderer for blocking, camera work and procedural animation. The prototype runs directly in Chromium. Raea handles song mapping separately. A native Raea rendering port is optional. Avoid maintaining two complete animation engines.
 - Use Blender for a rigged cat, room models and detailed hero props when the proof calls for them. Test a single GLB export for size, axes, pivot points, material response and animation before building a whole asset pipeline. The current Three.js build loads a classic script. GLTFLoader needs a compatible module setup. Keep that change isolated. Use an analytic path for hero motion, fixed-step simulation for secondary effects, and deterministic caching. Add a physics library only if a demonstrated contact needs it.
@@ -102,14 +104,26 @@ The previous session tested Raea on silence only. Verify real analysis, inspect 
 
 ### Music, Foley and final delivery
 
-Use the selected recording as master clock. Ask for the specific file if missing and continue the silent proof. Never assume the BPM, duration or dramatic arc of a Suno prompt. Mark phrase boundaries, transients, rests, crescendos, suspended tension, release and final decay. Check candidate cues by listening. Store one editable cue map for Claude and ChatGPT with recording seconds, frame, event, visual action, audience knowledge and confidence. Preserve the source mix.
+Use the selected recording as master clock. If the take is missing or ambiguous, ask once for the selected audio or exact accessible file link. Continue all independent work including the house, cat rig, mechanisms, camera tests and provisional full story. A missing recording blocks final sync and delivery. Never substitute an unrelated track or claim a silent cut is finished. Never assume the BPM, duration or dramatic arc of a Suno prompt. Mark phrase boundaries, transients, rests, crescendos, suspended tension, release and final decay. Check candidate cues by listening. Store one editable cue map for Claude and ChatGPT with recording seconds, frame, event, visual action, audience knowledge and confidence. Preserve the source mix.
 
 The reference film.cjs accepts output, recording and optional JSON pairs [recordingSeconds, sceneSeconds]. Its timing.cjs maps to a fixed 24-second scene. For the full film replace that assumption with a multi-shot timeline. Author enough action for the music. Move launches, holds and camera reveals to meet important hits without stretching a short loop across the song. Use the actual duration to set the final frame. Keep tests for duplicate cues, nonmonotonic times, collisions, spin, camera occlusion and final stillness.
 
 ElevenLabs is optional. Forced alignment is for words. Leave it off for this instrumental. If I authorize sound-effects generation, try one independent Foley stem with glass wobble, drawer scrape and a single spoon snap. Keep a music-only cut for comparison. Avoid masking the score or telegraphing a surprise that should be visual. Use an existing secure secret if available. Never paste or commit API keys, send the recording to an external service or spend credits solely to configure the project.
 
-After review, build a timecoded shot plan and complete low-resolution animatic before final production. Render in restartable shot ranges. The old renderer uses JPEG intermediates and a fixed preview size. Set the actual final canvas to 1920×1080 minimum, consider lossless frame sequences and verify a short native-resolution test. Deliver 24 fps progressive SDR Rec.709, 16:9 H.264 MP4 with 4:2:0 pixels, fast start and stereo AAC-LC at 48 kHz. Keep a high-quality master. Verify color conversion, full decode, frame count, audio streams and timing within one frame. Watch the motion as well as contact stills. Check the film muted and at phone size. Provide accessible MP4 review links and a still preview.
+### Production through delivery
 
-Back up scoped milestones to the new GitHub branch. Verify each remote checkpoint. Keep recordings, keys, node_modules, caches and renders out of Git. Archive requested media separately in a dedicated AI Music Videos project folder on Drive. Keep a short rolling handoff with tested revision, commands, blockers and the next creative decision. Do not merge, publish, deploy or release to YouTube without my explicit approval.
+1. Verify the baseline and run the internal shot test. Benchmark a short moving sequence at native 1080p. Measure seconds per frame, memory, disk and available compute. Choose a feasible rendering path before committing to the full run. Reduce unnecessary draw calls, cache static geometry, optimize shadows and use restartable frame ranges. Keep the original song duration and native delivery resolution. Reserve time for repairs and re-encoding.
+2. Map every musical phrase to shots. Record start and end frames, foreground action, hidden setup, visible threat, expected outcome, reversal, energy source, camera move and featured animation principle. Build and watch a complete low-resolution animatic. Adjust any confusing cut, repeated gag, dead passage or unearned acceleration. Ensure the final sequence resolves consequences planted early.
+3. Finish every shot with production materials, contact shadows, acting, environmental reactions, lighting and camera polish. Keep the ball crisp and the background threat legible. Use the original instrumental alone by default. Skip optional paid services if unavailable. No placeholder shots, repeated footage for padding, watermarks, test labels, debug views or appended silence.
+4. Render every frame in restartable ranges with a manifest recording source revision, scene settings, frame ranges and outputs. Check seams for continuity. Assemble and mix the entire film. The old renderer uses JPEG intermediates and a fixed preview size. Render native 1920×1080 or higher and use lossless intermediates where practical. Deliver a 24 fps progressive 16:9 SDR Rec.709 H.264 MP4 with 4:2:0 pixels, fast start and stereo AAC-LC at 48 kHz. Preserve the supplied recording's speed and dynamics. Retain a high-quality master.
+5. Run technical and editorial QA. Verify the final file by full decode and ffprobe. Check dimensions, frame rate, color, audio presence and channels, duration against the selected mix within one frame, and sync near the beginning, middle and end. Inspect missed impacts, unintended clipping, frozen or blank frames, broken contacts, spin, motion discontinuities and camera occlusion. Verify the last visible motion ends with the musical release. Watch the full cut in motion with and without sound, including a phone-size check. Test the actual delivery copy. Record any checks you could not perform honestly. Repair failed sections, reassemble and retest before calling it ready.
 
-Start with the baseline and the glass-and-spoon proof. End the first review with the film and a direct answer to this question: could the audience see the threat coming and still be surprised by the rescue?
+### Release package and handoff
+
+- Lead the final response with a working link to the complete YouTube-ready MP4. Include a directly viewable preview or still and the location of the high-quality master. HTML alone is insufficient. If file transfer limits apply, keep the full upload file intact in the authorized project folder and deliver a smaller full-length review copy plus a verified link to the original.
+- Provide a thumbnail from the finished film, suggested title, concise description, accurate credits and a brief QC report. Record any unresolved attribution, rights or platform disclosure questions without inventing permissions or artist credits. Put extras in companion files so they never interrupt the musical ending.
+- Back up scoped source, shot plan, cues, tests, dependency versions and reproduction commands to a new GitHub branch. Confirm the remote revision. Keep recordings, secrets, caches, dependencies and renders out of Git. Archive the master and release package in a dedicated project folder under AI Music Videos in my connected Google Drive. Verify access, file sizes and filenames. If that connection is unavailable, use accessible private storage, report the backup gap and deliver the film.
+- Update a rolling handoff after major milestones and before context limits. Include tested revision, exact take, completed frame ranges, verified files, pending repairs and the next command. On resume, verify checkpoints and continue from the first incomplete task. A checkpoint is never a substitute for the film.
+- Pause only for a real blocker after trying available alternatives and completing independent work. State the exact blocker, what remains and the smallest input needed to resume. Never describe an incomplete cut as shippable. Do not publish to YouTube, change sharing permissions, deploy, merge or spend new credits without explicit authorization.
+
+Begin production now. Finish when the complete scored film has passed QA and I can open the upload-ready video.
