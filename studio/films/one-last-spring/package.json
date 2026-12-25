@@ -1,0 +1,7 @@
+{
+  "name": "one-last-spring",
+  "version":"0.1.0",
+  "private":true,
+  "scripts":{"test":"node test.cjs","stills":"node film.cjs","film":"node film.cjs"},
+  "dependencies":{"three":"0.160.0","playwright":"1.62.1"}
+}
