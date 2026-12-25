@@ -1,0 +1,10 @@
+C++17 header included after scene.h. No namespaces needed. Global structs V(float x=0,float y=0,float z=0) with public .x .y .z, + - unary - *float /float and +=; dot(V,V),cross(V,V),len(V),unit(V),mix(V,V,float), mix(float,float,float), sat(float), smooth(float a,float b,float x) hermite, const float PI. Y up, X screen-right, camera on +Z. R identity rotation, rx(float), ry(float), rz(float) radians, R*R and R*V. Hex color int RGB. Ways to draw, full sizes for boxes, radii for ellipsoids, all doublesided. Mat(int rgb,int kind=PLAIN) implicitly from hex, kind enum PLAIN,WOOD,BRASS,FABRIC,CERAMIC,GLOW,GLASS,FUR,WALL,STEEL. Wood grain default along local X. Globally lit by warm key from upper left and blue fill.
+void box(V center,V fullSize,Mat m,R rot=R());
+void oval(V center,V radii,Mat m,R rot=R(),int sides=20,int stacks=12);
+void rod(V start,V end,float radius,Mat m,int sides=12); // capped
+void cone(V start,V end,float radiusStart,float radiusEnd,Mat m,int sides=16);
+void ring(V center,float radius,float tubeRadius,Mat m,R rot=R(),int sides=32,int minor=8); // lies horizontally XZ, normal Y
+void tri(V a,V b,V c,Mat m); // flat, any winding
+void tri(V a,V b,V c,V na,V nb,V nc,Mat m); // smooth
+void quad(V a,V b,V c,V d,Mat m);
+void push(V center,R rot=R()); void pop(); // nest local coordinate systems, rotate then translate
