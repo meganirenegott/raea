@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><title>One Last Spring</title><style>body{margin:0;background:#101f23;display:grid;place-items:center;height:100vh}canvas{width:min(100vw,177.7778vh);display:block}</style><canvas width=1280 height=720></canvas>
+<script id="motion">
+function clamp(x){return Math.max(0,Math.min(1,x))}
+function smooth(x){x=clamp(x);return x*x*(3-2*x)}
+function position(t){
+ const run=2*Math.PI*170
+ let x=478,y=204,d=0
+ function arc(a,b,l,r,h,k,up){let u=clamp((t-a)/(b-a));x=l+(r-l)*u;y=h+(k-h)*u-4*u*(1-u)*up}
+ if(t<=6)return{x,y,a:0}
+ if(t<6.25)arc(6,6.25,478,612,204,204,0)
+ else if(t<7){arc(6.25,7,612,1014,204,440,59)}
+ else if(t<7.8)arc(7,7.8,1014,1400,440,440,95)
+ else if(t<9.25)arc(7.8,9.25,1400,2160,440,380,258)
+ else if(t<10.25)arc(9.25,10.25,2160,2780,380,380,0)
+ else if(t<11.55)arc(10.25,11.55,2780,3580,380,400,225)
+ else if(t<11.85)arc(11.55,11.85,3580,3790,400,400,0)
+ else if(t<13.85){
+ let u=(t-11.85)/2,r=2*Math.PI*u+.46*Math.sin(2*Math.PI*u)
+ return{x:3790+170*Math.sin(r),y:230+170*Math.cos(r),a:(3790-478+170*r)/24}
+ }else if(t<15)arc(13.85,15,3790,4650,400,400,0)
+ else if(t<16.55){let u=clamp((t-15)/1.55);x=4650+52*(1-(1-u)**4);y=400+47*(1-(1-u)**3)}
+ else if(t<18.6)arc(16.55,18.6,4702,5850,447,340,324)
+ else if(t<19.5)arc(18.6,19.5,5850,6320,340,410,114)
+ else if(t<20.15)arc(19.5,20.15,6320,6630,410,410,61)
+ else if(t<20.58)arc(20.15,20.58,6630,6800,410,410,26)
+ else{x=7310-510*(1-clamp((t-20.58)/3.42))**2;y=410}
+ return{x,y,a:(x-478+(t>=13.85?run:0))/24}
+}
+</script>
+<script src="node_modules/three/build/three.min.js"></script><script src="stage.js"></script>
