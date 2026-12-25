@@ -12,7 +12,7 @@ void piano(float t,V p){
   float off=-.17f*sat(1-abs(p.x-x));
   if(t>KEYS&&t<TRIP)off+=tail(.25f*(p.x-x)-.26f,.11f,15,3.1f);
   box({x,-8.62f+off,.3},{1.95,1.22,10.5},cream);
-  if(i%7!=2&&i%7!=6&&i!=18)box({x+1,-7.59,-3.4},{1,1.21,4.12},dark);
+  if(i%7!=2&&i%7!=6&&i!=18)box({x+1,-7.59,-3.4},{1,1.21,3.0},dark);
   rod({x,-6.84f,-4.62f},{x,.35,-4.62},.068,sunny,7);
   oval({x,-2.18f+off*2,-4.62f},{.38,.72,.35},gold,R(),12,7);
  }
@@ -45,7 +45,8 @@ void bell(float t){
   }
  }
  ring({0,hornY(8.72),0},8.72,.23,sunny,R(),88);
- for(int i=0;i<4;i++)ring({0,-9.24f-i*.49f,0},1.52,.24,i%2?black:gold);
+ ring({0,-9.18f,0},1.5,.19,gold);
+ for(int i=0;i<3;i++)ring({0,-9.56f-i*.57f,0},1.38,.077,ice);
  for(int j=0;j<8;j++) {
   float a=PI*j/4;
   for(int i=0;i<6;i++){
@@ -62,9 +63,9 @@ void bell(float t){
  rod({164,-19.29,-4.35},{164,-19,-4.35},.84,jade,20);
  V q=V(164,-19.19,-4.35)+circ(t*3)*3.25f;
  oval(q,{.9,.041,.11},steel,ry(-t*3),12,6);
- rod({171,-10,-1.51},{171,-15,-4},.54,gold);
+ rod({171,-9.17,-1.51},{171,-15,-4},.54,gold);
  rod({171,-15,-4},{171,-22,-4},.74,gold);
- for(int j=0;j<7;j++){
+ for(int j=3;j<7;j++){
   float u=j/7.f,u2=(j+1)/7.f;
   V a=path(DRAIN+(BRIDGE-DRAIN)*u),b=path(DRAIN+(BRIDGE-DRAIN)*u2);
   for(int s:{-1,1})rod(a+V(0,-.94,.75f*s),b+V(0,-.94,.75f*s),.133,gold);
@@ -90,7 +91,7 @@ void fallBridge(float t){
    box(c,{.36,.21,.48},gold,r);}
   pop();
  }
- for(float x:{178.f,225.f})post(x,-20.3,0,1.32);
+ for(float x:{178.f,225.f})post(x,x<200?-20.3f:-22.46f,0,1.32);
 }
 void clockwork(float t){
  for(int i=0;i<106;i++){
@@ -116,12 +117,12 @@ void clockwork(float t){
   ring({x,1-h,-.32f},.91,.12,black);
  }
  // The striker accelerates through the lowest point as the ball leaves the rail.
- float angle=.535f*sin((t-CHIME)*1.84f);
- push({249.98f,-1.5f,3.26f},rz(angle));
+ float angle=swing(t);
+ push({249.98f,-1.f,3.26f},rz(angle));
  rod({},{0,-19,0},.28,gold);
- rod({0,-19,-1},{0,-19,2.66},2.76,gold,44);
- ring({0,-19,2.69},2.37,.12,sunny,rx(PI/2),44);
- oval({0,-19,2.7},{1.94,1.94,.44},jade,R(),22,12);
+ rod({0,-19,-1},{0,-19,2.66},1.95,gold,44);
+ ring({0,-19,2.69},1.69,.12,sunny,rx(PI/2),44);
+ oval({0,-19,2.7},{1.44,1.44,.34},jade,R(),22,12);
  pop();
 }
 void cushion(float t){
@@ -136,12 +137,24 @@ void cushion(float t){
  }
  for(int i=0;i<8;i++)box({8.f,-.08f+i*.052f,0},{6.6f,.09f,6.72f},black);
  pop();
- rod(peg+V(0,-2.19,-4.78),peg+V(0,-2.19,4.78),1.05,gold,24);
- for(int j:{-1,1})post(289,-18.21,4.14f*j,1.04);
+ rod(peg+V(0,0,-4.78),peg+V(0,0,4.78),.87,gold,24);
+ rod(peg+V(0,0,4.78),peg+V(0,0,5.02),.51,black,20);
+ for(int j:{-1,1})post(289,-16.35,4.14f*j,1.04);
  float v=lerpTime(FALL,HIT,t);
  float k=smooth(REST,FALL,t);
- float y=-1+1.52f*k-16.18f*square(v)-4.43f*smooth(HIT,HIT+.25,t)+tail(t-HIT-.25,1.25f,9,1.8);
+ float y=-1+1.52f*k-16.18f*square(v)+10.21f*sin(arm(t))-3.4f*arm(t)*(1-smooth(HIT+.16,HIT+.3,t))+4*smooth(HIT+.33f,HIT+.9f,t);
  float x=297;
+ // The unwind is visible through the long pullback before the hammer drops.
+ for(int i=0;i<4;i++){
+   float r= i%2 ? 1.11f : 2.75f;
+   float b= -4.8f*i+2.5f;
+   gear({287.92f,b,-4.2},r,(i%2?-2.5f:1.f)*(.45f*t+v*v*2),i==2?warm:gold,20);
+   rod({287.92f,b,-4.3},{287.92f,b,-7.3},.34,black);
+ }
+ for(int j:{-1,1})for(int i=0;i<14;i++){
+   float len=13.95f+10.1f*sin(arm(t));
+   ring({299.25,-32.f+i*len/13.f,2.34f*j},1.075,.152,sunny,R(),18,6);
+ }
  box({294,-8,-8},{21,52,2},Mat(0x17313a,WOOD));
  for(float j:{291.92f,302.12f}){
   rod({j,-31,-2},{j,14,-2},.36,gold);
@@ -154,7 +167,7 @@ void cushion(float t){
  for(float j:{.26f,.75f,4.6f})box({0,j,0},{8.31,.27,6.61},gold);
  for(int j=0;j<5;j++)box({-3.12f+j*1.56f,2.58,3.2},{.65,2.8,.16},steel);
  pop();
- gear({288,6,-4.4},4.6,t*.62,gold,24);
+ gear({288,10,-4.4},3.6,-t*.32,gold,24);
  gear({296,5,-4.4},2.47,-t*1.16,gold);
 }
 void overhead(float t,V p){

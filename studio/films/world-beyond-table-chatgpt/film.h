@@ -27,18 +27,24 @@ float bed(float x){return -14.f+.72f*square((x-281)*.21f);}
 float hornY(float r){return -9+5.4f*square((r-1.35f)/6.4f);}
 V horn(float t){
  float u=lerpTime(BELL,DRAIN,t),a=PI*(1+5.75f*(.46f*u+.54f*u*u));
- float r=7.75f-6.72f*(u*.55f+.45f*square(u));return {171+r*cos(a),hornY(r)+.9f,r*sin(a)};
+ float r=(8.48f-7.3f*(u*.65f+.35f*square(u)))*(1-smooth(.925f,1,u));
+ float d=max(0.f,r-1.35f);
+ return {171+r*cos(a),hornY(d+1.35f)+sqrt(1+square(.264f*d))+.34f*(1-smooth(0,.078,u)),r*sin(a)};
 }
 V runway(float u){return {178+47*u,-18-3*u,3.6f*sin(2*PI*u)};}
 V wheel(float u){
  float a=u*2*PI+.32f*sin(2*PI*u);
  return {225+10*sin(a)+6*u,-11-10*cos(a),2.7f*sin(PI*u)*sin(PI*u)+5*u};
 }
+float swing(float t){
+ float q=lerpTime(OUT,CHIME,t);
+ return .065f-.84f*sin(PI*q)+tail(t-CHIME,-.41f,1.32f,.44f);
+}
 V path(float t){
  auto k=[&](float a,float b){return lerpTime(a,b,t);};
  if(t<=PAW||t>=END)return {0,1,0};
  if(t<TEA)return fly(k(PAW,TEA),{0,1,0},{13,1,-.8},2.74);
- if(t<PIN)return fly(k(TEA,PIN),{13,1,-.8},{27,-1,0},1.24);
+ if(t<PIN)return fly(k(TEA,PIN),{13,1,-.8},{27,-1,0},1.87);
  if(t<CHINA)return fly(k(PIN,CHINA),{27,-1,0},{38,1,0},6.14);
  if(t<GLANCE){float u=k(CHINA,GLANCE);return {38+18.14f*u,1+.72f*abs(tail(t-CHINA,1,6,1.83)),.22f*sin(PI*u)-.25f*u};}
  if(t<LIP)return mix(V(56.14,1,-.25),V(57.55,1,.11),k(GLANCE,LIP));
@@ -53,12 +59,13 @@ V path(float t){
   return {x,-7+.46f*abs(tail(t-KEYS,1,8,1.86))-.14f*square(cos((x-113)*PI/2))*smooth(KEYS,KEYS+.1f,t)*(1-smooth(147,149,x)),z};
  }
  if(t<EJECT){
-  float u=k(TRIP,EJECT);return {150+.85f*(2*u-u*u),-7-1.28f*smooth(0,.48,u)+1.28f*smooth(.92,1,u),0};
+  float u=k(TRIP,EJECT);return {150+1.16f*smooth(0,.32f,u),-7-1.28f*smooth(.24f,.58f,u)+1.28f*smooth(.92,1,u),0};
  }
- if(t<BELL)return fly(k(EJECT,BELL),{150.85,-7,0},horn(BELL),9.6);
+ if(t<BELL)return fly(k(EJECT,BELL),{151.16,-7,0},horn(BELL),9.6);
  if(t<DRAIN)return horn(t);
  if(t<BRIDGE){
-  float u=k(DRAIN,BRIDGE);return fly(u,horn(DRAIN),runway(0),.48f)+V(-2.55f*arc(u),0,0);
+  float u=k(DRAIN,BRIDGE);float g=lerpTime(.22f,1,u);
+  return {171+7*g*g,-8-10*u+.71f*arc(u)*sin(u*2*PI),0};
  }
  if(t<LOOP){float u=k(BRIDGE,LOOP);return runway(.58f*u+.42f*u*u);}
  if(t<OUT)return wheel(k(LOOP,OUT));

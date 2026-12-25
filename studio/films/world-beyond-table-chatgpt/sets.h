@@ -95,7 +95,10 @@ void tumbler(float t){
  a=mix(a,-PI/2,smooth(0,.62,u))+tail(t-LEVER,-.28f,12,3);
  float foot=1.33;
  V base={56.12f+.64f*s+1.29f*u,abs(sin(a))*foot-4.19f*square(u)+tail(t-LEVER,1,10,4),-2.621f+.56f*u};
- if(t>LEVER)base.y-=2.2f*smooth(LEVER,LEVER+.3,t);
+ if(t>=LEVER-.44f){
+   base.x-=1.36f*smooth(LEVER-.44f,LEVER+.076f,t);
+   base.y-=2.2f*smooth(LEVER,LEVER+.3,t);
+ }
  push(base,rz(a));
  cone({0,0,0},{0,5,0},1.33,1.62,ice,48);
  rod({0,0,0},{0,.29,0},1.35,Mat(0x759c9b,CERAMIC),48);

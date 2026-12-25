@@ -28,21 +28,22 @@ Shot shot(float t,V p){
  if(t<TRIP)return follow({-6,10-5*u(CHORD,TRIP),11},{1.1,.13,0},39);
  if(t<EJECT)return {{153,-5,12},{150.62,-8.6,0},40};
  if(t<BELL)return {{158+3*u(EJECT,BELL),2.7,23},{p.x+1.3f,-1,0},47,-.05f};
- if(t<DRAIN){
+ if(t<DRAIN+.49f){
   float a=u(BELL,DRAIN),b=u(VORTEX,DRAIN);
   return {{171-6+7*a,7+11*a,13-12*a},{p.x*.47f+171*.53f,p.y,p.z*.47f},41-15*b,.21f*sin(a*PI*2)};
  }
- if(t<BRIDGE)return follow({1,2,15},{.49,-.57f,0},44);
+ if(t<BRIDGE)return follow({1,-5+8*u(DRAIN,BRIDGE),11},{.49,-.57f,0},41);
  if(t<RUN)return follow({5.9,3.3,9.8},{-.77,.08,0},39,.06);
- if(t<LOOP)return follow({-6.5,10.2,13},{1.91,-1.3,0},43,-.085);
+ if(t>=86&&t<LOOP)return {{226.65,-16,.16},p,46,.077};
+ if(t<86)return follow({-6.5f+12.5f*u(RUN,LOOP),10.2f-3.2f*u(RUN,LOOP),13},{1.91,-1.3,0},43,-.085);
  if(t<OUT){
   float a=lerpTime(LOOP,OUT,t),s=arc(a);
-  return {{223+14*a,-16+14*s,25+10*s},{mix(p.x,228,.53),mix(p.y,-11,.56),p.z},45,.21f*sin(a*PI*2)};
+  return {{223+14*a,-9+7*s,23+10*s},{mix(p.x,228,.53),mix(p.y,-11,.46),p.z},45,.21f*sin(a*PI*2)};
  }
  if(t<CHIME)return follow({-4,4.54,14.75},{2.16,2.16,-1},43);
  if(t<REST)return follow({-3,7,17},{1.16,-1.35,0},43,-.11);
  if(t<FALSE)return move(follow({4,3,10},{.3,0,0},37),follow({3,1.3,7.1},{.1,.1,0},33),u(REST,FALSE));
- if(t<HIT+.19f)return move(follow({3,1.3,7.1},{.1,.1,0},33),{{290,-2,28},{289,-8,0},47},u(FALSE,FALL+.11));
+ if(t<HIT+.19f)return move(follow({3,1.3,7.1},{.1,.1,0},33),{{290,-.9,32},{289,-6.91,0},48},u(FALSE,FALL+.11));
  if(t<CABLE)return follow({7.2,1.71,21},{-2,-2,0},44,-.18f*arc(lerpTime(HIT,CABLE,t)));
  if(t<123.95f)return follow({-10,3.4,12},{.64,.4,0},45,.09*sin(t*2.f));
  if(t<REPRISE)return follow({8.21,12,13.11},{-2,-1,0},46,.103*sin(t*1.7f));
