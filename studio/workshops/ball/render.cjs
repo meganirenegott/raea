@@ -8,6 +8,7 @@ const {chromium}=require('playwright'),{spawn}=require('node:child_process'),{on
  await p.click('#next');assert.equal(await p.inputValue('#seek'),'1')
  await p.click('#marks button:first-child');assert(+await p.inputValue('#seek')>90)
  await p.click('#reset')
+ assert(await p.evaluate(()=>defs.every(d=>+$(d[0]).value===d[4]) && model.launch===2.25))
  for(const f of [0,54,103,121,216,287]){
  await p.evaluate(f=>draw(f),f);await p.locator('canvas').screenshot({path:'still'+f+'.png'})
  }
