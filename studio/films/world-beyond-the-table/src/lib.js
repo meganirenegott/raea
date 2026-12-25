@@ -76,10 +76,10 @@ function tfbm(x, y, per, oct = 4, s = 0) { let a = 0, w = .5, f = 1; for (let k 
 export function texWood(seed = 1, planks = 0) {
   const W = 512; return pixels(W, W, (i, j) => {
     let y = j / W, x = i / W; let pl = 0; if (planks) { pl = Math.floor(y * planks); x += h2(pl, 3, seed) * 7; }
-    const warp = tfbm(x * 4, y * 8 + pl * 5, 8, 3, seed) * 1.6;
-    const rings = Math.sin((y * 34 + warp * 3 + pl * 1.7) * 3.2) * .5 + .5;
+    const warp = tfbm(x * 3, y * 8 + pl * 5, 8, 3, seed) * (planks ? .5 : .9);
+    const rings = Math.sin((y * (planks ? 60 : 44) + warp * 3 + pl * 1.7) * 3.2) * .5 + .5;
     const fine = tfbm(x * 6, y * 160, 160, 2, seed + 9);
-    let v = .62 + .2 * rings + .2 * fine + .12 * (h2(pl, 9, seed) - .5) * (planks ? 1 : 0);
+    let v = .64 + .15 * rings + .2 * fine + .12 * (h2(pl, 9, seed) - .5) * (planks ? 1 : 0);
     if (planks) { const e = Math.abs((y * planks) % 1 - .5) * 2; if (e > .975) v *= .45; }
     v = clamp(v, 0, 1) * 255; return [v, v, v];
   });

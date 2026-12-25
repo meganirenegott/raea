@@ -15,7 +15,7 @@ export function buildHouse(ctx) {
     if (a < a1) segs.push([a, a1, y0, y1]);
     for (const [s0, s1, b0, b1] of segs) {
       const w = s1 - s0, h = b1 - b0, mid = (s0 + s1) / 2, my = (b0 + b1) / 2;
-      if (axis === 'x') uvBox(H, m, mid, my, c, w, h, TH, 120); else uvBox(H, m, c, my, mid, TH, h, w, 120);
+      if (axis === 'x') uvBox(H, m, mid, my, c, w, h, TH, 70); else uvBox(H, m, c, my, mid, TH, h, w, 70);
       if (base && b0 === y0) { if (axis === 'x') box(H, base, mid, y0 + 6, c, w, 12, TH + 3); else box(H, base, c, y0 + 6, mid, TH + 3, 12, w); }
     }
     for (const o of cuts) frame(axis, c, o);
@@ -35,9 +35,9 @@ export function buildHouse(ctx) {
 
   // ================= UPPER LEVEL =================
   const C = B.UP.ceil;
-  uvBox(H, M.floorUp, 385, -10, 280, 790, 20, 560, 220);                 // dining + kitchen + hall slab x[-10,780]
+  uvBox(H, M.floorUp, 385, -10, 280, 790, 20, 560, 420);                 // dining + kitchen + hall slab x[-10,780]
   uvBox(H, M.tile, 600, 0.2, 200, 360, .6, 400, 80).castShadow = false;  // kitchen tile
-  uvBox(H, M.floorUp, -55, -10, 440, 110, 20, 80, 220);                   // stair-top landing slab x[-110,0] z[400,480]
+  uvBox(H, M.floorUp, -55, -10, 440, 110, 20, 80, 420);                   // stair-top landing slab x[-110,0] z[400,480]
   S.runner = uvBox(H, M.carpetTeal, 390, .5, 480, 700, 1, 70, 40); S.runner.castShadow = false;   // hall runner, top y=1
   for (const x of [41, 739]) box(H, M.carpetOchre, x, .5, 480, 3, 1, 70).castShadow = false;
   uvBox(H, M.ceiling, 230, C + 6, 320, 1110, 12, 660, 200);              // ceiling over everything (incl. shaft)
@@ -132,7 +132,7 @@ export function buildHouse(ctx) {
   // ================= LOWER LEVEL: THE DEN =================
   const Dn = B.DEN, F = Dn.floor;
   // den floor with the open vent hole (x[-96,-40] z[452,508]) cut out as four slabs
-  const vt = B.VENT; const slab = (x0, x1, z0, z1) => uvBox(H, M.floorDen, (x0 + x1) / 2, F - 10, (z0 + z1) / 2, x1 - x0, 20, z1 - z0, 200);
+  const vt = B.VENT; const slab = (x0, x1, z0, z1) => uvBox(H, M.floorDen, (x0 + x1) / 2, F - 10, (z0 + z1) / 2, x1 - x0, 20, z1 - z0, 520);
   slab(Dn.x0, vt.x0, Dn.z0, Dn.z1); slab(vt.x1, Dn.x1, Dn.z0, Dn.z1); slab(vt.x0, vt.x1, Dn.z0, vt.z0); slab(vt.x0, vt.x1, vt.z1, Dn.z1);
   box(H, M.black, (vt.x0 + vt.x1) / 2, F - 80, (vt.z0 + vt.z1) / 2, 60, 2, 60); for (const [x, z, w, d] of [[vt.x0 - 1, 480, 2, 60], [vt.x1 + 1, 480, 2, 60], [-68, vt.z0 - 1, 56, 2], [-68, vt.z1 + 1, 56, 2]]) box(H, M.iron, x, F - 40, z, w, 80, d); // duct
   for (const [x, z, w, d] of [[vt.x0 - 1.5, 480, 3, 62], [vt.x1 + 1.5, 480, 3, 62], [-68, vt.z0 - 1.5, 62, 3], [-68, vt.z1 + 1.5, 62, 3]]) box(H, M.brassDull, x, F + .2, z, w, .8, d);   // brass rim
@@ -143,6 +143,27 @@ export function buildHouse(ctx) {
   const cs = (x0, x1, z0, z1) => uvBox(H, M.ceiling, (x0 + x1) / 2, Dn.ceil + 6, (z0 + z1) / 2, x1 - x0, 12, z1 - z0, 200);
   cs(Dn.x0, -320, Dn.z0, Dn.z1); cs(-320, 0, Dn.z0, 320); cs(-320, 0, 640, Dn.z1);
   for (let x = -860; x < -330; x += 88) box(H, M.walnutDark, x, Dn.ceil - 6, 480, 10, 12, 480);                   // ceiling beams
+
+  // ================= DINING ROOM DRESSING (walls and corners only: the table top belongs to the sequences) =================
+  // wainscot + chair rail on the west and north walls, crown moulding, heavy curtains, pictures, a plant, a floor clock shelf
+  for (const [ax, c, a0, a1] of [['z', 3, 0, 400], ['x', 3, 0, 420]]) { const len = a1 - a0, mid = (a0 + a1) / 2; if (ax === 'x') { box(H, M.paintInk, mid, 38, c, len, 64, 2.5); box(H, M.walnutDark, mid, 71, c + .6, len, 4, 4); box(H, M.walnutDark, mid, C - 5, c + 1, len, 10, 6); for (let k = 0; k < 7; k++) box(H, M.paintTeal, a0 + (k + .5) * len / 7, 38, c + 1.4, len / 7 - 12, 46, 1); }
+    else { box(H, M.walnutDark, c + 1, C - 5, mid, 6, 10, len); for (const [z0, z1] of [[0, 46], [164, 236], [354, 400]]) { box(H, M.paintInk, c, 38, (z0 + z1) / 2, 2.5, 64, z1 - z0); box(H, M.walnutDark, c + .6, 71, (z0 + z1) / 2, 4, 4, z1 - z0); } } }
+  // curtains: heavy folds each side of both west windows (lathe-free: scalloped boxes), brass rods
+  const curtain = (zc, side) => { for (let k = 0; k < 5; k++) { const z = zc + side * (2 + k * 3.6), b = box(H, M.fabricPlum, 6 + (k % 2) * 2.2, 142, z, 3.4, 206, 4.4); b.rotation.y = (k % 2 ? .5 : -.5); } };
+  for (const [z0, z1] of [[50, 160], [240, 350]]) { curtain(z0 - 4, -1); curtain(z1 + 4, 1); rod(H, M.brass, V(7, 247, z0 - 26), V(7, 247, z1 + 26), 1); for (const z of [z0 - 27, z1 + 27]) sph(H, M.brass, 7, 247, z, 2.2); }
+  // framed pictures on the north wall above the sideboard, candlesticks + a soup tureen on the sideboard
+  for (const [x, y, w, h] of [[150, 150, 34, 44], [200, 158, 26, 26], [246, 148, 40, 30], [330, 150, 30, 40]]) { box(H, M.brassDull, x, y, 3, w, h, 2); box(H, [M.paintSage, M.paper, M.paintNavy, M.paintMustard][Math.round(x) % 4], x, y, 4, w - 6, h - 6, 1); }
+  lathe(H, M.ceramic, [[0, 0], [7, 0], [8, 2], [13, 8], [12, 15], [6, 18], [2, 22], [0, 22]], 250, 86, 22, 28); for (const x of [150, 172]) { lathe(H, M.brass, [[0, 0], [4, 0], [1, 2], [1.2, 16], [2.2, 17], [0, 17]], x, 86, 24, 16); cyl(H, M.ivory, x, 109, 24, .9, 12); }
+  // a big potted plant in the north-west corner and one by the arch
+  const plant = (x, z, s = 1) => { lathe(H, M.terracotta, [[0, 0], [9, 0], [12, 20], [13, 22], [11, 22], [0, 21]], x, 0, z, 20).scale.setScalar(s); for (let k = 0; k < 9; k++) { const a = k * 2.4, len = (34 + (k * 13) % 22) * s, g = group(H, x, 22 * s, z); g.rotation.set(0, a, .45 + (k % 3) * .22); const leaf = sph(g, M.leaf, 0, len / 2, 0, 4.5 * s, len / (9 * s), .25); leaf.castShadow = true; rod(g, M.leaf, V(0, 0, 0), V(0, len * .6, 0), .5 * s); } };
+  plant(30, 28, 1.25); plant(388, 372, .9);
+  // sunlight shafts: additive volumes from each west window along the sun direction (depth-tested, so walls and floor cut them)
+  { const dir = V(1, -.42, .34), L = 520, shaftM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffc37a).multiplyScalar(.03), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+    for (const [z0, z1] of [[52, 104], [106, 158], [242, 294], [296, 348]]) for (const [y0, y1] of [[62, 148], [152, 238]]) { const g = new THREE.BufferGeometry(), a = [[2, y0, z0], [2, y1, z0], [2, y1, z1], [2, y0, z1]], bq = a.map(p => [p[0] + dir.x * L, p[1] + dir.y * L, p[2] + dir.z * L]), v = [...a, ...bq].flat(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex([0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]); const m = new THREE.Mesh(g, shaftM); m.renderOrder = 5; H.add(m); }
+    S.shaftMaterial = shaftM; }
+  // kitchen: open shelf with crockery, a window sill herb pot, hanging pans; hall: coat pegs
+  box(H, M.honey, 600, 150, 12, 150, 3, 22); for (let i = 0; i < 7; i++) lathe(H, i % 2 ? M.ceramicBlue : M.ceramic, [[0, 0], [3, 0], [5, 6], [4.6, 6], [2.8, .8], [0, .8]], 540 + i * 19, 151.5, 13, 16);
+  for (let i = 0; i < 3; i++) { const x = 700 + i * 22; rod(H, M.iron, V(x, 176, 8), V(x, 150, 8), .5); cyl(H, M.iron, x, 138 - i * 2, 9, 9 + i * 1.5, 2).rotation.x = Math.PI / 2; }
 
   // ================= ATMOSPHERE: dust motes in the sun (dining) =================
   const r = rng(77), n = 220, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = 10 + r() * 400; pos[i * 3 + 1] = 118 + r() * 130; pos[i * 3 + 2] = 30 + r() * 340; }
