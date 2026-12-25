@@ -165,7 +165,7 @@ function tick(now){
 $('play').onclick=toggle;$('prev').onclick=()=>jump(frame-1);$('next').onclick=()=>jump(frame+1)
 $('seek').oninput=e=>jump(+e.target.value);$('rate').onchange=()=>{if(playing)sync()}
 for(let id of ['follow','path','ghost'])$(id).onchange=()=>draw(frame)
-$('reset').onclick=()=>{for(let [id,,,v] of defs)$(id).value=v;rebuild();jump(0)}
+$('reset').onclick=()=>{for(let [id,,,,v] of defs)$(id).value=v;rebuild();jump(0)}
 document.onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName)||e.target.tagName==='BUTTON'&&e.key===' ')return
 if(e.key===' '){e.preventDefault();toggle()}if(e.key==='ArrowLeft')jump(frame-1);if(e.key==='ArrowRight')jump(frame+1)}
 $('track').onchange=e=>{let file=e.target.files[0];if(!file)return;jump(0);source=false
