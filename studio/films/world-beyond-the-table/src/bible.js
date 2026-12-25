@@ -23,7 +23,7 @@ export const B = {
   ARCH: { x0: 150, x1: 270, z: 400 },                  // dining <-> hall archway
   KDOOR: { x0: 610, x1: 700, z: 400 },                 // kitchen <-> hall doorway
   CLOCK: { x: 210, z: 546 },                           // grandfather clock, against hall south wall, faces north (opposite the arch)
-  CONSOLE: { x: 762, z: 480, top: 78 },                // console table at the hall's east end; the bowling ball trophy sits here
+  CONSOLE: { x: 655, z: 541, top: 78 },                // console table on the hall's south wall, opposite the kitchen door (long axis along x); the bowling ball sits on it
   // helical staircase at the hall's west end. Open well in the middle.
   STAIR: { cx: -160, cz: 480, rIn: 60, rOut: 150, steps: 24, rise: 17.5, turns: 1.5 },
   FAN: { x: -160, y: 236, z: 480 },                    // ceiling fan over the well
@@ -70,8 +70,8 @@ export const B = {
     contact: { t: 13.58,  p: V(232, 79.2, 196) },
     counter: { t: 20.0,   p: V(436, 93.2, 200), v: V(190, -160, 0) },   // lands on counter just inside the hatch, heading east
     spoon:   { t: 43.10,  p: V(668, 54.2, 200), v: V(40, 430, 330) },   // leaves the spoon bowl: up and south toward the kitchen door
-    console: { t: 46.0,   p: V(748, 96, 482), v: V(120, -200, 60) },    // hits the bowling ball on the console
-    den:     { t: 75.2,   p: V(-300, -416.8, 470), v: V(-150, 0, -40) },// off the last stair, rolling west into the den
+    console: { t: 46.0,   p: V(655, 98, 529), v: V(-5, -150, 330) },    // strikes the bowling ball (centre (655, 91.3, 541), r 10.8) on the console
+    den:     { t: 75.2,   p: V(-290, -416.8, 455), v: V(-90, 0, -130) },// just off the last tread, rolling north-west across the den floor
     launch:  { t: 114.29, p: V(-104, -414, 480), v: V(-30, 1500, 0) },  // catapulted up the well
     end:     { t: 149.2,  p: V(292, 79.2, 214) },                       // at rest on the table again (final rest from T.STILL)
   },

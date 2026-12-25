@@ -57,6 +57,9 @@ export function buildHouse(ctx) {
   // gallery balustrade along x=0, z[482,558] (the open side south of the landing)
   for (let z = 486; z <= 556; z += 10) rod(H, M.brassDull, V(-2, 0, z), V(-2, 88, z), .9);
   rod(H, M.walnut, V(-2, 90, 482), V(-2, 90, 560), 2.6);
+  // balustrade + toe board along the landing's west edge (x=-110, z 400..474): beyond it is the open well
+  for (let z = 406; z <= 470; z += 10) rod(H, M.brassDull, V(-108, 0, z), V(-108, 88, z), .9);
+  rod(H, M.walnut, V(-108, 90, 400), V(-108, 90, 476), 2.6); box(H, M.walnutDark, -108, 3, 437, 3, 6, 74);
 
   // dining table (walnut), 4 chairs
   const Tb = B.TABLE, tg = group(H, Tb.cx, 0, Tb.cz); S.table = tg;
@@ -104,7 +107,7 @@ export function buildHouse(ctx) {
   const pend = group(cg, 0, 158, -9.5); S.clock.pendulum = pend;                  // rotate pend.rotation.z (about z) to swing
   rod(pend, M.brass, V(0, 0, 0), V(0, -84, 0), .6); cyl(pend, M.brass, 0, -88, 0, 7.5, 1.6).rotation.x = Math.PI / 2;
   box(cg, M.glass, 0, 104, -10.6, 26, 112, .4).castShadow = false;
-  const con = group(H, B.CONSOLE.x, 0, B.CONSOLE.z); S.console = con;
+  const con = group(H, B.CONSOLE.x, 0, B.CONSOLE.z); S.console = con; con.rotation.y = Math.PI / 2;
   box(con, M.walnut, 0, B.CONSOLE.top - 2, 0, 34, 4, 90); for (const sz of [-1, 1]) for (const sx of [-1, 1]) rod(con, M.walnut, V(sx * 13, 0, sz * 40), V(sx * 13, B.CONSOLE.top - 4, sz * 40), 1.8); box(con, M.walnutDark, 0, 20, 0, 30, 2.5, 84);
   for (const x of [120, 430, 690]) { lathe(H, M.brass, [[1, 0], [6, 2], [7, 10], [1.5, 12]], x, 176, 553, 16).rotation.x = -.5; sph(H, M.glow, x, 186, 549, 3.2).castShadow = false; }
   for (const [x, w, h] of [[90, 30, 40], [340, 44, 32], [470, 26, 36], [560, 50, 38]]) { box(H, M.walnutDark, x, 150, 558, w, h, 2); box(H, M.paper, x, 150, 557, w - 7, h - 7, 1.4); }
