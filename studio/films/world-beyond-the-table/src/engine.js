@@ -3,8 +3,9 @@
 import { THREE, V, clamp, makeMaterials, hash } from './lib.js';
 import B from './bible.js';
 import { buildHouse, updateHouse } from './house.js';
-import { SEQS } from './seq/index.js';
-import { createCat } from './cat.js';
+import { SEQS, FAILED } from './seq/index.js';
+import { group, ball as sphere } from './lib.js';
+let createCat; try { createCat = (await import('./cat.js')).createCat; } catch (e) { console.warn('CAT FAILED TO LOAD, using placeholder: ' + e.message); createCat = (ctx) => { const root = group(null, 150, 76, 196); sphere(root, ctx.M.black, 0, 14, 0, 14, 1, 1.6); return { root, setPose() {}, update() {} }; }; }
 
 const Q = new URLSearchParams(location.search);
 const W = +(Q.get('w') || 960), H = +(Q.get('h') || 540), MAXBLUR = +(Q.get('blur') ?? 5), MSAA = +(Q.get('msaa') ?? 4), SHADOW = +(Q.get('shadow') || 2048);
@@ -58,7 +59,7 @@ const M = makeMaterials(); M.skyCool = new THREE.MeshBasicMaterial({ color: new 
 const ctx = { THREE, scene, camera, M, B, shared: {}, ball: ballRoot, lights: { sun, hemi, key, points } };
 buildHouse(ctx);
 ctx.cat = createCat(ctx); scene.add(ctx.cat.root);
-for (const s of SEQS) s.build && s.build(ctx);
+for (const s of SEQS) { try { s.build && s.build(ctx); } catch (e) { console.warn(`BUILD FAILED ${s.id}: ${e.message}`); } }
 scene.traverse(o => { if (o.isMesh && o.material && o.material.transparent) o.castShadow = false; });
 
 function seqAt(t) { for (const s of SEQS) if (t >= s.t0 && t < s.t1) return s; return SEQS[SEQS.length - 1]; }
@@ -108,7 +109,7 @@ function applyCamera(c) {
   camera.fov = c.fov || 40; camera.near = c.near || 2; camera.far = c.far || 5000; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
 }
 function setTime(t) {
-  const s = seqAt(t); updateHouse(t, ctx); for (const q of SEQS) q.update && q.update(t, ctx);
+  const s = seqAt(t); updateHouse(t, ctx); for (const q of SEQS) { if (q.update) { try { q.update(t, ctx); } catch (e) { if (!q._warned) { q._warned = 1; console.warn(`UPDATE FAILED ${q.id}: ${e.message}`); } } } }
   const bs = poseBall(t); applyLook(t, s); const c = s.camera(t, ctx); applyCamera(c); return { s, c, bs };
 }
 
@@ -167,8 +168,17 @@ function check() {
   let prev = ballAt(0).p.clone(), lastMove = 0; for (let f = 1; f <= B.DURATION * 240; f++) { const t = f / 240, p = ballAt(t).p, sp = p.distanceTo(prev) * 240; if (sp > out.speedMax) out.speedMax = sp; if (sp > .02) lastMove = t; prev = p.clone(); }
   out.restFrom = lastMove; return out;
 }
-function info(t) { const st = setTime(t); return { seq: st.s.id, ball: ballRoot.position.toArray(), cam: camera.position.toArray(), fov: camera.fov, samples: blurSamples(t) }; }
+function info(t) { const st = setTime(t); return { seq: st.s.id, shot: st.c.shot || st.s.id, ball: ballRoot.position.toArray(), cam: camera.position.toArray(), fov: camera.fov, samples: blurSamples(t) }; }
 // is the ball inside the frame and unoccluded-ish? (projected position + size in px)
 function ballOnScreen(t) { setTime(t); const p = ballRoot.position.clone().project(camera), d = camera.position.distanceTo(ballRoot.position); return { x: (p.x + 1) / 2, y: (1 - p.y) / 2, inFront: p.z < 1, px: B.R / (d * Math.tan(camera.fov * Math.PI / 360)) * H }; }
-window.FILM = { draw, check, info, ballOnScreen, duration: B.DURATION, fps: B.FPS, frames: Math.round(B.DURATION * B.FPS), ctx, SEQS, B, W, H, ready: true };
+// per-frame survey for the test suite: shot ids, ball screen position/size, whether the ball is occluded (raycast from the camera)
+const ray = new THREE.Raycaster();
+function survey(step = 1) {
+  const rows = []; for (let f = 0; f < Math.round(B.DURATION * B.FPS); f += step) { const t = f / B.FPS, st = setTime(t); scene.updateMatrixWorld(true);
+    const p = ballRoot.position.clone().project(camera), d = camera.position.distanceTo(ballRoot.position), px = B.R / (d * Math.tan(camera.fov * Math.PI / 360)) * 1080;
+    let occl = false; if (st.bs.hidden !== true) { ray.set(camera.position, ballRoot.position.clone().sub(camera.position).normalize()); ray.near = camera.near; ray.far = d - B.R * 1.2; const hits = ray.intersectObjects(scene.children, true).filter(h => h.object.isMesh && h.object.visible && !(h.object.material && h.object.material.transparent) && h.object !== ballMesh); occl = hits.length > 0; }
+    rows.push([f, st.c.shot || st.s.id, +((p.x + 1) / 2).toFixed(3), +((1 - p.y) / 2).toFixed(3), +px.toFixed(1), occl ? 1 : 0, p.z < 1 ? 1 : 0]); }
+  return rows;
+}
+window.FILM = { draw, check, info, ballOnScreen, survey, FAILED, duration: B.DURATION, fps: B.FPS, frames: Math.round(B.DURATION * B.FPS), ctx, SEQS, B, W, H, ready: true };
 if (Q.get('t') !== null) draw(+Q.get('t'));

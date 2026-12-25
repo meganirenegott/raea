@@ -145,16 +145,16 @@ export function buildHouse(ctx) {
   for (let x = -860; x < -330; x += 88) box(H, M.walnutDark, x, Dn.ceil - 6, 480, 10, 12, 480);                   // ceiling beams
 
   // ================= ATMOSPHERE: dust motes in the sun (dining) =================
-  const r = rng(77), n = 420, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = 10 + r() * 400; pos[i * 3 + 1] = 40 + r() * 190; pos[i * 3 + 2] = 30 + r() * 340; }
+  const r = rng(77), n = 220, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = 10 + r() * 400; pos[i * 3 + 1] = 118 + r() * 130; pos[i * 3 + 2] = 30 + r() * 340; }
   const dg2 = new THREE.BufferGeometry(); dg2.setAttribute('position', new THREE.BufferAttribute(pos, 3)); S.dustBase = pos.slice();
-  S.dust = new THREE.Points(dg2, new THREE.PointsMaterial({ color: new THREE.Color(0xffe6b8).multiplyScalar(1.6), size: .7, sizeAttenuation: true, transparent: true, opacity: .22, depthWrite: false })); H.add(S.dust);
+  S.dust = new THREE.Points(dg2, new THREE.PointsMaterial({ color: new THREE.Color(0xffe6b8).multiplyScalar(1.6), size: .9, sizeAttenuation: true, transparent: true, opacity: .14, depthWrite: false })); H.add(S.dust);
   return H;
 }
 
 // ambient life that runs through the whole film regardless of sequence: fan, clock pendulum + hands, dust drift
 export function updateHouse(t, ctx) {
-  const S = ctx.shared; S.fan.rotation.y = -t * 5.2;
+  const S = ctx.shared, film = t; t = B.tau(t); S.fan.rotation.y = -9 * (t - 115.91);   // a blade points east at the fan hit (115.91)
   if (!S.clock.override) S.clock.pendulum.rotation.z = .16 * Math.sin((t - B.BEAT0) * Math.PI / (B.BEAT * 2.5)); // sequences may set S.clock.override=true and drive it
-  S.clock.minHand.rotation.z = -(.62 + t / 3600) * TAU; S.clock.hourHand.rotation.z = -(4.9 / 12) * TAU;
+  S.clock.minHand.rotation.z = -(.62 + film / 3600) * TAU; S.clock.hourHand.rotation.z = -(4.9 / 12) * TAU;
   const p = S.dust.geometry.attributes.position, b = S.dustBase; for (let i = 0; i < p.count; i++) { p.array[i * 3] = b[i * 3] + 6 * Math.sin(t * .11 + i); p.array[i * 3 + 1] = b[i * 3 + 1] + 5 * Math.sin(t * .07 + i * 1.7); p.array[i * 3 + 2] = b[i * 3 + 2] + 6 * Math.cos(t * .09 + i * .6); } p.needsUpdate = true;
 }

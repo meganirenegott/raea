@@ -73,7 +73,7 @@ export const B = {
     console: { t: 46.0,   p: V(655, 98, 529), v: V(-5, -150, 330) },    // strikes the bowling ball (centre (655, 91.3, 541), r 10.8) on the console
     den:     { t: 75.2,   p: V(-290, -416.8, 455), v: V(-90, 0, -130) },// just off the last tread, rolling north-west across the den floor
     launch:  { t: 114.29, p: V(-104, -414, 480), v: V(-30, 1500, 0) },  // catapulted up the well
-    end:     { t: 149.2,  p: V(292, 79.2, 214) },                       // at rest on the table again (final rest from T.STILL)
+    end:     { t: 149.2,  p: V(222.3, 79.2, 155.15) },                       // at rest on the table again (final rest from T.STILL)
   },
 };
 // helix helper for the staircase: angle th (rad, 0 = east, increasing = descending, towards south first), radius r
@@ -82,5 +82,12 @@ B.stair = (th, r) => V(B.STAIR.cx + r * Math.cos(th), -(th / (Math.PI * 2)) * 16
 B.rail = (th) => { const p = B.stair(th, B.STAIR.rIn); p.y += 92 + 2.2 + B.R; return p; };
 // tread i (1..23) spans angles [(i-1), i] * PI/8 and its top is at y = -i*17.5. The den floor (-420) follows tread 23.
 B.tread = (i) => ({ th0: (i - 1) * Math.PI / 8, th1: i * Math.PI / 8, y: -i * B.STAIR.rise });
+// World clock: the house's ambient motion (fan, pendulum, dust) runs on tau(t). It equals t except for the film's one
+// bullet-time passage (the glide from the clock to the table, 116.45-118.77), where the world runs at ~1/7 speed.
+{ const A = 116.45, Bq = 118.6, C = 118.77, slow = .14, sm = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
+  const rate = (t) => t < A ? 1 : t < A + .15 ? 1 - (1 - slow) * sm((t - A) / .15) : t < Bq ? slow : t < C ? slow + (1 - slow) * sm((t - Bq) / (C - Bq)) : 1;
+  let lost = 0; for (let t = A; t < C; t += .001) lost += (1 - rate(t)) * .001; const LOST = lost;
+  B.tau = (t) => { if (t <= A) return t; if (t >= C) return t - LOST; let x = A; for (let u = A; u < t; u += .002) x += rate(u) * .002; return x; };
+  B.rate = rate; }
 B.frame = (t) => Math.round(t * B.FPS);
 export default B;

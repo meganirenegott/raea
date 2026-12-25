@@ -123,14 +123,14 @@ export function makeMaterials() {
   const wood = T('wood', () => texWood(1)), planks = T('planks', () => texWood(2, 8)), noise = T('noise', () => texNoise(3, 48)), fine = T('fine', () => texNoise(4, 128, .25, .85));
   const fabric = T('fabric', () => texFabric()), carpet = T('carpet', () => texCarpet());
   const M = {
-    walnut: mat(0x6b3f22, { rough: .48, map: wood, rep: [1, 1], bump: .5 }),
-    walnutDark: mat(0x3d2414, { rough: .5, map: wood, bump: .5 }),
-    honey: mat(0xc98a45, { rough: .5, map: wood, bump: .5 }),
+    walnut: mat(0x6b3f22, { rough: .56, map: wood, rep: [1, 1], bump: .22 }),
+    walnutDark: mat(0x3d2414, { rough: .58, map: wood, bump: .22 }),
+    honey: mat(0xc98a45, { rough: .55, map: wood, bump: .25 }),
     oak: mat(0xa9773f, { rough: .55, map: wood }),
     floorUp: mat(0x9a6a3c, { rough: .42, map: planks, rep: [4, 4], bump: .8 }),
     floorDen: mat(0x4a3a30, { rough: .5, map: planks, rep: [5, 5], bump: .8 }),
     brass: mat(0xd9a441, { rough: .28, metal: 1, map: fine, bump: .15, env: 1.3 }),
-    brassDull: mat(0xa87e36, { rough: .5, metal: .9, map: noise, bump: .3 }),
+    brassDull: mat(0xa87e36, { rough: .55, metal: .9, map: noise, bump: .12 }),
     steel: mat(0xc9cdd2, { rough: .25, metal: 1, map: fine, bump: .1, env: 1.3 }),
     iron: mat(0x2a2c30, { rough: .65, metal: .6, map: noise, bump: .5 }),
     plaster: mat(0xe9dfcc, { rough: .92, map: noise, rep: [3, 3], bump: .3 }),
