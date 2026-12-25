@@ -1,13 +1,38 @@
-# The World Beyond the Table • production in progress
+# The World Beyond the Table · delivered film
 
-25 December 2026. Only meganirenegott/raea on feature/ball-film-chatgpt, studio/films/world-beyond-table-chatgpt. Do not merge, publish, force or inspect parallel productions. Isolated GitHub API workspace. Initial head 895fd923, fixed parent acb6985d. Last checked remote da648df9, then this correction pass. Read the head on the dedicated branch before updating it.
+25 December 2026 · private · no publication or merge
 
-Use the exact The Ball at Rest.m4a from [01 Source](https://drive.google.com/drive/folders/19T2eYfZm-e809yxuN0YA4FN_gmo1Xcs5) under media/. SHA256 d2ac86f2d50dc02d6c88b08c4fc22c2c85b5354f01ef97d7afcefa2f0bbe1af1. Duration 149.2135 s, 3581 frames at 24. Raea 0.1.17, GCC 14.2, FFmpeg 7.1.6 and Python 3.12.16 available. No hardware GPU.
+## State
 
-The [complete staging pass](https://drive.google.com/file/d/1Mp_TXrDMWnGI4JfXZqoFCdqmMchEScp9/view) covers every frame. Muted and scored reviews led to a higher table bounce, glass slide, shorter black keys, delayed last key, new horn throat and sight line, head-on bridge approach, lowered support, two-pass pendulum and exposed press gears. Story, sets, cat and cameras complete. The end returns to the beginning. Tests passed for the score, trajectory, cue order, 954 cat samples and selected clearances.
+Complete through final render, internal review, repairs, playback, delivery encodes and release kit. All 32 shots, 44 cues and 3,581 native images are complete. Inclusive frames 0–3580 correspond to 30 verified segments numbered 0–29. No pending frame ranges, shots or production work. Preserve the clean image and keep credits separate for a blind comparison. Do not inspect another production.
 
-Native 0–359 and 480–719 retained. Rerendering 360–479 and 720–1439. All remaining shots 1440–3580 queued or underway. Check work/native/*.json before resuming. This edit locks the scene. Use mkdir -p work out media, python cue.py, bash make.sh and JOBS=7 python run.py native to restart. If using the earlier staging build, set REDO=1 for chunks 3 and 6–11. Follow with python assemble.py native and bash thumb.sh. Outstanding release encodes, QA, companion materials and Drive uploads. Recheck film visibility near 75 and 87 seconds, the launch at 117.50 and all joins.
+The branch is feature/ball-film-chatgpt in meganirenegott/raea. Remain inside [studio/films/world-beyond-table-chatgpt](https://github.com/meganirenegott/raea/tree/feature/ball-film-chatgpt/studio/films/world-beyond-table-chatgpt). Fixed reference acb6985dde1c1828184cce6ca1443b905f0d4707, prepared branch 895fd923c6bb2292bea0d0736a9871cc40e3c7a1. The last verified build, tests and manifest are in [d6003a5d31d0422d191b0db603eb78d6adda23e9](https://github.com/meganirenegott/raea/commit/d6003a5d31d0422d191b0db603eb78d6adda23e9). The next commit updates this handoff only. Verify the branch tip before future edits. Never force or reset.
 
-At b76f68c7 plus this increment, 25 December 2026 15:39 Pacific. Native frames 0–1319, 1440–1919 and 2040–2159 have finished their revised passes. All other frames are pending or rendering. No flagged occlusion below 70 percent among the first 2629 logged images. Thumbnail archived in 03 Release. Use the commands in README.md for resumption. Next finish the 30 chunks, audit the final joins and outputs and package the guide and release kit. No public action.
+## Private archive
 
-Latest verified remote aa6c9bb5 with 32-shot map and 29 English captions. [Restorable code checkpoint](https://drive.google.com/file/d/1jh45Jmk8buysrgN1YTGRGXaTINOv63W2/view) archived and checksum verified. Source, score chart, animatic and thumbnail also match their Drive MD5 values. Over 3400 frame logs. Last active ranges in 2400–2759 and 3240–3580. After the render follow README.md, verify all exports, deliver and archive.
+- [01 Source](https://drive.google.com/drive/folders/19T2eYfZm-e809yxuN0YA4FN_gmo1Xcs5) holds the supplied The Ball at Rest.m4a. SHA-256 d2ac86f2d50dc02d6c88b08c4fc22c2c85b5354f01ef97d7afcefa2f0bbe1af1. Use the complete 149.2135-second decode. No other track or Foley.
+- [02 Production](https://drive.google.com/drive/folders/1ldzh5iIr7haUE5slzNzis2pZS-iZE4os) holds the animatic, earlier checkpoint, master in five parts and source ZIP with verification logs. The staging pass predates final corrections.
+- [03 Release](https://drive.google.com/drive/folders/1tQh_BFU2ehjlXVySR1YWLKf25OU6Q4IW) holds the three upload parts, [single-file 1080p screening copy](https://drive.google.com/file/d/146c6GICrjp5kjGD3nbhfDPuZgH0bnGfa/view), [540p preview](https://drive.google.com/file/d/1ntl_kMvMdY-o8lZeRxHHRnArgZIf5aUV/view), captions, stills, thumbnail, illustrated guide, publishing notes and quality review. The single-file master and upload are also attached to the delivery conversation.
+
+## Screen or restore
+
+Use the screening link for immediate viewing. For exact file recovery put the matching .parts.json, all .mp4.partNN files and restore.py in a fresh folder. Run the commands there. The output will be the upload or the master depending on which set is present.
+
+```bash
+python3 restore.py
+sha256sum *.mp4
+```
+
+Upload SHA-256 is 3e046435fb0de0e4709dfb4a489642ccf557dd82bdd7a4647cb5ff75a479ff12. Master SHA-256 is 7643ceaddcd4eeeec2acc7dac20dcfddbca192f095f5888061be3f5c8a163b96. Both reconstructions matched byte for byte. No rerender is needed.
+
+To reproduce, restore the recording under media/ in this directory and use the full command sequence in README.md. The render used GCC 14.2 with OpenMP, Python 3.12.16 and FFmpeg 7.1.6. Raea 0.1.17 was used for analysis. The committed cue map is sufficient for production. To recheck an existing upload inside out/ with the reference recording present, run the following.
+
+```bash
+python verify.py out/The-World-Beyond-the-Table-ChatGPT.mp4
+```
+
+## Decisions and evidence
+
+NOTES.md explains the continuous miniature house, false reach, lever reversals and final return. The full staging pass led to changes at the table edge, glass, keyboard, horn, bridge, pendulum and press. Three renderer builds supplied the selected segments during these repairs. The version identifiers are in manifest.json. Comparing 33 selected pictures from earlier builds with the final source at 320 × 180 yielded a maximum channel difference of one code value. Rebuilds are visually reproducible, with no guarantee of identical bytes across machines.
+
+All four copies passed full decode and timing validation. The upload played at ten positions in FFplay. The trajectory, cat and selected clearance tests passed. See Quality.md for limits on collision simulation, fine detail, squash timing and internal review. The guide covers all twelve animation principles. No known blocking defect remains. Confirm music permissions and artist attribution before any future public release. No release action is authorized.
