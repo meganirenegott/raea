@@ -125,6 +125,9 @@ def picture_pass(path):
     cmd = [*FF, path, "-map", "0:v:0", "-vf", f"scale={W}:{H}:flags=area,format=rgb24",
            "-fps_mode", "passthrough", "-f", "rawvideo", "pipe:1"]
     prev, rows = None, []
+    positions = sorted((ROOT/'work'/'v3-native').glob('[0-9]*.log'))
+    coords = np.vstack([np.loadtxt(t) for t in positions]) if positions else None
+    local=[]
     blank, exact, still, red = flags = [[], [], [], []]
     with tempfile.TemporaryFile(dir=ROOT/"work") as errors, sp.Popen(cmd, stdout=sp.PIPE, stderr=errors) as p:
         try:
@@ -135,6 +138,17 @@ def picture_pass(path):
                 if len(buf) != W*H*3:
                     raise RuntimeError("Incomplete decoded RGB picture")
                 prev, metrics, marks = inspect_frame(buf, prev)
+                if coords is not None:
+                    cx,cy,rad=coords[len(rows),4:7]*W/2560
+                    x0,x1=max(0,int(cx-rad-1)),min(W,int(cx+rad+2))
+                    y0,y1=max(0,int(cy-rad-1)),min(H,int(cy+rad+2))
+                    rc,gc,bc=prev[y0:y1,x0:x1].transpose(2,0,1)
+                    yy,xx=np.ogrid[y0:y1,x0:x1]
+                    field=((xx+.5-cx)**2+(yy+.5-cy)**2)<=rad**2
+                    colored=field&(rc>75)&(10*rc>19*gc+90)&(10*rc>17*bc+100)
+                    ii,jj=np.nonzero(colored)
+                    offset=np.hypot(jj.mean()+x0+.5-cx,ii.mean()+y0+.5-cy)/rad if len(ii) else 9
+                    local.append([round(len(ii)/max(1,int(field.sum())),5),round(float(offset),5)])
                 for group, mark in zip(flags, marks):
                     if mark:
                         group.append(len(rows))
@@ -152,7 +166,7 @@ def picture_pass(path):
         "low_motion_12plus": ranges(still, minimum=12, previous=1),
         "vermilion_component_under_6px": ranges(red),
     }
-    return dict(decoded_frames=len(rows), review_size=[W,H], identical_pairs=len(exact),
+    return dict(decoded_frames=len(rows), projected_region=local, review_size=[W,H], identical_pairs=len(exact),
                 min_vermilion_component_px=min((r[4] for r in rows), default=0),
                 review_ranges=issues,
                 largest_changes=sorted(range(1,len(rows)), key=lambda i: -rows[i][2])[:24],
