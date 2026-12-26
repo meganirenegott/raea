@@ -305,6 +305,40 @@ inline Pose pose(float t){
     p.hand+=V(2.107f*follow*(2-follow)+.078f*pulse(d,0,.035f,.047f,.099f),-.635f*smooth(.0f,.312f,d)+.168f*sinf(PI*follow),.683f*follow);
     float step=smooth(-.172f,.357f,d);
     p.other=V(-6.09f+6.31f*step,.435f+1.025f*sinf(PI*step),-4.39f+1.69f*step);
+    // Repeated low returns. The chest goes first, the wrist snaps past it,
+    // and the bell on the collar lags behind. Rear pads remain planted.
+    if(t<12.98f){
+        float response=1-smooth(12.53f,12.98f,t);
+        V target=opening(std::max(0.f,t-.055f));
+        p.open=mix(p.open,.887f+.09f*p.open,response);
+        p.gx=mix(p.gx,.055f+.116f*target.z/6.f,response);
+        p.gy=mix(p.gy,-.105f+.046f*(target.y-1.f),response);
+        p.yaw=mix(p.yaw,1.08f-.053f*target.z+.06f*target.x/7.f,response);
+        p.roll+=.124f*response*target.z/6.f;
+        for(int frame:{4,34,84,164,244}){
+            float dt=t-frame/24.f;
+            float prep=pulse(dt,-.509f,-.29f,-.25f,-.156f);
+            float strike=pulse(dt,-.26f,.041f,.106f,.44f);
+            float throwBody=pulse(dt,-.39f,.034f,.18f,.54f);
+            float pivot=pulse(dt,-.3f,.058f,.08f,.445f);
+            p.chest+=V(1.77f*throwBody-.43f*prep, -.289f*throwBody,.63f*pivot);
+            p.hip+=V(.55f*throwBody-.16f*prep,-.21f*prep,.208f*pivot);
+            p.head+=V(1.374f*throwBody-.34f*prep,-.411f*throwBody+.244f*prep,.315f*pivot);
+            p.roll+=.138f*prep-.064f*strike;
+            p.open-=.16f*throwBody;
+            p.dilate+=.134f*prep;
+            p.swat*=1-pulse(dt,-.27f,-.145f,.134f,.36f);
+            p.air+=.354f*pivot;
+            p.reach+=.24f*throwBody;
+            V distal=V(-1.959f,1.07f,-.014f);
+            distal.x+=4.08f*std::min(dt,0.f)+(frame==34?.255f:frame==244?.433f:.642f)*smooth(0,.113f,dt);
+            distal.z+=.22f*smooth(.01f,.17f,dt);
+            distal.y+=.56f*pulse(dt,-.403f,-.219f,-.156f,-.01f);
+            p.hand=mix(p.hand,distal,pulse(dt,-.377f,0,.126f,.46f));
+            p.hand.y+=.63f*prep+.32f*pulse(dt,.032f,.18f,.22f,.38f);
+            p.hand.y=std::max(p.hand.y,.435f);
+        }
+    }
     return p;
 }
 inline void tail(float t,Pose p){
@@ -370,6 +404,7 @@ inline void stride(float t,Pose p){
         // Front leg: scapula tracks hand, elbow folds toward ribcage.
         V hand=s>0?p.hand:p.other;
         float step=s>0?pulse(d,-.304f,-.14f,.111f,.312f):pulse(d,-.17f,.01f,.172f,.36f);
+        if(s>0)for(int frame:{4,34,84,164,244})step=std::max(step,pulse(t-frame/24.f,-.34f,-.08f,.09f,.43f));
         float raise=std::max(step,s>0?p.swat:0.f);
         float yaw=s>0?-.19f*(1-step):-.29f;
         float pitch=s>0?-.243f*p.swat+.28f*pulse(d,-.286f,-.126f,-.111f,-.021f):-.272f*step;

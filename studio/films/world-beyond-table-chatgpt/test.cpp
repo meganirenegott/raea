@@ -1,13 +1,20 @@
 #include "film.h"
 #include <cassert>
 int main(){
- float maxstep=0;
+ vector<float> speeds;
+ float dist=0;
  for(int f=0;f<=3580;f++){
   float t=f/24.f; V p=path(t); assert(isfinite(p.x+p.y+p.z));
-  if(f<=325 || f>=3573)assert(len(p-V{0,1,0})<.0001);
-  if(f>325 && f<3573)assert(len(p-V{0,1,0})>.000001);
-  if(f)maxstep=std::max(maxstep,len(p-path((f-1)/24.f)));
+  if(f<=4 || f>=3573)assert(len(p-V{0,1,0})<.0001);
+  if(f>4 && f<=3573){
+    float d=len(p-path((f-1)/24.f));
+    assert(d>1.e-5 && d<3.6f);
+    dist+=d;speeds.push_back(d*24);
+  }
   V deform=scaleBall(t);assert(fabs(deform.x*deform.y*deform.z-1)<.0001);
+  assert(abs(len(axis(t))-1)<.0001f);
  }
- printf("3581 samples, max step %.3f\n",maxstep);assert(maxstep<3.0);
+ sort(speeds.begin(),speeds.end());
+ printf("distance %.1f mean %.2f median %.2f peak %.2f\n",dist,dist*24/speeds.size(),speeds[speeds.size()/2],speeds.back());
+ assert(speeds[speeds.size()/2]>=28 && dist>=4000);
 }

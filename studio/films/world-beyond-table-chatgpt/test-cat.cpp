@@ -28,8 +28,8 @@ int main(){
   assert(mesh.size()<55000);mx=max(mx,float(mesh.size()));
   assert(chain.empty());
   if(mind<D){D=mind;F=i;}
-  if(i>=324&&i<=331)printf("f %d d %.6f\n",i,mind);
-  if(i==325)assert(fabs(mind-1)<.008f);else assert(mind>1);
+  if(mind<1.10f||i<=6)printf("f %d d %.6f\n",i,mind);
+  if(i==4||i==34||i==84||i==164||i==244||i==325)assert(fabs(mind-1)<.008f);else assert(mind>1);
  }
  printf("samples 954; min table y %.6f frame %d; min normalized distance %.6f frame %d; peak %.0f tris\n",low,lowframe,D,F,mx);
  assert(low>=-.001f);

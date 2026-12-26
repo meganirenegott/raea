@@ -18,7 +18,7 @@ void frame(int f,int w){
  machine(t,p);
  #endif
  assert(chain.empty());
- oval(orb,rubberSize,Mat(0xf6220d,RUBBER),R(),76,44);
+ oval(orb,rubberSize,Mat(0xf6220d,RUBBER),R(),112,64);
  Shot lens=shot(t,p);camera::haze=smooth(35,74,t)*(1-smooth(107,124,t));
  float prev=t-1/24.f;
  V delta=lens.eye-shot(prev,path(prev)).eye;
