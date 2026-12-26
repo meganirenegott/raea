@@ -315,7 +315,7 @@ inline Pose pose(float t){
         p.gy=mix(p.gy,-.105f+.046f*(target.y-1.f),response);
         p.yaw=mix(p.yaw,1.08f-.053f*target.z+.06f*target.x/7.f,response);
         p.roll+=.124f*response*target.z/6.f;
-        for(int frame:{4,34,84,164,244}){
+        for(int frame:{4,34}){
             float dt=t-frame/24.f;
             float prep=pulse(dt,-.509f,-.29f,-.25f,-.156f);
             float strike=pulse(dt,-.26f,.041f,.106f,.44f);
@@ -404,7 +404,7 @@ inline void stride(float t,Pose p){
         // Front leg: scapula tracks hand, elbow folds toward ribcage.
         V hand=s>0?p.hand:p.other;
         float step=s>0?pulse(d,-.304f,-.14f,.111f,.312f):pulse(d,-.17f,.01f,.172f,.36f);
-        if(s>0)for(int frame:{4,34,84,164,244})step=std::max(step,pulse(t-frame/24.f,-.34f,-.08f,.09f,.43f));
+        if(s>0)for(int frame:{4,34})step=std::max(step,pulse(t-frame/24.f,-.34f,-.08f,.09f,.43f));
         float raise=std::max(step,s>0?p.swat:0.f);
         float yaw=s>0?-.19f*(1-step):-.29f;
         float pitch=s>0?-.243f*p.swat+.28f*pulse(d,-.286f,-.126f,-.111f,-.021f):-.272f*step;

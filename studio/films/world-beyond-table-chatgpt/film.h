@@ -11,133 +11,98 @@ float lever(float t){
  float u=t-LEVER;
  return .56f*smooth(0,.195f,u)*(1-smooth(.21f,.61f,u))+tail(u-.61f,-.125f,18,3);
 }
-float arm(float t){
- return -.78f*smooth(HIT,HIT+.245f,t)*(1-smooth(HIT+.255f,HIT+.89f,t))+tail(t-HIT-.89f,.12f,16,3);
-}
-V pan(float t){
- float f=t*24,u=lerpTime(694,804,f);
- // The cross section of the spoon is a paraboloid. A fast rim run with
- // a decreasing radius, then one final stroke of the lever on the downbeat.
- float a=PI+2*PI*(10*u+.72f*u*u);
- float r=1.87f-.42f*u-.37f*smooth(782,803,f);
- float b=lerpTime(804,808,f);
- a+=b*2.64f;
- V p=bowl+V(r*cos(a),1+.126f*r*r,.94f*r*sin(a));
- return pivot+rz(lever(t))*(p-pivot);
-}
-float cableZ(float x){return 1.8f+4.1f*sin((x-39)*.073f);}
-float cableY(float x){return 16.3f+.026f*(x-39)+.56f*sin((x-39)*.12f);}
-float bed(float x){return -14.f+.72f*square((x-281)*.21f);}
-float hornY(float r){return -9+5.4f*square((r-1.35f)/6.4f);}
-constexpr float Mouth=1497/24.f, Throat=1784/24.f, Exit=1794/24.f;
-V horn(float t){
- float u=lerpTime(Mouth,Throat,t);
- // Constant tangential speed as the radius shrinks. Phase changes accelerate
- // from a lap in four beats to a lap in two. The final hook drops into the tube.
- float r=8.48f-5.35f*u;
- float a=PI+2*PI*(14.1f*logf(8.48f/r));
- r*=1-smooth(1779,1784,t*24);
- float d=max(0.f,r-1.35f);
- return {171+r*cos(a),hornY(d+1.35f)+sqrt(1+square(.264f*d))+.34f*(1-smooth(0,.078,u)),r*sin(a)};
-}
-// A folding ribbon of oak slats, seen edge-on, overhead and then along its length.
-// Five straightaways are joined by banked hairpins with tangent entry and exit.
-V runway(float u){
- constexpr float r=6.25f,L=57,turn=r*PI;
- float s=u*(5*L+4*turn),x=178,z=50;
- for(int j=0;j<5;j++){
-  float d=j%2?-1:1;
-  if(s<=L||j==4){x+=d*s;break;}
-  x+=d*L;s-=L;
-  if(s<=turn){float a=s/r; x+=d*r*sin(a);z-=r*(1-cos(a));break;}
-  z-=2*r;s-=turn;
- }
- // Keep the last lane away from the wheel until the tangent point.
- x-=10*smooth(.84,1,u);
- return {x,-11-10*u,z};
-}
-V chute(float u){
- float a=PI*u*.89f;
- return {171+7*u+6.5f*sin(2*PI*u),-15+4*u-1.8f*sin(a)+1.8f*sin(.89f*PI)*smooth(.86,1,u),50*u};
-}
-V wheel(float u){
- float a=u*6*PI+.13f*sin(6*PI*u);
- return {225+10*sin(a)+6*u,-11-10*cos(a),5*u};
-}
-float swing(float t){
- float f=t*24.f;
- return .065f-.99f*smooth(2252,2268,f)*(1-smooth(2337,2347,f))+.64f*(smooth(2250,2252,f)-smooth(2252,2260,f))+tail(t-CHIME,.55f,4,1.4f);
-}
 #include "opening.h"
-#include "flights.h"
-#include "home.h"
-#include "arcade.h"
-#include "keys.h"
-V path(float t){
- if(t<=PAW)return opening(t);
- auto k=[&](float a,float b){return lerpTime(a,b,t);};
- if(t<=PAW||t>=END)return {0,1,0};
- float f=t*24;
- if(f<694)return travel(f,kitchenRun);
- if(f<808)return pan(t);
- if(f<818)return fly(lerpTime(808,818,f),pan(808/24.f),chinaRun[1].p,2.9);
- if(t<KEYS)return travel(f,chinaRun);
- if(t<EJECT)return keyboard(t);
- if(t<Mouth)return fly(k(EJECT,Mouth),{151.16,-7,0},horn(Mouth),8.9);
- if(t<Throat)return horn(t);
- if(t<Exit)return mix(V(171,-8,0),chute(0),k(Throat,Exit));
- if(t<BRIDGE)return chute(k(Exit,BRIDGE));
- if(t<LOOP)return runway(k(BRIDGE,LOOP));
- if(t<OUT)return wheel(k(LOOP,OUT));
- if(t<REST)return travel(f,drums);
- if(t<HIT)return arcade(t);
- if(t<HIT+.2f)return peg+rz(arm(t))*(V(282.6,bed(282.6),0)-peg);
- if(t<CABLE)return fly(k(HIT+.2f,CABLE),path(HIT+.19999f),{246,cableY(246),cableZ(246)},20.8f)+V(0,0,20.f*arc(k(HIT+.2f,CABLE)));
- if(t<REPRISE){float u=k(CABLE,REPRISE),x=246-207*(u+.045f*arc(u));return {x,cableY(x),cableZ(x)};}
- return home(f);
+struct Mark {int f;V p;float h=0,s=.18f;};
+template<size_t N> V poseAt(float f,const Mark (&m)[N]){
+ for(int i=1;i<N;i++)if(f<=m[i].f)return fly(lerpTime(m[i-1].f,m[i].f,f),m[i-1].p,m[i].p,m[i-1].h);
+ return m[N-1].p;
 }
+template<size_t N> V squashAt(float f,const Mark (&m)[N]){
+ float s=1;for(auto a:m){float d=f-a.f;if(d>=0&&d<5)s+=a.s*(-(1-smooth(.1,1.68,d))+.53*arc(lerpTime(1.33,4.8,d)));}
+ return {1/sqrt(s),s,1/sqrt(s)};
+}
+Shot chase(V p,V eye,float lead,float deg=43,float roll=0,float lift=0){return {p+eye,p+V(lead,lift,0),deg,roll};}
+#include "entry.h"
+#ifdef GARDEN
+#include "garden.h"
+#endif
+#ifdef KITCH
+#include "supper.h"
+#endif
+#ifdef ATELIER
+#include "atelier.h"
+#endif
+#ifdef VOYAGE
+#include "voyage.h"
+#endif
+#ifdef RETURN
+#include "ascent.h"
+#endif
+// The origin of each set and its placement in the unrolled route.
+struct Stage {V off;};
+Stage stage(int f){
+ if(f<240)return {{}};
+ if(f<680)return {{263,-39,0}};
+ if(f<1200)return {{704,-39,0}};
+ if(f<1800)return {{1220,-39,0}};
+ if(f<2520)return {{1892,-36,0}};
+ return {{2676.8,-33,0}};
+}
+int frameOf(float t){return std::clamp(int(roundf(t*24)),0,3573);}
+V localPath(int f){
+ if(f<240)return Entry::path(f);
+#ifdef GARDEN
+ if(f<680)return Garden::path(f);
+#endif
+#ifdef KITCH
+ if(f<1200)return Supper::path(f);
+#endif
+#ifdef ATELIER
+ if(f<1800)return Atelier::path(f);
+#endif
+#ifdef VOYAGE
+ if(f<2520)return Voyage::path(f);
+#endif
+#ifdef RETURN
+ if(f>=2520)return Ascent::path(f);
+#endif
+ return {float(f),1,0};
+}
+V path(float t){int f=frameOf(t);return localPath(f)+stage(f).off;}
 V scaleBall(float t){
- float s=1,h=1; if(t>=KEYS&&t<EJECT){s=keySquash(t);return {1/sqrt(s),s,1/sqrt(s)};} if(t<=PAW)s=openingSquash(t);
- if(t>PAW&&t<KEYS){
-  s=t*24<804?impulse(t*24,kitchenRun):impulse(t*24,chinaRun);
-  h-=.24f*arc(lerpTime(PAW,PAW+.13f,t));
-  return {h/sqrt(s),s/sqrt(h),1/sqrt(s*h)};
- }
- if(t>=REPRISE){
-  for(auto h:{V(3139,.21),V(3459,.19),V(3524,.095),V(3534,.079)}){
-   float d=t*24-h.x;
-   if(d>=0&&d<3)s-=h.y*(1-smooth(.1f,1.55f,d));
-  }
-  return {1/sqrt(s),s,1/sqrt(s)};
- }
- if(t>=REST&&t<HIT){s=arcadeSquash(t);return {1/sqrt(s),s,1/sqrt(s)};}
- for(auto hit:{V(TEA,.28),V(PIN,.32),V(CHINA,.18),V(SPOON,.22),V(LEVER+.05f,.24),V(PLATE,.26),V(PLATE2,.21),V(PLATE3,.21),V(KEYS,.27),V(TRIP,.31),V(EJECT-.1f,.23),V(BELL,.1),V(BRIDGE,.16),V(CHIME,.25),V(REST,.2),V(HIT+.03f,.32),V(CABLE,.23),V(LAND,.33),V(AGAIN,.25),V(136.55,.16),V(138.31,.09),V(139.55,.048)}){
-  float u=t-hit.x;
-  if(u>=0&&u<.32f)s+=hit.y*(-(1-smooth(.025,.125,u))+.42f*arc(lerpTime(.103,.32,u)));
- }
- h-=.29f*arc(lerpTime(PAW,PAW+.145f,t));
- return {h/sqrt(s),s/sqrt(h),1/sqrt(s*h)};
+ int f=frameOf(t);
+ if(f<240)return Entry::size(f);
+#ifdef GARDEN
+ if(f<680)return Garden::size(f);
+#endif
+#ifdef KITCH
+ if(f<1200)return Supper::size(f);
+#endif
+#ifdef ATELIER
+ if(f<1800)return Atelier::size(f);
+#endif
+#ifdef VOYAGE
+ if(f<2520)return Voyage::size(f);
+#endif
+#ifdef RETURN
+ if(f>=2520)return Ascent::size(f);
+#endif
+ return {1,1,1};
 }
-// Integrate angular displacement from contact travel. Coast in the air.
 V axis(float t){
  static V axes[3581];static bool once=false;
  if(!once){
-  V q=unit(V(-.68,1,.29));V w;
+  V q=unit(V(-.68,1,.29)),w;
   for(int i=0;i<=3580;i++){
-   float a=i/24.f;V d=path(a)-path(a-1/24.f);
-   if(a>4/24.f&&a<=END){
-    if(a>LOOP&&a<=OUT)w={0,0,-len(d)};
-    else if(a>=HIT+.24f&&a<CABLE)w={.01,0,.41};
-    else if(a>=3119/24.f&&a<LAND)w={0,0,.72};
-    else if(a>LEVER+.18f&&a<PLATE)w={.014f,0,-.224f};
-    else w={d.z,0,-d.x};
+   V d=path(i/24.f)-path((i-1)/24.f);
+   if(i==240||i==680||i==1200||i==1800||i==2520)q=unit(V(.18,1,.32));
+   if(i>4&&i<=3573){
+    w=V(d.z,0,-d.x);
+    if(i>=240)w=w*min(1.f,1.16f/max(.001f,len(w)));
     q=unit(rz(w.z)*rx(w.x)*q);
    }
-   // Impacts at the piano and clock change the spin axis.
-   if(i==1043)q=unit(V(-.2736419737,.9598689079,-.0614146963));
-   if(i==2426)q=unit(V(.1689539105,-.3789459765,-.9098650217));
    axes[i]=q;
   }once=true;
  }
- return axes[std::clamp(int(roundf(t*24)),0,3580)];
+ return axes[frameOf(t)];
 }

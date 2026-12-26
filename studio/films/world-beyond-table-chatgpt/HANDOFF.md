@@ -1,35 +1,14 @@
-# The World Beyond the Table · second cut
+# The World Beyond the Table · third cut in progress
 
-25 December 2026. Private production. Megan approved the visual style and camera direction and wanted the old rail ride to set the ordinary speed, with a crisper image and motion until the music dies away. Preserve both cuts for comparison. Never inspect another production, publish the film or merge the branch.
+25 December 2026. Keep the film private. Only use feature/ball-film-chatgpt in studio/films/world-beyond-table-chatgpt. Never inspect other production work or publish or merge. The second cut remains available at [e7eb85c](https://github.com/meganirenegott/raea/commit/e7eb85cb50e1ea6ba00126fc3f77aa6231cced91) and in the 04 V2 folder. Older documentation and manifests are for V2 until replaced at final verification.
 
-## Current state
+Megan approved the pace but asked for progress through more locations, richer cartoon reactions and the original table at the end. The 3D route now traverses the study, stairs, conservatory, kitchen, music room, sewing loft, laundry, theater, nursery and bath in frames 0–2519. An overhead route back to the original wooden table is in development. Preserve the opening layout exactly. The revised pass has two paw strikes and only one short reversal on the table.
 
-The complete second cut has 3,581 frames at 24 fps. Frames 0–3580 are rendered and verified in 30 contiguous chunks. All 74 shots and 52 principal cue ranges are covered. No shots remain. First contact is at frame 4 and the last movement resolves at 3573. Six paw strikes lead to the counter, a spoon rescue, a keyboard volley, a fast horn spiral, a collapsing bridge, three loops, clock pinball, the original overhead rail and the new home race. The natural stopping point is the end of the last low resonance.
-
-- Work only on feature/ball-film-chatgpt in [the ChatGPT production directory](https://github.com/meganirenegott/raea/tree/feature/ball-film-chatgpt/studio/films/world-beyond-table-chatgpt). The baseline is acb6985dde1c1828184cce6ca1443b905f0d4707. The first cut is preserved at [2c3482b](https://github.com/meganirenegott/raea/commit/2c3482b23b7a5f9c0c589f7554040ca989a92211) and in the older private folders. Check the live branch head on resumption and preserve subsequent changes. Never reset or force.
-- The verified release source and manifest are at [10c1adbd4d4d594f971b5895b4355a05fe8b0eac](https://github.com/meganirenegott/raea/commit/10c1adbd4d4d594f971b5895b4355a05fe8b0eac). The following commit updates this handoff. Verify the branch tip before making changes.
-- [Original recording](https://drive.google.com/drive/folders/19T2eYfZm-e809yxuN0YA4FN_gmo1Xcs5) holds The Ball at Rest.m4a. Use the complete 149.2135-second take with SHA-256 d2ac86f2d50dc02d6c88b08c4fc22c2c85b5354f01ef97d7afcefa2f0bbe1af1. No other sound was added.
-- [V2 release](https://drive.google.com/drive/folders/1I01uvw8YhVG3PapcGQRmz3Y53bjgId1M) holds the [single-file 1080p screening copy](https://drive.google.com/file/d/1lCfanDmXUZus6AN-X00e2_bTxjmvq7ny/view), 1440p upload in six parts, music captions, clean thumbnail, stills, guide and review. The single-file 1440p upload is attached in the delivery conversation.
-- [V2 production](https://drive.google.com/drive/folders/1Se_INcOez92ExRXQqo5FijDsJ5fVXdKp) holds the master in eight parts, the interim checkpoint and a source ZIP with tests and per-frame evidence. Use the Source ZIP for the final build. The Quickstep checkpoint predates encoding and includes partial evidence.
-
-## Recovery
-
-For the exact master or upload, download the matching .parts.json, .mp4.partNN files and restore.py into an empty folder. Run the command there. It checks each part, the total byte count and the final SHA-256.
+Use [V3](https://drive.google.com/drive/folders/1IXMTxDbWPlVaLXLvSS8C0qBcySHA4t6Y) and the recording in [01 Source](https://drive.google.com/drive/folders/19T2eYfZm-e809yxuN0YA4FN_gmo1Xcs5). Verify The Ball at Rest.m4a against d2ac86f2d50dc02d6c88b08c4fc22c2c85b5354f01ef97d7afcefa2f0bbe1af1. The current motion code still includes the original work/cues.h from cue.py pending replacement of the editorial data. Native chunks are generated in work/v3-native and remain restartable by number. Run the commands below only for this checkpoint. Blocks 21–29 and release QA are outstanding. Keep all changes inside the dedicated branch and directory.
 
 ```bash
-python3 restore.py
+mkdir -p work media out
+python cue.py
+g++ -std=c++17 -O3 -march=native -ffast-math -fopenmp -DGARDEN -DKITCH -DATELIER -DVOYAGE main.cpp -o work/film
+JOBS=7 python run.py native {0..20}
 ```
-
-For a fresh build use README.md. The toolchain is GCC 14.2 with C++17, OpenMP, FFmpeg 7.1.6, Python 3.12 and the packages listed there. The release has no external 3D asset dependencies. Restore the private recording in media first. The initial commands from the production directory follow.
-
-```bash
-mkdir -p media work out
-sha256sum 'media/The Ball at Rest.m4a'
-bash test.sh
-bash make.sh
-JOBS=7 python run.py native
-bash release.sh
-bash final-check.sh
-```
-
-See Quality.md for the measured limits and tests. The H.264 master is native 1440p. The high speed can reveal stepping at 24 fps. Publication was not authorized. The next decision belongs to Megan after screening. No public channel credit or music rights were inferred.

@@ -4,7 +4,7 @@ from pathlib import Path
 mode=sys.argv[1]
 w=240 if mode=='animatic' else 2560
 h=w*9//16
-base=Path('work')/('v2-'+mode)
+base=Path('work')/('v3-'+mode)
 base.mkdir(exist_ok=True)
 exe=Path(os.getenv('FILM','work/film'))
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()

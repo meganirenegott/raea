@@ -2,17 +2,13 @@
 // Three antique tap bells for the maker's desk. An off-centre strike
 // makes the return unpredictable. Contact times are in the film's 24 fps clock.
 namespace Rally {
-constexpr int serves[]={4,34,84,164,244,325};
+constexpr int serves[]={4,34};
 constexpr V bells[]={{15.62f,1,3.66f},{2.48f,1,-8.28f},{3.82f,1,8.62f}};
 constexpr float lip=1.39f;
 struct Tap {int f; int target; float height;};
 // A -1 is a paw. The other strikes are the three bells.
 constexpr Tap taps[]={{4,-1,.29},{14,0,.77},{24,2,.92},{34,-1,1.13},
- {44,2,.79},{54,1,.69},{64,2,1.12},{74,0,.86},{84,-1,1.25},
- {99,0,1.43},{114,1,.73},{124,2,.68},{134,0,.95},{144,1,.66},{154,2,.92},
- {164,-1,.77},{174,1,.81},{185,0,.45},{192,2,.99},{205,1,1.15},{218,0,.54},{225,2,.79},{234,0,.8},
- {244,-1,.91},{254,0,.69},{264,1,.78},{274,2,1.23},{284,1,.63},{294,2,.83},{304,0,1.27},
- {316,1,.68},{325,-1,0}};
+ };
 V contact(int i){
  auto n=taps[i].target;
  if(n<0)return {0,1,0};
@@ -26,15 +22,15 @@ float fh(float t){return t*24;}
 inline V opening(float t){
  using namespace Rally;
  float f=fh(t);
- if(f<=4||f>=325)return {0,1,0};
+ if(f<=4||f>=34)return {0,1,0};
  for(int i=0;i<int(std::size(taps))-1;i++){
     if(f>taps[i+1].f)continue;
     V a=contact(i),b=contact(i+1);
     float u=lerpTime(taps[i].f,taps[i+1].f,f);
     float arch=arc(u)*taps[i].height;
     // Two early half-beats and a final skip before the main strike.
-    if(i==0||i==1||i==30){
-        float k=i==30?3.f/9:.5f;
+    if(i==0||i==1){
+        float k=.5f;
         arch=(u<k?arc(u/k)*k*k:arc((u-k)/(1-k))*(1-k)*(1-k))*taps[i].height*1.9f;
     }
     return mix(a,b,u)+V(0,arch,0);
@@ -64,18 +60,9 @@ inline void openingProps(float t){
         rattle+=tail(dt,.131f,26.f,8.f);
         press+=tail(dt,.33f,26.f,10.f);
     }
-    // The last hit sends the loose bell spinning safely into the foreground.
-    float s=lerpTime(304,325,f);
+    float s=0;
     V pos=bells[n]+V(0,-1,0);
-    if(n==0)pos+=V(2,0,3.5f)*((2-s)*s);
     float tip=0;
-    if(n!=1){
-        float q=std::max(0.f,f-(n==2?294:325));
-        pos.z+=.37f*q;
-        float edge=std::max(0.f,pos.z-11.07f);
-        pos.y-=.57f*edge*edge;tip=edge*.67f;
-        if(edge>6.f)continue;
-    }
     push(pos,rx(tip)*ry(n==0?s*10:0));
     rod({0,.035,0},{0,.264,0},1.485f,leather,42);
     cone({0,.23,0},{0,.397,0},1.459f,1.20f,darkBlue,42);
@@ -107,25 +94,5 @@ inline Shot openingShot(float t,V p){
     aim.x+=.58f*(p.x-(k*13.5f)*(1-b));
     return view(eye,aim,36+4*k,.041f*sin(PI*f/34));
  }
- if(f<84){
-    float k=ease(34,84);
-    return view({9.6f-7*k,20,14.1f+3.9f*k},mix({5.62,1,0},p,.47f),40,-.075f+.15f*k);
- }
- if(f<164){
-    float k=ease(84,164);
-    return view(V(-.88+7*k,12.5+3.39*k,11.47)+V(p.x*.49f,p.y*.27f,p.z*.56f),
-     mix({5.3,1.39,0},p,.48f),44,.08f*sin(k*PI*2));
- }
- if(f<244){
-    float k=ease(164,244);
-    return view({0+5*k,21.f+2*sin(k*PI),7.66f},mix({6.7,1,0},p,.23f),47,.21f-.31f*k);
- }
- if(f<304){
-    float k=ease(244,304);
-    return view(V(-6.74f+9.1f*k,15.95f-1.4f*k,13.5f)+V(p.x*.48f,p.y*.25f,p.z*.56f),
-       mix({6,1.6f,0},p,.51f),41,.064f-.095f*k);
- }
- float k=ease(304,324);
- return view(mix(V(15.f,13.1f,17.8f),V(1.8f,2.2f,10.6f),k),
-    mix(V(6.1,1.9,-.33),V(-1.72,2.33,-.91),k)+V((p.x-13.65f*(1-k))*.59f,.18f*p.y,.63f*p.z),40);
+ return {p+V(-3,5,13),p,40};
 }
