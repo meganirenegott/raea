@@ -1,0 +1,511 @@
+{
+ "fps": 24,
+ "duration": 149.2,
+ "frames": 3581,
+ "beat": 0.4137,
+ "beat0": 0.186,
+ "cues": [
+  {
+   "id": "START",
+   "t": 0.19,
+   "frame": 5,
+   "music": "first note",
+   "picture": "film opens on the ball at rest; nothing moves but dust and the cat"
+  },
+  {
+   "id": "LOW1",
+   "t": 4,
+   "frame": 96,
+   "music": "low swell",
+   "picture": "the cat notices the ball"
+  },
+  {
+   "id": "LOW2",
+   "t": 7,
+   "frame": 168,
+   "music": "low swell",
+   "picture": "false start: the cat almost goes, and does not"
+  },
+  {
+   "id": "HUSH",
+   "t": 8.5,
+   "frame": 204,
+   "music": "music thins",
+   "picture": "the long hold; anticipation"
+  },
+  {
+   "id": "CONTACT",
+   "t": 13.58,
+   "frame": 326,
+   "music": "first big hit",
+   "picture": "paw strikes the ball: FIRST BALL MOTION"
+  },
+  {
+   "id": "COUNTER",
+   "t": 20,
+   "frame": 480,
+   "music": "energy lifts",
+   "picture": "ball lands on the kitchen counter through the hatch"
+  },
+  {
+   "id": "CALM",
+   "t": 28.1,
+   "frame": 674,
+   "music": "dip",
+   "picture": "ball rolls \"peacefully\" along the counter; the glass behind it starts to rock"
+  },
+  {
+   "id": "DROP",
+   "t": 33.1,
+   "frame": 794,
+   "music": "accent",
+   "picture": "ball drops into the open drawer and settles in the spoon bowl"
+  },
+  {
+   "id": "REST1",
+   "t": 41,
+   "frame": 984,
+   "music": "music falls away",
+   "picture": "the glass tips; its shadow crosses the ball; hold"
+  },
+  {
+   "id": "SPOON",
+   "t": 43.1,
+   "frame": 1034,
+   "music": "hit",
+   "picture": "glass strikes the spoon handle; the ball is launched"
+  },
+  {
+   "id": "CONSOLE",
+   "t": 46,
+   "frame": 1104,
+   "music": "hit",
+   "picture": "ball strikes the bowling ball on the hall console (the plant)"
+  },
+  {
+   "id": "TICK.1",
+   "t": 53.41,
+   "frame": 1282,
+   "music": "clock-like accents",
+   "picture": "the ball stalls on the hall runner; the clock ticks; the vacuum wakes"
+  },
+  {
+   "id": "TICK.2",
+   "t": 54.64,
+   "frame": 1311,
+   "music": "clock-like accents",
+   "picture": "the ball stalls on the hall runner; the clock ticks; the vacuum wakes"
+  },
+  {
+   "id": "TICK.3",
+   "t": 55.66,
+   "frame": 1336,
+   "music": "clock-like accents",
+   "picture": "the ball stalls on the hall runner; the clock ticks; the vacuum wakes"
+  },
+  {
+   "id": "TICK.4",
+   "t": 56.68,
+   "frame": 1360,
+   "music": "clock-like accents",
+   "picture": "the ball stalls on the hall runner; the clock ticks; the vacuum wakes"
+  },
+  {
+   "id": "PUSH",
+   "t": 57.1,
+   "frame": 1370,
+   "music": "crescendo begins",
+   "picture": "robot vacuum herds the ball toward the stairwell"
+  },
+  {
+   "id": "PINCH",
+   "t": 60,
+   "frame": 1440,
+   "music": "peak",
+   "picture": "ball pinched against the newel post"
+  },
+  {
+   "id": "POP",
+   "t": 61.58,
+   "frame": 1478,
+   "music": "drop after near-silence",
+   "picture": "ball squirts out and onto the banister"
+  },
+  {
+   "id": "STEPS.1",
+   "t": 68.57,
+   "frame": 1646,
+   "music": "run of accents",
+   "picture": "stair bounces, one per accent"
+  },
+  {
+   "id": "STEPS.2",
+   "t": 69.38,
+   "frame": 1665,
+   "music": "run of accents",
+   "picture": "stair bounces, one per accent"
+  },
+  {
+   "id": "STEPS.3",
+   "t": 70.22,
+   "frame": 1685,
+   "music": "run of accents",
+   "picture": "stair bounces, one per accent"
+  },
+  {
+   "id": "STEPS.4",
+   "t": 71.03,
+   "frame": 1705,
+   "music": "run of accents",
+   "picture": "stair bounces, one per accent"
+  },
+  {
+   "id": "STEPS.5",
+   "t": 71.87,
+   "frame": 1725,
+   "music": "run of accents",
+   "picture": "stair bounces, one per accent"
+  },
+  {
+   "id": "STEPS.6",
+   "t": 72.68,
+   "frame": 1744,
+   "music": "run of accents",
+   "picture": "stair bounces, one per accent"
+  },
+  {
+   "id": "STEPS.7",
+   "t": 73.51,
+   "frame": 1764,
+   "music": "run of accents",
+   "picture": "stair bounces, one per accent"
+  },
+  {
+   "id": "STEPS.8",
+   "t": 74.33,
+   "frame": 1784,
+   "music": "run of accents",
+   "picture": "stair bounces, one per accent"
+  },
+  {
+   "id": "STEPS.9",
+   "t": 74.75,
+   "frame": 1794,
+   "music": "run of accents",
+   "picture": "stair bounces, one per accent"
+  },
+  {
+   "id": "STEPS.10",
+   "t": 75.16,
+   "frame": 1804,
+   "music": "run of accents",
+   "picture": "stair bounces, one per accent"
+  },
+  {
+   "id": "DEN",
+   "t": 75.2,
+   "frame": 1805,
+   "music": "downbeat",
+   "picture": "ball reaches the den floor"
+  },
+  {
+   "id": "TRAP",
+   "t": 83.4,
+   "frame": 2002,
+   "music": "energy lifts",
+   "picture": "the mousetrap"
+  },
+  {
+   "id": "PIANO_END",
+   "t": 88,
+   "frame": 2112,
+   "music": "piano phrase ends",
+   "picture": "transition inside the den"
+  },
+  {
+   "id": "FAST",
+   "t": 94.5,
+   "frame": 2268,
+   "music": "loudest stretch",
+   "picture": "too much speed: the den run"
+  },
+  {
+   "id": "BREAK",
+   "t": 102,
+   "frame": 2448,
+   "music": "breakdown",
+   "picture": "false safety: the ball rocks in the dip of the plank"
+  },
+  {
+   "id": "ROCK.1",
+   "t": 102.35,
+   "frame": 2456,
+   "music": "paired accents",
+   "picture": "the rocking, two beats at a time"
+  },
+  {
+   "id": "ROCK.2",
+   "t": 102.77,
+   "frame": 2466,
+   "music": "paired accents",
+   "picture": "the rocking, two beats at a time"
+  },
+  {
+   "id": "ROCK.3",
+   "t": 104,
+   "frame": 2496,
+   "music": "paired accents",
+   "picture": "the rocking, two beats at a time"
+  },
+  {
+   "id": "ROCK.4",
+   "t": 104.42,
+   "frame": 2506,
+   "music": "paired accents",
+   "picture": "the rocking, two beats at a time"
+  },
+  {
+   "id": "ROCK.5",
+   "t": 105.65,
+   "frame": 2536,
+   "music": "paired accents",
+   "picture": "the rocking, two beats at a time"
+  },
+  {
+   "id": "ROCK.6",
+   "t": 106.07,
+   "frame": 2546,
+   "music": "paired accents",
+   "picture": "the rocking, two beats at a time"
+  },
+  {
+   "id": "ROCK.7",
+   "t": 106.88,
+   "frame": 2565,
+   "music": "paired accents",
+   "picture": "the rocking, two beats at a time"
+  },
+  {
+   "id": "ROCK.8",
+   "t": 107.3,
+   "frame": 2575,
+   "music": "paired accents",
+   "picture": "the rocking, two beats at a time"
+  },
+  {
+   "id": "DARK",
+   "t": 107.6,
+   "frame": 2582,
+   "music": "bass returns, muffled",
+   "picture": "the bowling ball comes down the stairs behind the ball"
+  },
+  {
+   "id": "LAUNCH",
+   "t": 114.29,
+   "frame": 2743,
+   "music": "climax hit",
+   "picture": "bowling ball lands on the plank: the feared thing is the rescue; ball catapulted up the well"
+  },
+  {
+   "id": "FANHIT",
+   "t": 116.1,
+   "frame": 2786,
+   "music": "accent",
+   "picture": "ceiling fan bats the ball toward the clock"
+  },
+  {
+   "id": "PLATES",
+   "t": 118.77,
+   "frame": 2850,
+   "music": "hit",
+   "picture": "ball lands on the dining table among the plates"
+  },
+  {
+   "id": "TICKS2.1",
+   "t": 122.11,
+   "frame": 2931,
+   "music": "diminishing accents",
+   "picture": "diminishing rebounds on the plates and table"
+  },
+  {
+   "id": "TICKS2.2",
+   "t": 122.53,
+   "frame": 2941,
+   "music": "diminishing accents",
+   "picture": "diminishing rebounds on the plates and table"
+  },
+  {
+   "id": "TICKS2.3",
+   "t": 122.93,
+   "frame": 2950,
+   "music": "diminishing accents",
+   "picture": "diminishing rebounds on the plates and table"
+  },
+  {
+   "id": "TICKS2.4",
+   "t": 123.76,
+   "frame": 2970,
+   "music": "diminishing accents",
+   "picture": "diminishing rebounds on the plates and table"
+  },
+  {
+   "id": "TICKS2.5",
+   "t": 124.18,
+   "frame": 2980,
+   "music": "diminishing accents",
+   "picture": "diminishing rebounds on the plates and table"
+  },
+  {
+   "id": "TICKS2.6",
+   "t": 124.6,
+   "frame": 2990,
+   "music": "diminishing accents",
+   "picture": "diminishing rebounds on the plates and table"
+  },
+  {
+   "id": "TICKS2.7",
+   "t": 125.02,
+   "frame": 3000,
+   "music": "diminishing accents",
+   "picture": "diminishing rebounds on the plates and table"
+  },
+  {
+   "id": "TICKS2.8",
+   "t": 125.43,
+   "frame": 3010,
+   "music": "diminishing accents",
+   "picture": "diminishing rebounds on the plates and table"
+  },
+  {
+   "id": "TICKS2.9",
+   "t": 125.85,
+   "frame": 3020,
+   "music": "diminishing accents",
+   "picture": "diminishing rebounds on the plates and table"
+  },
+  {
+   "id": "LASTHIT",
+   "t": 140.78,
+   "frame": 3379,
+   "music": "last soft contact",
+   "picture": "the candle reaches the floor; last disturbance"
+  },
+  {
+   "id": "BOOM",
+   "t": 144.1,
+   "frame": 3458,
+   "music": "final low boom",
+   "picture": "the cat lands on the table; the ball answers with one last hop"
+  },
+  {
+   "id": "TAPS.1",
+   "t": 146.87,
+   "frame": 3525,
+   "music": "two last tiny notes",
+   "picture": "two last tiny rocks of the ball"
+  },
+  {
+   "id": "TAPS.2",
+   "t": 147.28,
+   "frame": 3535,
+   "music": "two last tiny notes",
+   "picture": "two last tiny rocks of the ball"
+  },
+  {
+   "id": "STILL",
+   "t": 147.6,
+   "frame": 3542,
+   "music": "decay",
+   "picture": "the ball is at complete rest from here"
+  },
+  {
+   "id": "END",
+   "t": 149.2,
+   "frame": 3581,
+   "music": "end of recording",
+   "picture": "last frame"
+  }
+ ],
+ "handovers": [
+  {
+   "id": "start",
+   "t": 0,
+   "frame": 0,
+   "ball": [
+    232,
+    79.2,
+    196
+   ]
+  },
+  {
+   "id": "contact",
+   "t": 13.58,
+   "frame": 326,
+   "ball": [
+    232,
+    79.2,
+    196
+   ]
+  },
+  {
+   "id": "counter",
+   "t": 20,
+   "frame": 480,
+   "ball": [
+    436,
+    93.2,
+    200
+   ]
+  },
+  {
+   "id": "spoon",
+   "t": 43.1,
+   "frame": 1034,
+   "ball": [
+    668,
+    54.2,
+    200
+   ]
+  },
+  {
+   "id": "console",
+   "t": 46,
+   "frame": 1104,
+   "ball": [
+    655,
+    98,
+    529
+   ]
+  },
+  {
+   "id": "den",
+   "t": 75.2,
+   "frame": 1805,
+   "ball": [
+    -290,
+    -416.8,
+    455
+   ]
+  },
+  {
+   "id": "launch",
+   "t": 114.29,
+   "frame": 2743,
+   "ball": [
+    -104,
+    -414,
+    480
+   ]
+  },
+  {
+   "id": "end",
+   "t": 149.2,
+   "frame": 3581,
+   "ball": [
+    222.3,
+    79.2,
+    155.15
+   ]
+  }
+ ]
+}

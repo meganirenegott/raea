@@ -100,8 +100,8 @@ function camera(t, ctx) {
     const u = (t - tClock) / (tPl - tClock), e = smooth(u), off = mix(V(-34, 16, 46), V(-52, 20, 30), e).multiplyScalar(lerp(1, .82, e));
     return { shot: 's06C', pos: b.clone().add(off), look: mix(b, PLT, .32 + .2 * e), fov: lerp(46, 38, e), near: 2, roll: -.07 * Math.sin(Math.PI * u) };
   }
-  if (t < 121.58) {         // F4: table level from the west end: the stack bursts, plates sail off the edges, the bowl skitters at us, the ball bounces toward us
-    const u = ramp(t, tPl, 121.58); return { shot: 's06D', pos: V(150 + 8 * u, 93 - 4 * u, 196 - 2 * u), look: V(lerp(262, b.x, .5), lerp(84, b.y, .4), lerp(220, b.z, .5)), fov: 38, near: 1 };
+  if (t < 121.58) {         // F4: just off the south-east corner: the stack bursts in the foreground, plates sail past us to the floor, the bowl skitters away, the ball bounces off west
+    const u = ramp(t, tPl, 121.58); return { shot: 's06D', pos: V(326 + 4 * u, 99 + 3 * u, 270 + 3 * u), look: V(lerp(268, b.x, .3), lerp(88, b.y, .22), lerp(224, b.z, .35)), fov: lerp(56, 42, u), near: 1 };
   }
   if (t < 126.2) {          // F5: a low crawl beside the ball while the plates clap flat one by one behind it
     const u = ramp(t, 121.58, 126.2); return { shot: 's06E', pos: V(b.x + 7 - 5 * u, 81.6 + 1.2 * u, b.z + 21 + 3 * u), look: V(b.x + 5, 81, b.z - 10), fov: lerp(44, 38, u), near: .5 };
