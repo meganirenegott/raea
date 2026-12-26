@@ -2,11 +2,11 @@
 from pathlib import Path
 import subprocess as sp,zipfile,hashlib,json,shutil
 p=Path('out')
-base='The-World-Beyond-the-Table-ChatGPT-V2'
-folder=Path('work/v2/press')
+base='The-World-Beyond-the-Table-ChatGPT-V3'
+folder=Path('work/v3/press')
 folder.mkdir(exist_ok=True,parents=True)
 master=p/(base+'-Master.mp4')
-for f,name in [(4, 'First-strike'), (104, 'Double-cross'), (385, 'Pinball'), (798, 'The-rescue'), (906, 'China'), (1147, 'The-piano'), (1648, 'The-horn'), (1959, 'No-turning-back'), (2176, 'Orbit'), (2571, 'Against-the-clock'), (3040, 'Flyover')]:
+for f,name in [(4, 'The-swipe'), (99, 'Library'), (299, 'Flytrap'), (404, 'Lily-pond'), (797, 'The-rescue'), (1453, 'Needles'), (1698, 'Puppet-whale'), (1950, 'Dinosaur'), (2147, 'Rocket'), (2274, 'Under-sail'), (3079, 'Silk-mobile')]:
     out=folder/(f'{f:04}-'+name+'.png')
     sp.run(['ffmpeg','-v','error','-nostdin','-y','-threads','2','-filter_threads','1','-ss',f'{f/24:.7f}','-i',master,'-frames:v','1','-threads','1',out],check=True)
     assert sp.check_output(['ffprobe','-v','error','-show_entries','stream=width,height','-of','csv=p=0',out]).strip()==b'2560,1440'

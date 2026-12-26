@@ -23,21 +23,11 @@ template<size_t N> V squashAt(float f,const Mark (&m)[N]){
 }
 Shot chase(V p,V eye,float lead,float deg=43,float roll=0,float lift=0){return {p+eye,p+V(lead,lift,0),deg,roll};}
 #include "entry.h"
-#ifdef GARDEN
 #include "garden.h"
-#endif
-#ifdef KITCH
 #include "supper.h"
-#endif
-#ifdef ATELIER
 #include "atelier.h"
-#endif
-#ifdef VOYAGE
 #include "voyage.h"
-#endif
-#ifdef RETURN
 #include "ascent.h"
-#endif
 // The origin of each set and its placement in the unrolled route.
 struct Stage {V off;};
 Stage stage(int f){
@@ -51,42 +41,22 @@ Stage stage(int f){
 int frameOf(float t){return std::clamp(int(roundf(t*24)),0,3573);}
 V localPath(int f){
  if(f<240)return Entry::path(f);
-#ifdef GARDEN
  if(f<680)return Garden::path(f);
-#endif
-#ifdef KITCH
  if(f<1200)return Supper::path(f);
-#endif
-#ifdef ATELIER
  if(f<1800)return Atelier::path(f);
-#endif
-#ifdef VOYAGE
  if(f<2520)return Voyage::path(f);
-#endif
-#ifdef RETURN
  if(f>=2520)return Ascent::path(f);
-#endif
  return {float(f),1,0};
 }
 V path(float t){int f=frameOf(t);return localPath(f)+stage(f).off;}
 V scaleBall(float t){
  int f=frameOf(t);
  if(f<240)return Entry::size(f);
-#ifdef GARDEN
  if(f<680)return Garden::size(f);
-#endif
-#ifdef KITCH
  if(f<1200)return Supper::size(f);
-#endif
-#ifdef ATELIER
  if(f<1800)return Atelier::size(f);
-#endif
-#ifdef VOYAGE
  if(f<2520)return Voyage::size(f);
-#endif
-#ifdef RETURN
  if(f>=2520)return Ascent::size(f);
-#endif
  return {1,1,1};
 }
 V axis(float t){
@@ -98,6 +68,7 @@ V axis(float t){
    if(i==240||i==680||i==1200||i==1800||i==2520)q=unit(V(.18,1,.32));
    if(i>4&&i<=3573){
     w=V(d.z,0,-d.x);
+    if(i>=3378)w.z=-w.z;
     if(i>=240)w=w*min(1.f,1.16f/max(.001f,len(w)));
     q=unit(rz(w.z)*rx(w.x)*q);
    }

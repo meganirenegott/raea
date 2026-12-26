@@ -5,7 +5,9 @@ void frame(int f,int w){
  using namespace Machine;
  float t=filmTime=min(f/24.f,END);
  mesh.clear();
- V p=localPath(frameOf(t));orb=p;rubberSize=scaleBall(t);orb.y+=min(0.f,rubberSize.y-1);stripe=axis(t);
+ V p=localPath(frameOf(t));
+ if(f>=3378)p=Ascent::home(frameOf(t));
+ orb=p;rubberSize=scaleBall(t);orb.y+=min(0.f,rubberSize.y-1);stripe=axis(t);
  build(frameOf(t),p);
  assert(chain.empty());
  oval(orb,rubberSize,Mat(0xf6220d,RUBBER),R(),112,64);
@@ -17,7 +19,7 @@ void frame(int f,int w){
  auto pos=camera::project(orb);
  int count=0;
  for(auto &v:camera::pix)count+=v.iz>0&&mesh[v.id].m.k==RUBBER;
- p+=stage(f).off;
+ p=path(t);
  fprintf(stderr,"%d %.3f %.3f %.3f %.3f %.3f %.3f %d %zu\n",f,p.x,p.y,p.z,pos.x,pos.y,camera::focal*pos.z,count,mesh.size());
  fwrite(camera::output.data(),1,camera::output.size(),stdout);
 }

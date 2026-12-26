@@ -1,46 +1,48 @@
-# The World Beyond the Table · second cut
+# Through the house
 
-A cat plays a game with a striped rubber ball in the house of a maker of automata. Six swipes send it out of reach. The entire house seems to be playing the same game.
+## Creative decision
 
-## The rhythm of a return
+Megan wanted the new speed to carry the story somewhere. Two swipes give the audience just enough time to expect a third one. The empty chair breaks the pattern. Beyond that point a landing must open a route, put something at risk or plant the cause of a later escape. At the end the ball sees a familiar room from above. The table has waited for it exactly as it was.
 
-Megan liked the first film’s visual direction and wanted the speed of its final rail ride to become ordinary. I used the 120.83–127.46 s ride as the reference. Its mean speed was just under 16 ball diameters per second. The recut keeps the warm, low camera, the same cat and ball, and the order of rooms. Short flights, reversals and crossings replace time spent waiting. The sphere travels over five times farther in the same piece of music.
+## How the chase develops
 
-The music still gets rests. The camera opens out, or the ball takes a longer arc through a sparse phrase. When the orchestra gives way to hollow notes at 101.09 s, the dial becomes a pinball table. The promise of safety is the change of sound. The ball itself has to keep working.
-
-## Structure
-
-| Elapsed time | Setup and payoff | Camera |
+| Frames | Passage | What the spectator can anticipate |
 |---|---|---|
-| 0–13.54 s | Five returns establish the triangle between paw and bells. The sixth serve breaks free. | Pull away from the stripe, show the triangle, drop in for the last blow. |
-| 13.54–33.50 s | A loose glass threatens the ball. It comes down on the far end of the spoon and throws the ball clear. | Look down to read the orbit. Turn side-on to connect the glass, pivot and bowl. |
-| 33.50–61.54 s | China passes the ball to the keyboard. The last five clicks become fast skips before the spring releases. | Alternate long views across the keys with lower, closer passes. |
-| 61.54–94.50 s | The horn contracts. Oak falls behind the stripe. Five straight runs unwind into three loops. | Let each change of radius show against an edge of the frame. |
-| 94.50–117.50 s | Drums lead to a clock with twelve sprung buttons. The falling press repeats the kitchen rescue at a much larger scale. | Open the shot in time to see both ends of the beam. |
-| 117.50–149.21 s | A high rail takes the ball home. Four circuits around the cat lead to a shrinking spiral and the last soft kick. | The room crosses the frame on the overhead run. Tracking gives way to a close view of the stripe returning to its mark. |
+| 0–239 | Study to stairwell | The paw is coming again. The bell return misses the second time. A seat gives under the ball, books start to fall, and the perch swings out over the stair. |
+| 240–679 | Greenhouse to kitchen | The first leaves catch it. The next one can eat it. The wheel opens up the pond, a cut line releases the fruit and its peel becomes a slide. |
+| 680–1199 | Counter to music room | The ball brushes a glass and winds down into a bowl. As the orbit tightens, the camera shifts to the glass. Its fall onto the handle buys the ball a way out. The piano goes by in one sweep. |
+| 1200–1799 | Atelier to puppet theater | The tape and buttons give way to points. Five close shaves lead to the thimble jump. Washboard ridges turn into painted waves. The whale sends the ball to a paper moon. |
+| 1800–2519 | Toy kingdom to bath | A drawbridge becomes a railway. A dinosaur nearly takes the ball before the globe and toy planets come into view. The rocket’s high flight ends among ducks and toy boats. |
+| 2520–3058 | Pipes to rafters | The bath fixtures lead to the works of a clock. The piston fires on the big release. The high rail is the first long look down at the house. |
+| 3059–3580 | Attic to study | Balloons, a glider and a pop-up book bring back the paper from the opening. The last leaf is a gentler echo of the garden. The sleeping cat becomes the only danger left. |
 
-## Image and movement review
+## Internal review
 
-Keep the red silhouette sharp even when the panning background is moving quickly. A 2560 × 1440 render gives the thin cream rings a better chance to survive encoding. The ball is excluded from the directional filter, the filter reaches at most one neighbouring pixel each way, and the texture noise is reduced. The quiet closing phrase carries the only sustained deceleration. Both the first and final pose put the center at (0, 1, 0).
+- The previous cut had enough velocity but too many returns to a familiar obstacle. Shorten the opening, keep the counter setup with a visible cause, reserve the longer tracking shots for distance and make the route grow in height. Keep the ball’s screen direction legible by using prop motion as the counterpoint.
+- During staging, inspect the ball silhouette across every section. Move the mobile, book and final approach out of the way where the ball became obscured. Check the resting ball with the same lens and table as the exported shot. The changing camera at the ceiling uses two consecutive framing rates. The saved source records both.
+- Preserve weight changes with a tight contact, a short overshoot and delayed secondary motion. The cat and stripe establish the scale. In the gallery the scale resolves back to domestic size. Keep the tail of the score intact.
 
-The initial projection and raster checks exposed occlusion at the bell, the falling slats and the descending coil. Adjustments to viewpoints and rails preserved the sightline. The descending chute now meets the bridge exactly. The 3D speed checks include the vertical component. The separate screen-speed check removes shot cuts, since an edit can move the ball in the picture without adding an inch of travel.
+## Counting environments and models
 
-## Architecture and palette
+Six coordinate stages contain 15 distinct scenic areas and 76 counted original model families including the two principals. These are production counts for sets and assemblies, not a floor plan or a mesh count. Each family is counted at its first principal use. Repeated instances, color variants, architecture, trim, minor dressing and component fasteners are excluded. The closing study is counted once. Several families carry forward from the earlier cuts.
 
-A continuous, open-front house with common floor, walls and a suspended return track. One ball radius is one model unit. Positive x runs toward the workshop, y is height and positive z faces the audience. The action passes across four connected bays. The rooms overlap in depth near the thresholds. The front stays open for the virtual camera.
-
-| Bay | Fixed landmarks | Light and material | What to watch |
-|---|---|---|---|
-| Parlour, x below 32 | Table, three bells, cat and teacups | Tobacco wood, dark teal, apricot light | The six serves and the later home race |
-| Kitchen, x 32–113 | Glass, open drawer, pivot and dishes | Cream glaze, blue glass, gold rims | The rescue |
-| Music room, x 113–225 | Keys, beaters, horn and bridge | Deep blue, ivory and warm brass | The last five clicks |
-| Workshop, x 225 and beyond | Three loops, clock dial, press and long rail | Dark walnut, brass and blue cloth | The press and the lever |
-
-## Original asset inventory
-
-Count families once regardless of how many instances or submeshes appear. There are two principals, the articulated tuxedo cat and the striped ball. The twenty action assemblies are the table, teacups with saucers, book row, roller, tiled counter and canisters, tumbler, sliding drawer with cutlery, spoon and pivot, dish stacks, keyboard and hammers, horn with turntable, falling bridge and grille, loop and gears, clock striker, upholstered lever with press, overhead rails, desk bells, sprung clock dial, return coil and tabletop race. These use the same geometric vocabulary across four environments.
-
-Twelve additional dressing families are rugs, paintings, curtains, windows, plants, lamps, fitted drawers, wall clocks, sofas, kitchen crocks, bookcases and the orrery. Smaller trim, fasteners, architectural shell, fabric spools and material variants are excluded. The total is 34 counted families across four rooms. Every visible object is built from code for this film.
+| Scenic area | Families | Assemblies |
+|---|---:|---|
+| Study | 8 | table, articulated cat, striped ball, teacups and saucers, desk bells, upholstered chair, bound books and pages, bird perch |
+| Stairwell | 2 | banister and posts, stair treads |
+| Growing bench | 4 | pots, spring leaves, flytrap, paddle wheel |
+| Pond | 4 | water, lily pads, blossoms, pennant cord |
+| Orangery | 4 | shears, citrus and peel, juicer, spatula |
+| Kitchen | 10 | counter, tumbler, drawer, cutlery and lever, bowl, china stacks, cake stands and cherries, kettle, pancakes and butter, springboard |
+| Music room | 5 | organ pipes, paper confetti, keyboard and hammers, drums, xylophone |
+| Sewing room | 6 | thread spools, tape measure, buttons, pincushions, needles, thimble |
+| Laundry | 3 | linen on the line, soap bubbles, washboard |
+| Puppet stage | 4 | stage and curtains, painted waves, whale and spout, paper moon |
+| Nursery | 8 | castle and drawbridge, train and tracks, dinosaur, globe, planets, cymbal pair, rocket, cotton clouds |
+| Bath | 5 | floating ducks, sailing ship, taps and jets, life ring, bottles |
+| Boiler and clock | 6 | elbow pipes, hour and minute wheels, pendulums, chimes, gauge and piston, hanging weights |
+| Attic | 5 | rafter rails, balloon mobile, paper plane, pop-up construction, fans and feathers |
+| Upper gallery | 2 | pendant lamps, suspended frames |
 
 ## Sources and credit
 

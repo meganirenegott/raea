@@ -1,6 +1,6 @@
 # The World Beyond the Table
 
-The second cut of Megan’s independent 3D short. This directory is self-contained except for the private soundtrack. Keep all outputs here, on feature/ball-film-chatgpt. See HANDOFF.md for remote recovery and Publishing.md for credits.
+The third cut of Megan’s independent 3D short. This directory is self-contained except for the private soundtrack. Keep all outputs here, on feature/ball-film-chatgpt. See HANDOFF.md for remote recovery and Publishing.md for credits.
 
 ## Rebuild the film
 
@@ -28,17 +28,19 @@ The optional guide reads the regular and bold static IBM Plex Sans and bold Play
 
 ## How to read this edition
 
-Every picture is evaluated independently at 24 fps. The frame range is 0–3580, inclusive. The original recording and duration remain fixed. There are 74 shots and 52 editorial cues. Additional contacts, including the five isolated keyboard clicks, are keyed directly to the frame clock. The time of the last movement remains frame 3573. A historic constant named REST now marks the clock entrance. The ball is moving at that point.
+Every picture is evaluated independently at 24 fps. The frame range is 0–3580, inclusive. The original recording and duration remain fixed. The edit has 104 shots and 99 principal cues. The final rest begins at frame 3573. All source frames are zero-based.
 
-- music.md and analysis.json describe the recording. cues.tsv is the editable cue list. cue.py builds work/cues.h and timing.csv. shots.csv records camera ranges.
-- opening.h and cat.h handle the six strikes. flights.h specifies the kitchen and workshop jumps. keys.h, piano.h, arcade.h and toys.h coordinate the instrumental and mechanical rebounds. film.h connects these to the spiral, collapsing span and loops. home.h carries the ball down the coil and around the table. The stripe is integrated from travel with key orientation anchors.
-- house.h, sets.h and machine.h build the rooms and props. camera.h and the sequence helpers specify the lenses. scene.h, render.h and main.cpp implement a CPU rasterizer with depth, shadows, glass, material shading and edge treatment. The short directional shutter excludes rubber.
-- run.py sends one 2560 × 1440 render to each worker. Each segment has a video, a hash record, and a log of position, projection, ball pixel count and triangle count in work/v2-native. For an optional 240 × 135 pass use the animatic mode of both run.py and assemble.py. To inspect individual poses run the small test below.
-- assemble.py checks all hashes and contiguous frame ranges. release.sh assembles the CRF 13 master, encodes its soundtrack once, then produces the 1440p upload and 1080p screening copy. verify.py checks the pictures and audio in all three exports. kinetics.py measures the 3D speed and projected motion separately. The optional --compare flag requires the first cut’s render logs in work/native and its shot list in work/v1.
+- music.md and analysis.json describe the score. cues.tsv is the editorial cue list. cue.py builds work/cues.h and timing.csv. The numeric second column gives either an audible landmark or the chosen pose time. The confidence column distinguishes listening and analysis from editorial timing. Most individual contact poses are authored in the corresponding chapter header.
+- shots.csv is the complete camera log. The six chapter extracts, in order, are opening.csv, garden.csv, keys.csv, atelier.csv, voyage.csv and arcade.csv. These describe intent. Camera paths are in the C++ scene code.
+- film.h joins six stages in a common route coordinate. The ball is modeled at radius one. Each stage has its own origin. The final approach reverses the local axis so the ball reaches the same desk and the same cat. The unfolded route makes direction easy to audit but does not measure the size of the house.
+- opening.h, entry.h, stair.h, cat.h, house.h and sets.h cover the study and shared props. garden.h builds the greenhouse. supper.h and banquet.h supply the kitchen and music room. atelier.h and voyage.h cover the workroom, theater, nursery and bath. ascent.h, attic.h and loft.h return to the study by way of the clock and rafters.
+- camera.h selects each view. scene.h, render.h and main.cpp implement the CPU rasterizer, shadows, glass, materials and edge treatment. Rubber stays sharp in the short directional shutter. Legacy V2 headers flights, keys, piano, arcade, toys, home and machine, plus test-arcade.cpp and test-contacts.cpp, are outside the V3 build. Use the prior revision if working on the previous cut.
+- run.py sends one 2560 × 1440 render to each worker. Each segment has a video, a hash record, and a log of position, projection, ball pixel count and triangle count in work/v3-native. For an optional 240 × 135 pass use the animatic mode of both run.py and assemble.py. To inspect individual poses run the small test below.
+- assemble.py checks all hashes and contiguous frame ranges. release.sh assembles the CRF 13 master, encodes its soundtrack once, then produces the 1440p upload and 1080p screening copy. verify.py checks the pictures and audio in all three exports. kinetics.py measures the 3D speed and projected motion separately. The optional --compare flag requires the second cut’s render logs in work/v2-native and its shots.csv in work/v3/baseline.
 - final-check.sh compares each native frame with the current 3D path and measures how closely the red silhouette in the upload follows the projection. audit.py verifies visibility, joins and decoded content. It records the release inventory in manifest.json. check_kit.py validates the stills, guide, thumbnail, music captions and identical audio across versions. playback.sh additionally uses ffplay with virtual display and audio devices.
 
 ```bash
-W=640 COLS=2 bash samples.sh contacts 4 325 804 1477 2426 3573
+W=640 COLS=2 bash samples.sh contacts 4 299 804 1453 1698 3573
 ```
 
 ## Recovery
@@ -61,5 +63,5 @@ python3 restore.py
 Create fresh transport parts from this production directory with the following command.
 
 ```bash
-python archive.py out/The-World-Beyond-the-Table-ChatGPT-V2.mp4 out/The-World-Beyond-the-Table-ChatGPT-V2-Master.mp4
+python archive.py out/The-World-Beyond-the-Table-ChatGPT-V3.mp4 out/The-World-Beyond-the-Table-ChatGPT-V3-Master.mp4
 ```

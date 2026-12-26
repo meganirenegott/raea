@@ -8,7 +8,7 @@ The World Beyond the Table | A Cat, a Red Ball and an Impossible House
 
 How long can a cat leave a ball alone?
 
-Five times the ball comes back to the cat. On the sixth swipe, it clears the edge of the table. The piano has other plans for it. So does the clock.
+Two swipes. One empty chair. By the time the cat looks over the edge of the table, a red ball is taking the long way home through a hungry greenhouse, a puppet theater and a very small ocean.
 
 An animated short set to the instrumental “The Ball at Rest.” There’s no dialogue. Watch the glass in the kitchen, even when the ball has already left the counter.
 

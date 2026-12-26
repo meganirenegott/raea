@@ -41,7 +41,7 @@ void cup(float x,float y,float z,float ang,Mat m){
   oval(r*V(0,1.86,1.84),{.18,.36,.061},gold,r*rx(.25f),10,6);
  }pop();
 }
-void table(float t){
+void desk(float t){
  for(int j=0;j<9;j++)box({-7,-.96f,-10+2.5f*j},{60,1.92,2.49},Mat(0xb5723d+(j%3)*0x040203,WOOD));
  box({-7,-2.1,0},{59.9,.42,22.31},gold);
  box({-7,-3.4,0},{58,2.2,21.7},nut);
@@ -55,9 +55,9 @@ void table(float t){
   for(float f:{.5f,.85f,y-.77f})box({0,f,2},{1.55f,.121f,.041f},gold);
   box({0,y,0},{1.17,.032,3.6},0xecd19b);pop();
  }
- cat(t);
  openingProps(t);
 }
+void table(float t){ desk(t);cat(t); }
 void kitchen(float t){
  // A pastry roller bridges the sideboard gap.
  push({27,-4,0},rz(-t*1.25f));

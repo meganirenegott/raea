@@ -6,26 +6,26 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase import pdfmetrics
 import subprocess as sp,os,sys,zipfile
 OUT=Path("out")
-PRE="The-World-Beyond-the-Table-ChatGPT-V2"
-STILLS=Path("work/v2/stills")
+PRE="The-World-Beyond-the-Table-ChatGPT-V3"
+STILLS=Path("work/v3/stills")
 STILLS.mkdir(exist_ok=True,parents=True)
 pages=[
-("The sixth swipe","The ball comes back five times. Watch how the cat gets ready for the next return.",[
-("Appeal",0,4,"The bright band and the cat’s eyes sit along the same diagonal. Four frames are enough to put the paw within reach. The face belongs to the cat, but our attention goes to the ball."),
-("Anticipation",79,84,"Follow the incoming stripe past the nearest bell. The paw has to load before the ball arrives. Their meeting sends the ball along a different side of the triangle."),
-("Exaggeration",320,325,"The cat reaches across the gap in the last few frames. All that effort for a tiny rubber ball makes the sixth swipe funny. This time there is no answering bell.")]),
-("A kitchen in motion","Follow the ball once. Then watch the objects behind it.",[
-("Squash and stretch",345,348,"The roller flattens the ball on contact. Its sides spread to keep its volume constant, then draw back together on the way up. The next landing is just ten frames away."),
-("Staging",694,794,"From above, the bowl gives the ball a circular path. From the side, the glass and the handle line up. The change of view lets us see the rescue coming."),
-("Follow-through and overlap",804,811,"The glass drives the handle down. The bowl rises, the drawer slips and the glass rocks as the ball takes off. Each object finishes moving at a different time.")]),
-("The house keeps time","Listen for the five clicks in the gap before the horn.",[
-("Secondary action",1110,1126,"The keys dip under the stripe while felt hammers chase it. Their smaller movements tell us which notes the ball has just played."),
-("Timing",1448,1477,"Five clicks divide the last sprint into short hops. The longer phrase starts again at about 61.54 seconds. That is the moment the ball is free to leave the keyboard."),
-("Arcs",1574,1766,"Inside the horn the stripe keeps its pace while the radius contracts. Each revolution takes less time. As the view tips over the lip, the brass throat becomes the only way out.")]),
-("An escape and an echo","Watch a kitchen trick return at the scale of a workshop.",[
-("Straight ahead and pose-to-pose",1959,2078,"The cat’s reaches rely on selected poses. Each slat of the bridge instead gets a release time as the ball passes. The consequences accumulate behind the stripe, one plank at a time."),
-("Solid drawing and design",2818,2824,"The workshop is a giant version of the spoon. A brass axle separates the cushion from the weight. As the beam tips, its two ends must stay connected in perspective."),
-("Slow in and slow out",3524,3573,"The last soft kick brings the ball off its spiral. Its remaining travel shrinks with each frame until the stripe comes home. The final eight pictures give the eye time to catch up.")])]
+("Two swipes and a way out","The cat expects another turn. The chair changes the rules.",[
+("Appeal",0,4,"The cream stripe stands out against the red rubber. The cat looks straight at it, giving us a clear line to follow as the paw crosses the table."),
+("Anticipation",23,34,"On the return trip, watch the paw. The cat gathers for the second swipe as the stripe rushes back into reach. This time the ball has a clear path to the edge."),
+("Follow-through and overlap",84,100,"A row of hardbacks takes the hit. Each book has its own weight and its own moment to tip. The pages keep moving after the ball has gone on ahead.")]),
+("A dangerous shortcut","A soft landing, a borrowed spring and a pond with no bridge.",[
+("Squash and stretch",70,74,"The seat gives and the rubber spreads on impact. The stripe draws tight again as the ball leaves the cushion. A few frames are enough to feel the difference between upholstery and wood."),
+("Staging",730,794,"From above, we can read the loop inside the bowl. The lower angle brings the rocking glass and the handle together. We get to see the solution just before it happens."),
+("Arcs",365,404,"The path over the water rises and falls. Broad pads give each leap a destination. The empty water between them makes a miss feel expensive.")]),
+("A house that plays along","Listen for five clicks in the sewing room, then follow the change in scale.",[
+("Timing",1448,1467,"The five exposed clicks land on five needles. They are only four or five frames apart. The slightly longer wait for the thimble makes its launch feel bigger."),
+("Exaggeration",1695,1710,"A little puppet whale has a fountain with enough force to send the ball into the sky. The joke needs a clear view of the whale before the leap."),
+("Secondary action",1863,1877,"The toy engine has a rhythm of its own. Its moving parts let us feel how fast the train is going even while our eyes stay on the cream stripe’s path.")]),
+("The long way back","The scenery grows to the scale of the ball. At the table it is a toy again.",[
+("Straight ahead and pose-to-pose",1820,1844,"Set the large poses first, from the arrival at the castle to the leap out. Then let the pieces react in sequence as the ball passes them. A small delay makes each impact readable."),
+("Solid drawing and design",2268,2311,"Keep an eye on the mast, the hull and the waterline. Their changing angles locate the ball on a three-dimensional boat even as the camera follows it toward the bow."),
+("Slow in and slow out",3524,3573,"The last kick gives the ball just enough energy to roll back within reach. The distance it travels shrinks until the stripe comes to rest. The cat opens its eyes.")])]
 def tc(f):return f"{f//1440:02}:{f//24%60:02}:{f%24:02}"
 def export(frames):
   for f in frames:

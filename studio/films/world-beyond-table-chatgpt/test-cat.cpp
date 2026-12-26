@@ -11,9 +11,9 @@ float closest(V a,V b,V c){
 int main(){
  float low=1e6f,D=1e6f,mx=0;int lowframe=0,F=-1;
  for(int i=0;i<3581;i++){
-  if(i>=432&&i<3059)continue;
+  if(i>=72&&i<3439)continue;
   float t=i/24.f;
-  V ball=path(t),def=scaleBall(t),inv(1.f/def.x,1.f/def.y,1.f/def.z);
+  V ball=i>=3378?Ascent::home(frameOf(t)):path(t),def=scaleBall(t),inv(1.f/def.x,1.f/def.y,1.f/def.z);
   mesh.clear();cat(t);
   float mind=1e6;
   for(auto&f:mesh){
@@ -29,8 +29,8 @@ int main(){
   assert(chain.empty());
   if(mind<D){D=mind;F=i;}
   if(mind<1.10f||i<=6)printf("f %d d %.6f\n",i,mind);
-  if(i==4||i==34||i==84||i==164||i==244||i==325)assert(fabs(mind-1)<.008f);else assert(mind>1);
+  if(i==4||i==34)assert(fabs(mind-1)<.008f);else assert(mind>1);
  }
- printf("samples 954; min table y %.6f frame %d; min normalized distance %.6f frame %d; peak %.0f tris\n",low,lowframe,D,F,mx);
+ printf("samples 214; min table y %.6f frame %d; min normalized distance %.6f frame %d; peak %.0f tris\n",low,lowframe,D,F,mx);
  assert(low>=-.001f);
 }

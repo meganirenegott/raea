@@ -1,53 +1,100 @@
 Start frame,Last frame,name,second,accent,intensity,ball,environment,threat,camera,principle,expectation,confidence
-0,3,OPEN,0,hollow taps,1,poised,paw already moving,cat,macro retreat,appeal,the first strike is imminent,high
-4,33,FIRST_BAT,0.167,opening taps,3,first strike,paw sweeps,bell,macro retreat,squash,first return,medium
-34,83,SECOND_BAT,1.417,high knock,3,second strike,paw flick,bells,crane up,timing,cross the table,medium
-84,163,NOTICE,3.50,reed enters,2,return,third paw strike,hunter,three quarter chase,timing,a rally,medium
-164,243,FEINT,6.838,knock,3,bat back,fourth strike,paw,overhead,anticipation,can it escape,high
-244,324,LOAD,10.178,tuned run,4,rebound,fifth strike,bells,close bank,exaggeration,last chance,high
-325,344,PAW,13.542,low attack blooms,5,sixth strike,loose bell,edge,follow,squash,breakout,high
-345,362,ROLLER,14.375,string response,4,clear the gap,rolling pin,drop,bank,arcs,catch the tray,medium
-363,403,TEA,15.125,string repeat,4,cross the tray,canisters,side rail,low bank,arcs,corner,medium
-404,483,PIN,16.828,bass,4,ricochet,raised rims,rail,overhead,timing,another reversal,high
-484,603,CHINA,20.148,singing strings,2,first hit,glass rocks,glass,crane,staging,tip over,high
-604,626,GLANCE,25.150,string swell,2,second hit,glass rocks harder,rim,bank,overlap,a fall is coming,medium
-627,643,LIP,26.125,pickup,3,rebound,glass wobble,canister,cross lane,solid drawing,one last return,medium
-644,693,SPOON,26.823,brass return,3,reverse,lip of drawer,glass,low to tray,arcs,leave the tray,high
-694,723,RIM_ENTRY,28.917,plucked run,3,drop to bowl,silver spoon,rim,bank,arcs,trap,medium
-724,777,ROCK,30.157,bass answer,4,race round rim,spoon trembles,glass,above bowl,arcs,leave the spoon,high
-778,803,TIP,32.416,upbeat,5,tight orbit,glass falls,crush,show fulcrum,staging,crush,medium
-804,883,LEVER,33.488,string attack,5,sling,glass hits spoon,handle recoil,follow rise,timing,escape too high,high
-884,923,PLATE,36.821,strings climb,4,reverse,tilt dishes,cutlery,high bank,follow through,porcelain avalanche,high
-924,963,PLATE2,38.49,highest note,4,skip,middle dish,gap,descend,squash,too fast,high
-964,1042,PLATE3,40.153,chord,4,change direction,staggered china,piano,chase,staging,out of dishes,high
-1043,1121,KEYS,43.468,reed attack,3,first volley,keys dip,hammers,rear chase,secondary action,played by ball,high
-1122,1201,HAMMER,46.758,long note,4,dodge,felt mallet,beater,reverse,timing,crush,high
-1202,1280,HAMMER2,50.063,pulse,4,pass,second snap,beater,key level,arcs,miss twice,high
-1281,1359,CHORD,53.363,high taps,3,return,key ripples,oversize key,low,secondary action,another dodge,high
-1360,1437,WIND,56.648,bass returns,4,rapid hops,keys dip,gap,broadside,timing,will it reach,high
-1438,1476,TRIP,59.918,orchestral stop,5,bounce through clicks,last hammer,spring,wide,anticipation,which key,high
-1477,1496,EJECT,61.533,restart,5,fly,key releases,horn,crane up,exaggeration,clear the void,high
-1497,1555,HORN_ENTRY,62.375,bass pulse,4,race inward,brass sides,throat,orbit,arcs,spin out,medium
-1556,1634,BELL,64.827,bright answer,3,orbit,horn lip,throat,rising orbit,arcs,spin out,medium
-1635,1792,VORTEX,68.118,reed returns,4,tighten,brass reflections,throat,overhead,arcs,stuck in orbit,high
-1793,1870,DRAIN,74.718,strings join,4,dive,exit tube,grille,low chase,solid drawing,swallowed,high
-1871,1950,BRIDGE,77.96,strings,3,charge,staves fall,hairpins,low chase,straight ahead,span collapses,medium
-1951,2109,RUN,81.312,weight,5,double back,staves cascade,gap,crane,timing,overtaken,high
-2110,2159,LOOP,87.913,orchestral surge,5,first of three loops,gear train,gravity,bank wide,arcs,fall at apex,high
-2160,2218,SECOND_LOOP,90.0,chords,5,second lap,rails,drop,bank,arcs,escape now,medium
-2219,2267,THIRD_LOOP,92.458,string lift,5,third lap,gear train,drop,bank,timing,the last turn,medium
-2268,2346,OUT,94.513,soaring strings,5,exchange,drums,pendulum,side,exaggeration,trapped,high
-2347,2425,CHIME,97.803,high attack,5,climb,pendulum swings,gap,track,timing,fly off,high
-2426,2583,REST,101.093,drop to plucks,1,ricochet,sprung clock dial,buttons,low,appeal,the dial catches it,high
-2584,2741,FALSE,107.672,low blow,3,cross the dial,rising brass,press,widen,secondary action,can it escape,high
-2742,2819,FALL,114.248,rising wash,5,race the press,counterweight drops,press,widen,anticipation,crush,high
-2820,2899,HIT,117.498,massive hit,5,catapult,seesaw,overhead rail,track up,squash,levitate,high
-2900,3058,CABLE,120.828,clacks end,5,catch rail,hangers,drop,bank,arcs,overshoot,high
-3059,3138,REPRISE,127.468,reprise,3,coil dive,table appears,cat,bank,staging,repeat pounce,high
-3139,3217,LAND,130.79,pulse,3,land at full speed,wood,sleeping cat,side,squash,wake it,medium
-3218,3377,AGAIN,134.097,strings return,2,circuits,table rails,cat,overhead,timing,escape,high
-3378,3457,QUIET,140.748,music thins,2,last full circuit,rail gate,ear,chase,timing,almost safe,high
-3458,3523,BASS,144.067,last bass,2,contracting spiral,wood,hunter,above,appeal,stop now,high
-3524,3533,KICK,146.838,little kick,2,last bounce,ear twitch,cat,push,slow out,no more,high
-3534,3572,FINAL_HOP,147.26,soft low accent,1,roll home,wood,cat,push,slow out,last inch,high
-3573,3580,END,148.875,below -85 dBFS,1,stop,hold,cat,locked,appeal,relief,high
+0,3,OPEN,0,hollow taps,1,Hold the stripe in the cat’s sight,First service,raised paw,Pull away from the cream stripe on the first swipe and frame both bells.,appeal,First swipe,high
+4,33,FIRST_BAT,0.167,hollow taps,3,First swipe,First service,bell,Pull away from the cream stripe on the first swipe and frame both bells.,squash,Escape the triangle,high
+34,53,SECOND_BAT,1.417,hollow taps,3,Escape the triangle,The way out,paw,Stay at paw height as the second swipe sends the ball clear of the bells.,timing,Fly beyond the edge,high
+54,69,CHAIR_EDGE,2.25,hollow taps,2,Fly beyond the edge,An empty chair,open air,Crane across the edge and let the sagging cushion take the fall.,arcs,Rebound from the seat,editorial
+70,83,SEAT_DIP,2.91667,hollow taps,2,Rebound from the seat,An empty chair,deep cushion,Crane across the edge and let the sagging cushion take the fall.,squash,Tip the first book,editorial
+84,103,LIBRARY_HIT,3.5,low reed,3,Tip the first book,The library,tumbling stack,Look along the top of the books as they start to topple.,overlap,Cut through the turning pages,high
+104,143,PAGE_FAN,4.33333,low reed,3,Cut through the turning pages,Loose pages,lost footing,Drop beside the spines to see pages fly out behind the ball.,secondary,Swing past the perch,editorial
+144,163,PERCH_BOB,6.0,low reed,3,Swing past the perch,The canary,drop,Pull out to see the whole swinging perch under the drop.,arcs,Catch the banister,editorial
+164,213,STAIR_SLIDE,6.838,pitched knocks,4,Catch the banister,Banister,long stairwell,Cross to the upper landing and lean down into the stairwell.,staging,Jump the newel,high
+214,239,STAIR_OUT,8.91667,pitched knocks,3,Jump the newel,Into the light,gap,Rise over the landing toward the first plants.,timing,Leap into the plants,editorial
+240,268,POTTERY,10.0,pitched knocks,3,Leap into the plants,The potting shelf,pots,Tuck behind the first leaf as its neighbors dip away from the bench.,arcs,Bend the leaf springs,editorial
+269,298,FOLIAGE,11.20833,pitched knocks,3,Bend the leaf springs,Green springs,unstable landing,Look down on the ladder of big leaves and expose the toothed flower.,overlap,Outrun the flytrap,editorial
+299,324,BOTANICAL,12.45833,pitched knocks,4,Outrun the flytrap,Missed lunch,jaws,Glance back at the closing jaws and race toward the wheel.,exaggeration,Ride a paddle,editorial
+325,364,WHEEL_KICK,13.54167,low hit and clipped strings,5,Ride a paddle,The paddle,moving wheel,Pull wide for the rise over the hub and the sudden drop on the other side.,timing,Skip across the pond,editorial
+365,403,ON_WATER,15.20833,low hit and clipped strings,3,Skip across the pond,Thrown clear,open water,Bank over the pool for the crown of spray.,arcs,Rebound from the lily pads,editorial
+404,446,LILY_LEAP,16.83333,low hit and clipped strings,3,Rebound from the lily pads,Like a stone,sinking leaf,Skim the water line as the pads kick up.,squash,Clear the bloom,editorial
+447,483,BLOSSOM,18.625,low hit and clipped strings,4,Clear the bloom,Bloom,petals,Climb with the nodding flowers to the height of the party cord.,appeal,Run over the bunting,editorial
+484,503,WIRE_WALK,20.15,high strings,4,Run over the bunting,Walking the line,slack line,Look along the catenary to see blades open beyond the pennants.,staging,Approach the blades,high
+504,528,CLIPPERS,21.0,high strings,4,Approach the blades,Walking the line,shears,Look along the catenary to see blades open beyond the pennants.,anticipation,Outrun the snip,editorial
+529,558,CUT_LOOSE,22.04167,high strings,4,Outrun the snip,Snip,falling cord,Come level with the cord and keep the climbing stripe in view as the scissors fall behind.,timing,Roll onto fruit,editorial
+559,603,CITRUS,23.29167,high strings,3,Roll onto fruit,The orangery,tumbling orange,Rise into the canopy for the first fruit to come loose.,overlap,Follow the peel,editorial
+604,653,RIND,25.16667,high strings,4,Follow the peel,Unzipped,spiral slide,Swing over the undulating rind as it unspools behind the ball.,arcs,Bounce past the juicer,editorial
+654,673,PRESS_IN,27.25,comic bass,4,Bounce past the juicer,Last squeeze,squeeze,Look past the citrus press as it slams shut.,squash,Flip to the counter,editorial
+674,703,SPATULA,28.08333,comic bass,3,Flip to the counter,Turnover,edge,Track along the cutting board to the kick of the spatula.,exaggeration,Nudge the tumbler,editorial
+704,713,GLASS_HIT,29.33333,comic bass,3,Nudge the tumbler,Two spoons,glass,Move above the drawer. Let the glaze stay visible at the left edge.,secondary,Cross the drawer,editorial
+714,723,SPOON_HIT,29.75,comic bass,3,Cross the drawer,Two spoons,gap,Move above the drawer. Let the glaze stay visible at the left edge.,timing,Enter a narrowing helix,editorial
+724,777,BOWL_IN,30.16667,comic bass,3,Enter a narrowing helix,The trap,steep bowl,Look down into the bowl as the ball races around its rim.,arcs,Keep circling,editorial
+778,803,TIP,32.41667,comic bass,4,Keep circling,The long arm,glass about to fall,Turn sideways to put the glass and spoon handle on a single axis.,anticipation,Escape on the spoon,editorial
+804,817,LEVER,33.49,rising strings,5,Escape on the spoon,The long arm,lever,Turn sideways to put the glass and spoon handle on a single axis.,staging,Land on first dish,high
+818,827,PLATE,34.08333,rising strings,3,Land on first dish,China cascade,tilting china,Rise with the spoon. Catch the successive tilts down the china.,squash,Clear second dish,editorial
+828,837,PLATE2,34.5,rising strings,3,Clear second dish,China cascade,lower rim,Rise with the spoon. Catch the successive tilts down the china.,overlap,Clear last dish,editorial
+838,848,PLATE3,34.91667,rising strings,3,Clear last dish,China cascade,drop,Rise with the spoon. Catch the successive tilts down the china.,timing,Climb the cakes,editorial
+849,907,TEA_CAKEY,35.375,rising strings,4,Climb the cakes,Tea cakes,cherries,Trace the climb across the cakes and let the fruit trail behind.,secondary,Jump the kettle,editorial
+908,921,STEAMING,37.83333,rising strings,4,Jump the kettle,Kettle lid,lid,Look down into the teapot so the ball appears to jump from the steam.,exaggeration,Drop onto pancakes,editorial
+922,943,BREAKFAST,38.41667,rising strings,3,Drop onto pancakes,Breakfast,slipping butter,Drop to the level of the butter as the springboard comes into view.,squash,Spring to the pipes,editorial
+944,963,COIL_OUT,39.33333,rising strings,4,Spring to the pipes,Breakfast,gap,Drop to the level of the butter as the springboard comes into view.,anticipation,Cross the organ,editorial
+964,1022,PIPE_IN,40.15,sharp chords,5,Cross the organ,The pipe organ,open pipes,Widen the camera for the great leap over the organ pipes.,arcs,Shake out the paper,high
+1023,1042,PIPE_OUT,42.63,sharp chords,3,Shake out the paper,Ivory,last pipe,Drop beside the final tall pipes. Reveal the keyboard beyond.,secondary,Travel once along the keys,high
+1043,1102,KEYS_IN,43.47,sharp chords,4,Travel once along the keys,Glissando,strikers,Push along the keys in one direction. See the strikers release behind.,timing,Hit the drum skin,high
+1103,1131,DRUM_BEAT,45.95833,long note,3,Hit the drum skin,The drum,taut surface,Climb from the broken key line over the two drum skins.,squash,Ripple across the bars,editorial
+1132,1171,BARS_OUT,47.16667,long note,3,Ripple across the bars,In tune,unsteady keys,Look down on the rippling xylophone bars.,overlap,Jump a page,editorial
+1172,1199,SCORE_TURN,48.83333,long note,2,Jump a page,The score,closing score,Look across the books as a page flutters toward the next room.,arcs,Cross the sewing bench,editorial
+1200,1240,THREAD_START,50.0,long note,3,Cross the sewing bench,Loose ends,rolling spools,Look down the cutting table as the spools tip and the tape pulls loose.,staging,Run down the tape,editorial
+1241,1280,MEASURE,51.70833,long note,3,Run down the tape,Tailor’s tape,drop,Crane across the suspended tape as the stripe banks into a dip.,arcs,Cross the buttons,editorial
+1281,1358,FASTENER,53.36,pitched ticks,4,Cross the buttons,Button box,loose footing,Look down on the bright buttons and their staggered heights.,timing,Bounce through pins,high
+1359,1398,POINTS,56.625,low strings,4,Bounce through pins,Sharp points,needles,Track the leap over the tomato pincushions.,squash,Pass the scissors,editorial
+1399,1437,TAILOR,58.29167,low strings,4,Pass the scissors,The shears,cutting blades,Swing past polished blades as they snap shut behind the stripe.,anticipation,Face the eyelets,editorial
+1438,1447,COUNT_IN,59.92,full hit,5,Face the eyelets,Five close shaves,close spacing,See the row of needles ahead and watch their shadows pass the ball.,staging,First skip,high
+1448,1452,NEEDLE_A,60.33,dry clicks,3,First skip,Five close shaves,point,See the row of needles ahead and watch their shadows pass the ball.,timing,Second skip,high
+1453,1456,NEEDLE_B,60.53,dry clicks,3,Second skip,Five close shaves,point,See the row of needles ahead and watch their shadows pass the ball.,timing,Third skip,high
+1457,1461,NEEDLE_C,60.72,dry clicks,3,Third skip,Five close shaves,point,See the row of needles ahead and watch their shadows pass the ball.,timing,Fourth skip,high
+1462,1466,NEEDLE_D,60.93,dry clicks,3,Fourth skip,Five close shaves,point,See the row of needles ahead and watch their shadows pass the ball.,timing,Last skip,high
+1467,1476,NEEDLE_E,61.12,dry clicks,4,Last skip,Five close shaves,point,See the row of needles ahead and watch their shadows pass the ball.,timing,Spring away,high
+1477,1506,THIMBLE_OUT,61.533,bass pulse,5,Spring away,Thimble rocket,thimble,Climb out of the machine with the flying ball.,exaggeration,Clear the laundry,high
+1507,1555,CLOTH,62.79167,bass pulse,3,Clear the laundry,Wash day,sagging linen,Let the hanging linen billow across the distant wall under the ball.,overlap,Jump through suds,editorial
+1556,1594,SOAP_RUN,64.83333,bass pulse,3,Jump through suds,Suds,bubbles,Look into the wash tub as soap bubbles scatter.,appeal,Skip down the washboard,editorial
+1595,1634,RIBS,66.45833,bass pulse,3,Skip down the washboard,The washboard,ridges,Take the climb over the galvanized ribs at a low angle.,squash,Ride a painted wave,editorial
+1635,1697,STAGE_IN,68.12,low wind,4,Ride a painted wave,Painted sea,crest,Frame the stage curtains and the wave tops in depth.,staging,Ride the whale fountain,high
+1698,1771,SPOUT,70.75,low wind,4,Ride the whale fountain,Whale song,height,Rise with the wooden whale and catch the leap off its spout.,exaggeration,Clear the paper moon,editorial
+1772,1799,MOON_RIDE,73.83333,low wind,3,Clear the paper moon,Paper moon,sky,Look across the puppet strings as the crescent appears and the stage falls away.,arcs,Cross the battlement,editorial
+1800,1860,CASTLE_IN,75.0,layered strings,4,Cross the battlement,The kingdom,drawbridge,Skim the painted nursery blocks as the towers shake.,poses,Land on a toy train,editorial
+1861,1949,TRAIN_IN,77.54167,layered strings,4,Land on a toy train,All aboard,locomotive,Reveal the little brass train and drop onto its moving roof.,secondary,Clear the dinosaur,editorial
+1950,2010,JAWS,81.25,low answer,5,Clear the dinosaur,The bite,bite,See the snout swing shut and pitch the stripe upward.,timing,Slip across a globe,editorial
+2011,2045,EARTH_TURN,83.79167,low answer,4,Slip across a globe,The globe,moving ground,Follow a new horizon under the stripe.,arcs,Hop over the planets,editorial
+2046,2080,PLANETS_IN,85.25,low answer,3,Hop over the planets,An orange moon,orbit,Cross the brass rings as the drum enters view.,staging,Dodge the cymbals,editorial
+2081,2109,DISCS,86.70833,low answer,4,Dodge the cymbals,Twin cymbals,collision,Lean toward the drum and the gap above it.,timing,Blast up,editorial
+2110,2179,LIFTOFF,87.913,repeated chords,5,Blast up,Blastoff,rocket,Climb with the enormous bounce into the model sky.,exaggeration,Leap on cotton clouds,high
+2180,2238,COTTON,90.83333,repeated chords,4,Leap on cotton clouds,Cotton clouds,height,Look down across the hanging clouds to the bathroom.,squash,Skip over a duck,editorial
+2239,2267,DUCK_IN,93.29167,repeated chords,3,Skip over a duck,Land ho,bathwater,At water level the bath toys tower above the wave.,appeal,Reach the deck,editorial
+2268,2327,SAIL_OUT,94.513,high strings,5,Reach the deck,Under sail,listing hull,Travel the deck while the mast tilts behind us.,solid,Leave the bow,high
+2328,2346,PROW,97.0,high strings,4,Leave the bow,Walk the plank,water,Follow the ball climbing the bowsprit.,arcs,Cross the brass taps,editorial
+2347,2386,TAP_OUT,97.8,high strings,5,Cross the brass taps,Over the falls,cascade,See the arc of brass against the falling water.,staging,Catch the fountain,high
+2387,2425,JET_OUT,99.45833,high strings,4,Catch the fountain,Full pressure,pressure,Drop with the twin taps to the bobbing ring.,exaggeration,Find the life ring,editorial
+2426,2455,RING_OUT,101.093,hollow refrain,3,Find the life ring,The life preserver,water,Ride the elastic launch into the bubbles.,squash,Descend the bottles,high
+2456,2519,BOTTLES,102.33333,hollow refrain,3,Descend the bottles,Porcelain stairs,slick ledge,Look across the bottle tops as they rock.,overlap,Enter the boiler pipes,editorial
+2520,2583,PIPE_DROP,105.0,hollow refrain,3,Enter the boiler pipes,The boiler,pitch,Leave the bath at pipe level. Let the copper elbows show the way down.,arcs,Ride the spring,editorial
+2584,2603,MECH_START,107.67,bass blow,5,Ride the spring,Pressure rises,pressure,Crane over the end of the pipe to see the kick from the spring.,anticipation,Climb the hour wheel,high
+2604,2643,HOUR_TURN,108.5,bass blow,4,Climb the hour wheel,Up the hour,gear teeth,Swing with the paddle into the clock.,arcs,Pass the second wheel,editorial
+2644,2692,MINUTE_TURN,110.16667,bass blow,4,Pass the second wheel,Minute hand,moving paddle,Cross the pinion at a sharper angle so the wheel stays behind the ball.,timing,Dodge the pendulum,editorial
+2693,2741,SWING_CLOCK,112.20833,bass blow,4,Dodge the pendulum,Running out of time,swing,Drop beside the balance arms as they miss their mark.,staging,Pass the chimes,editorial
+2742,2775,CHIME_GO,114.25,swell,4,Pass the chimes,The dial,clock face,Frame the hanging pins against the enormous clock face.,timing,Cross a shrinking ledge,high
+2776,2819,EDGE_RUN,115.66667,swell,4,Cross a shrinking ledge,A narrow ledge,fall,Look down on the last two rods before the pressure rises.,anticipation,Shoot through the ceiling,editorial
+2820,2859,PISTON_POP,117.498,release and rattles,5,Shoot through the ceiling,The gauge,piston,Pull the lens back as the dial reaches its limit.,exaggeration,Thread the weights,high
+2860,2899,PEAK_RUN,119.16667,release and rattles,4,Thread the weights,At the ceiling,high drop,Look across the last swinging weights toward the attic rail.,arcs,Race the rafters,editorial
+2900,3058,RAIL_IN,120.828,pizzicato,4,Race the rafters,High wire,narrow rail,Ride the descent with the track as the shelves rush up.,staging,Fall to silk,high
+3059,3078,DROP_OUT,127.468,bass return,5,Fall to silk,The mobile,exposed drop,Take in the full span of the balloons on the way down.,timing,Cross the balloon mobile,high
+3079,3138,SILK,128.29167,bass return,3,Cross the balloon mobile,The mobile,swaying baskets,Take in the full span of the balloons on the way down.,overlap,Transfer to a glider,editorial
+3139,3178,AIRMAIL,130.79167,bass return,4,Transfer to a glider,Air mail,paper wing,Lean over the paper wing and see the open books beyond.,arcs,Bound over pop-ups,editorial
+3179,3238,BOOK_RISE,132.45833,bass return,3,Bound over pop-ups,Pop up,folding paper,Drop beside the spines as the pages turn.,exaggeration,Fly past feathers,editorial
+3239,3298,WIND_IN,134.95833,string lift,4,Fly past feathers,A sudden gust,fan blades,Follow the rising feather trail up to the fans.,secondary,Cross the chandelier,editorial
+3299,3337,PENDANTS,137.45833,string lift,4,Cross the chandelier,Chandelier,lamps,Frame both pendant lamps in a low tracking shot.,overlap,Jump the picture frame,editorial
+3338,3377,FRAME_OUT,139.08333,string lift,4,Jump the picture frame,The gallery,loose hanging,Look past the swinging frame at the missing corner.,arcs,Recognize the route home,editorial
+3378,3458,BACKTRACK,140.75,pitched taps,3,Recognize the route home,Back through the house,altitude,Reverse the chase direction to retrace the rooms from overhead.,staging,Drop toward the sleeping cat,high
+3459,3478,SLEEPER,144.125,low resonance,3,Drop toward the sleeping cat,The cat asleep,last gap,Show the entire original table below the last leaf.,anticipation,Rebound from the final leaf,editorial
+3479,3489,LEAF_OUT,144.95833,low resonance,3,Rebound from the final leaf,The cat asleep,table edge,Show the entire original table below the last leaf.,squash,Return between the same bells,editorial
+3490,3523,TABLE_BACK,145.41667,low resonance,3,Return between the same bells,The bells,sleeping paw,Let the ball thread between the bells without striking them again.,staging,Take the last kick,editorial
+3524,3533,KICK_LAST,146.838,low punctuation,2,Take the last kick,One ear opens,cat,Ease away from the bouncing stripe toward the sleeping cat. Hold for eight frames.,timing,Roll within reach,high
+3534,3572,ROLL_LAST,147.26,low punctuation,2,Roll within reach,One ear opens,waiting paw,Ease away from the bouncing stripe toward the sleeping cat. Hold for eight frames.,easing,Rest as the cat wakes,high
+3573,3580,END,148.875,decay,1,Rest as the cat wakes,One ear opens,next game,Ease away from the bouncing stripe toward the sleeping cat. Hold for eight frames.,appeal,The next swipe belongs to the viewer,high
