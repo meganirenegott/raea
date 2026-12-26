@@ -299,7 +299,8 @@ function camera(t) {
     case 'well': { const up = ramp(t, 106.7, 107.5) * (1 - ramp(t, 108.7, 109.4)), z = ramp(t, 107.72, 108.1), pos = V(-228 - 10 * z, F + 36 - 8 * z, 436 - 3 * z), tgt = bowlPos(clamp(t, 107.9, 108.9)).add(V(-4, 6, 0));
       return { shot, pos, look: mixV(V(b.x, b.y + 6 + 30 * ramp(t, 109.3, 110.3), b.z), tgt, up), fov: lerp(lerp(40, 46, up), 19, z * up) + 8 * ramp(t, 109.4, 110.6), roll: -.1 * z * up, near: 1 }; }
     case 'under': { const u = ramp(t, 110.95, 112.55); return { shot, pos: V(-66, F + 4.6, 491 + 2 * u), look: V(-160, F + lerp(60, 74, u), 474), fov: 74, near: .5, roll: .06 * u }; }
-    default: { const u = ramp(t, 113.45, 114.2); return { shot, pos: V(-250, F + 50 - 6 * u, 436), look: V(-142 - 14 * u, F + lerp(66, 14, u), 479), fov: lerp(62, 40, u) }; }
+    default: { if (t >= 113.3) { const w = ramp(t, 113.3, 114.29); const k = t >= 113.48 ? 1.1 * Math.exp(-9 * (t - 113.48)) : 0; return { shot: 'side', pos: V(-138 + k * Math.sin(t * 90), F + 23 + k * Math.cos(t * 71), 612 - 10 * w), look: V(-152, F + 28, 480), fov: 47 - 3 * w, near: 2 }; }   // the see-saw in clean profile: ball low on the right, bowling ball dropping in on the left
+      const u = ramp(t, 113.45, 114.2); return { shot, pos: V(-250, F + 50 - 6 * u, 436), look: V(-142 - 14 * u, F + lerp(66, 14, u), 479), fov: lerp(62, 40, u) }; }
   }
 }
 // ---------------------------------------------------------------- lighting: four practical lamps drive the key spot + 3 points

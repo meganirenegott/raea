@@ -59,6 +59,8 @@ function build(ctx) {
 }
 function update(t, ctx) {
   const S = ctx.shared;
+  // the bowling ball stays where it landed: on the driven-down west end of the plank (a small dead bounce, then still)
+  if (t >= T0 && S.bowl && S.plank && S.plank.userData.plankPt) { const d = S.plank.userData, p = d.plankPt(-27, d.PL.th + 10.8, d.PL.a1), s2 = t - T0; p.y += 2.4 * Math.abs(Math.sin(s2 * 16)) * Math.exp(-s2 * 9); S.bowl.position.copy(p); }
   // the clock: rung at 116.31. It rocks on its feet; the pendulum goes wild, then calms.
   if (t >= tClock && S.clock) { const w = B.tau(t), w0 = B.tau(tClock); S.clock.root.rotation.x = .045 * ring(w, w0, 1.3, .9); S.clock.pendulum.rotation.z += .5 * ringSin(w, w0, 2.2, .5); } else if (S.clock) S.clock.root.rotation.x = 0;
   if (t < 118.5 || !S.plates) { for (const [, set] of shards) set.forEach(g => g.visible = false); return; }
@@ -90,8 +92,11 @@ function update(t, ctx) {
 const mix = (a, b, u) => a.clone().lerp(b, u);
 function camera(t, ctx) {
   const b = path(t);
-  if (t < 115.22) {         // F1: on the den floor, looking up the well: the ball leaves us for the fan far above
-    const u = ramp(t, T0, 115.22); return { shot: 's06A', pos: V(-202, -406, 524), look: V(lerp(b.x, -160, .35 * u), b.y - 6 * (1 - u), lerp(b.z, 480, .35 * u)), fov: 66, near: 2, roll: .1 * u };
+  if (t < 114.62) {         // F1a: the same clean profile as the last den frame: the plank slams, the ball is gone upward, the camera is left behind
+    const s2 = t - T0, k = Math.exp(-s2 * 7), sh = 1.6 * k; return { shot: 's06A', pos: V(-138 + sh * Math.sin(s2 * 70), -397 + sh * Math.cos(s2 * 83), 602), look: V(-152, lerp(-392, b.y, .1 * easeOut(clamp(s2 / .33), 2)), 480), fov: 44, near: 2 };
+  }
+  if (t < 115.22) {         // F1b: from the top of the well, straight down: the ball comes up at the lens; far below, the bowling ball sits on the plank
+    const u = ramp(t, 114.62, 115.22); return { shot: 's06A2', pos: V(-196, lerp(40, 214, u), 508), look: V(lerp(b.x, -160, .25), b.y, lerp(b.z, 480, .25)), fov: lerp(50, 44, u), near: 2, roll: .15 * u };
   }
   if (t < tClock) {         // F2: under the hall ceiling: the ball rises to the blades, hangs, is batted past us down the hall (the pan whips with it)
     const u = ramp(t, 115.22, tFan); const e = ramp(t, tFan, tClock); return { shot: 's06B', pos: V(-44, 252, 506), look: mix(V(lerp(-150, b.x, .8), lerp(215, b.y, .85), lerp(465, b.z, .8)), b, e), fov: lerp(52, 44, e), near: 2 };
