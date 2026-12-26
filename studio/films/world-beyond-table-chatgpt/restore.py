@@ -1,7 +1,7 @@
 """Put this file with all numbered parts and matching .parts.json. Run python3 restore.py."""
 from pathlib import Path
 import json,hashlib
-for index in sorted(Path(__file__).resolve().parent.glob('The-World-Beyond-the-Table-ChatGPT*.parts.json')):
+for index in sorted(Path(__file__).resolve().parent.glob('The-World-Beyond-the-Table-ChatGPT-V2*.parts.json')):
  r=json.loads(index.read_text())
  assert Path(r['name']).name==r['name'] and r['name'].endswith('.mp4')
  out=index.with_name(r['name'])

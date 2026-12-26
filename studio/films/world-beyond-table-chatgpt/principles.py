@@ -6,26 +6,26 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfbase import pdfmetrics
 import subprocess as sp,os,sys,zipfile
 OUT=Path("out")
-PRE="The-World-Beyond-the-Table-ChatGPT"
-STILLS=Path("work/stills")
+PRE="The-World-Beyond-the-Table-ChatGPT-V2"
+STILLS=Path("work/v2/stills")
 STILLS.mkdir(exist_ok=True,parents=True)
 pages=[
-("The cat decides","Read the changes in the cat while the stripe holds perfectly still.",[
-("Appeal",48,75,"A dark face, two bright eyes and a bell frame a single question. The cat tilts its head toward the stripe. The ball needs no face of its own to answer that look."),
-("Anticipation",165,219,"The paw reaches just far enough to suggest a swipe. Pulling it back buys a second wait. Once the cat lowers its chest, even a small shift in the hindquarters feels dangerous."),
-("Exaggeration",312,325,"The body compresses almost to the table. The foreleg then stretches across the gap in a fraction of a second. The absurd effort makes the tiny object feel important.")]),
-("One impact, two stories","Follow the red ball once. Then watch the objects behind it.",[
-("Squash and stretch",363,368,"At the first landing the vermilion sphere spreads into a disc. Its two other axes expand as its height contracts, so the same amount of rubber seems to spring back up."),
-("Staging",650,794,"The glass has the high ground on the left. The ball turns in a shallow bowl on the right. The diagonal between them is the spoon handle. You can trace the rescue before either object makes contact."),
-("Follow-through and overlap",804,811,"The glass drives the handle down. The bowl swings up, the drawer slips and the glass rocks as the ball takes off. The objects recover at different rates, so the launch leaves a visible consequence.")]),
-("The house keeps time","A quick trigger can start a movement that lasts for an entire musical phrase.",[
-("Secondary action",1110,1126,"The keys dip under the stripe while felt hammers swing down just behind it. The small vertical motion makes the keyboard feel playable and keeps the larger near miss easy to follow."),
-("Timing",1438,1483,"An emphatic hit gives way to five dry clicks. The camera locks and the last key sinks. The launch waits for the bass to return at about 61.54 seconds, so the gap feels longer than it is."),
-("Arcs",1574,1766,"The ball traces a narrowing spiral inside the horn. As the camera rises, the lip becomes a circle and the path tightens against it. The brass throat slowly becomes the only possible exit.")]),
-("An escape and an echo","Look for the same mechanical idea at two different scales.",[
-("Straight ahead and pose-to-pose",1990,2078,"The cat’s reach was built around chosen poses. Here each plank gets its own release from the ball’s passing time. Consequences accumulate in sequence, leaving fewer and fewer places to land."),
-("Solid drawing and design",2778,2825,"The workshop is a giant version of the spoon. A brass axle separates the cushion from the weight. When the beam tips, the same rigid shape has to work in depth as well as in silhouette."),
-("Slow in and slow out",3380,3573,"The last tracking move eases to a stop. The stripe turns through a smaller and smaller angle, overshoots slightly and settles. The final eight pictures leave room to notice the cat’s eyes.")])]
+("The sixth swipe","The ball comes back five times. Watch how the cat gets ready for the next return.",[
+("Appeal",0,4,"The bright band and the cat’s eyes sit along the same diagonal. Four frames are enough to put the paw within reach. The face belongs to the cat, but our attention goes to the ball."),
+("Anticipation",79,84,"Follow the incoming stripe past the nearest bell. The paw has to load before the ball arrives. Their meeting sends the ball along a different side of the triangle."),
+("Exaggeration",320,325,"The cat reaches across the gap in the last few frames. All that effort for a tiny rubber ball makes the sixth swipe funny. This time there is no answering bell.")]),
+("A kitchen in motion","Follow the ball once. Then watch the objects behind it.",[
+("Squash and stretch",345,348,"The roller flattens the ball on contact. Its sides spread to keep its volume constant, then draw back together on the way up. The next landing is just ten frames away."),
+("Staging",694,794,"From above, the bowl gives the ball a circular path. From the side, the glass and the handle line up. The change of view lets us see the rescue coming."),
+("Follow-through and overlap",804,811,"The glass drives the handle down. The bowl rises, the drawer slips and the glass rocks as the ball takes off. Each object finishes moving at a different time.")]),
+("The house keeps time","Listen for the five clicks in the gap before the horn.",[
+("Secondary action",1110,1126,"The keys dip under the stripe while felt hammers chase it. Their smaller movements tell us which notes the ball has just played."),
+("Timing",1448,1477,"Five clicks divide the last sprint into short hops. The longer phrase starts again at about 61.54 seconds. That is the moment the ball is free to leave the keyboard."),
+("Arcs",1574,1766,"Inside the horn the stripe keeps its pace while the radius contracts. Each revolution takes less time. As the view tips over the lip, the brass throat becomes the only way out.")]),
+("An escape and an echo","Watch a kitchen trick return at the scale of a workshop.",[
+("Straight ahead and pose-to-pose",1959,2078,"The cat’s reaches rely on selected poses. Each slat of the bridge instead gets a release time as the ball passes. The consequences accumulate behind the stripe, one plank at a time."),
+("Solid drawing and design",2778,2824,"The workshop is a giant version of the spoon. A brass axle separates the cushion from the weight. As the beam tips, its two ends must stay connected in perspective."),
+("Slow in and slow out",3524,3573,"The last soft kick brings the ball off its spiral. Its remaining travel shrinks with each frame until the stripe comes home. The final eight pictures give the eye time to catch up.")])]
 def tc(f):return f"{f//1440:02}:{f//24%60:02}:{f%24:02}"
 def export(frames):
   for f in frames:

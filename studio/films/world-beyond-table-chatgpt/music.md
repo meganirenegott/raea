@@ -6,8 +6,8 @@ The supplied stereo Opus track is the timing source. The film's cue sheet owns a
 
 | Time | Listening notes | Timing implication |
 |---|---|---|
-| 0–3.50 | A few rounded, high, hollow taps, a bass answer, then a sharp tick. The sound recedes almost to nothing before the next entrance. | Leave the space after 2.66 open. Even a tiny movement will register. |
-| 3.50–10.18 | A comic low reed or brass sound answers in short phrases. A sudden bright accent at 6.84 gives way to curling, tuned percussion. | Let an apparent start come to nothing. The run can increase anticipation without dislodging the ball. |
+| 0–3.50 | A few rounded, high, hollow taps, a bass answer, then a sharp tick. The sound recedes almost to nothing before the next entrance. | Answer the taps with alternating bell and paw contacts. Keep the cat visible behind the ball. |
+| 3.50–10.18 | A comic low reed or brass sound answers in short phrases. A sudden bright accent at 6.84 gives way to curling, tuned percussion. | Return the ball on the attacks around 3.50 and 6.84. Shorten the space between deflections. |
 | 10.18–13.51 | Small pitched knocks about 205 ms apart hurry toward a much heavier strike. | The attack is at 13.5125, frame 324. The detected downbeat follows at 13.524 and the low sound blooms after it. |
 | 13.51–26.83 | Clipped bowed strings, ticks and bass blows give way to a lyric high string line around 20.15. | The ear has time to follow a large arc on the sustained phrase. |
 | 26.83–40.15 | The low comic voice returns. Strings rise through 33.49, 36.82 and 38.49, with a sharp reset at 40.15. | Keep the source of danger visible through the long build. |

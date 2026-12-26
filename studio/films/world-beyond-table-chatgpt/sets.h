@@ -86,13 +86,14 @@ void table(float t){
    ring(o+V(0,.089,0),r,.105,gold,R(),72,7);
   }
   for(int j=0;j<96;j++){
+    if(j+1 < (t*24-3059)*1.6f-2.f)continue;
     V a=curl(j/96.f),b=curl((j+1)/96.f);
     auto offset=[](float u){float w=u*4.5f*PI;return V(cos(w),0,sin(w));};
     for(auto k:{-.63f,.63f})rod(a+V(0,-.92,0)+offset(j/96.f)*k,b+V(0,-.92,0)+offset((j+1)/96.f)*k,.145,gold,9);
     if(j%12==0)rod(a+V(0,-1,0),{32.6f,a.y-1,1.8f},.126,nut);
   }
-  rod({32.6,-5,1.8},{32.6,16,1.8},1.16,nut,32);
-  oval({32.6,16,1.8},{1.35,.69,1.35},sunny);
+  rod({32.6,-5,1.8},{32.6,16-12*smooth(3059,3106,t*24),1.8},.58,nut,32);
+  oval({32.6,16-12*smooth(3059,3106,t*24),1.8},{.73,.38,.73},sunny);
  }
  if(t<18||t>=REPRISE)cat(t);
  openingProps(t);

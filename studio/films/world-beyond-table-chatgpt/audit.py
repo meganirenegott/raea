@@ -2,9 +2,9 @@
 from pathlib import Path
 import math,json,csv,hashlib,subprocess as sp
 from datetime import datetime,timezone
-root=Path('work/native')
-base='The-World-Beyond-the-Table-ChatGPT'
-data=json.loads(Path("work/native-manifest.json").read_text())
+root=Path('work/v2-native')
+base='The-World-Beyond-the-Table-ChatGPT-V2'
+data=json.loads(Path("work/v2-native-manifest.json").read_text())
 assert len(data)==30
 metrics=[]
 for i,e in enumerate(data):
@@ -16,16 +16,16 @@ for i,e in enumerate(data):
     for row in rows:
         f,x,y,z,sx,sy,r,n,tri=map(float,row.split())
         assert f==len(metrics)
-        assert min(sx,1920-sx,sy,1080-sy)>r
+        assert min(sx,2560-sx,sy,1440-sy)>r
         metrics.append((int(f),n/(r*r*math.pi),n,tri,math.sqrt(x*x+(y-1)**2+z*z)))
 assert len(metrics)==3581
 assert min(r[1] for r in metrics)>.70
-assert all(r[4]==0 for r in metrics[:326]+metrics[3573:])
+assert all(r[4]==0 for r in metrics[:5]+metrics[3573:])
 shots=list(csv.DictReader(open('shots.csv')))
 cues=list(csv.reader(open('timing.csv')))[1:]
 assert [n for row in shots for n in range(int(row['First']),int(row['Last'])+1)]==list(range(3581))
 assert [n for row in cues for n in range(int(row[0]),int(row[1])+1)]==list(range(3581))
-assert len(cues)==44 and len(shots)==32
+assert len(cues)==52 and len(shots)==74
 cuts=set(int(r['First']) for r in shots)
 first=min(r['started'] for r in data)
 end=max(r['started']+r['elapsed_s'] for r in data)

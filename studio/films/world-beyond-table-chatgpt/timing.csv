@@ -1,45 +1,53 @@
 Start frame,Last frame,name,second,accent,intensity,ball,environment,threat,camera,principle,expectation,confidence
-0,83,OPEN,0,hollow taps,1,rest,sun on wood,cat,macro retreat,appeal,ordinary afternoon,high
-84,163,NOTICE,3.50,reed enters,2,still,ears triangulate,hunter,portrait drift,secondary action,it noticed,medium
-164,243,FEINT,6.838,knock,3,still,abort swipe,paw,low two shot,anticipation,contact now,high
-244,324,LOAD,10.178,tuned run,4,still,fold and load,hind legs,wide then rush,exaggeration,wait for it,high
-325,362,PAW,13.542,low attack blooms,5,strike,claws overshoot,china,follow,squash,duck,high
-363,403,TEA,15.125,string repeat,4,bounce,tea rattles,edge,table low,arcs,fall,medium
-404,483,PIN,16.828,bass,4,compressed,rolling pin spins,gap,bank,timing,gone over the side,high
-484,603,CHINA,20.148,singing strings,2,clear gap,tiles,glass ahead,drop into tracking,staging,safe again,high
-604,626,GLANCE,25.150,string swell,2,graze,glass rocks,unstable rim,reveal drawer,overlap,miss the glass,medium
-627,643,LIP,26.125,pickup,3,tip over,glass drifts,drawer,dive,solid drawing,lost in drawer,medium
-644,723,SPOON,26.823,brass return,3,spiral,spoon vibrates,glass,rise to three quarter,arcs,bowl holds,high
-724,777,ROCK,30.157,bass answer,4,orbit narrows,shadow,glass,slide left,slow out,will it fall,high
-778,803,TIP,32.416,upbeat,5,trapped,glass falls,crush,show fulcrum,staging,crush,medium
+0,3,OPEN,0,hollow taps,1,poised,paw already moving,cat,macro retreat,appeal,the first strike is imminent,high
+4,33,FIRST_BAT,0.167,opening taps,3,first strike,paw sweeps,bell,macro retreat,squash,first return,medium
+34,83,SECOND_BAT,1.417,high knock,3,second strike,paw flick,bells,crane up,timing,cross the table,medium
+84,163,NOTICE,3.50,reed enters,2,return,third paw strike,hunter,three quarter chase,timing,a rally,medium
+164,243,FEINT,6.838,knock,3,bat back,fourth strike,paw,overhead,anticipation,can it escape,high
+244,324,LOAD,10.178,tuned run,4,rebound,fifth strike,bells,close bank,exaggeration,last chance,high
+325,344,PAW,13.542,low attack blooms,5,sixth strike,loose bell,edge,follow,squash,breakout,high
+345,362,ROLLER,14.375,string response,4,clear the gap,rolling pin,drop,bank,arcs,catch the tray,medium
+363,403,TEA,15.125,string repeat,4,cross the tray,canisters,side rail,low bank,arcs,corner,medium
+404,483,PIN,16.828,bass,4,ricochet,raised rims,rail,overhead,timing,another reversal,high
+484,603,CHINA,20.148,singing strings,2,first hit,glass rocks,glass,crane,staging,tip over,high
+604,626,GLANCE,25.150,string swell,2,second hit,glass rocks harder,rim,bank,overlap,a fall is coming,medium
+627,643,LIP,26.125,pickup,3,rebound,glass wobble,canister,cross lane,solid drawing,one last return,medium
+644,693,SPOON,26.823,brass return,3,reverse,lip of drawer,glass,low to tray,arcs,leave the tray,high
+694,723,RIM_ENTRY,28.917,plucked run,3,drop to bowl,silver spoon,rim,bank,arcs,trap,medium
+724,777,ROCK,30.157,bass answer,4,race round rim,spoon trembles,glass,above bowl,arcs,leave the spoon,high
+778,803,TIP,32.416,upbeat,5,tight orbit,glass falls,crush,show fulcrum,staging,crush,medium
 804,883,LEVER,33.488,string attack,5,sling,glass hits spoon,handle recoil,follow rise,timing,escape too high,high
-884,923,PLATE,36.821,strings climb,4,land,tilt dishes,cutlery,swing,follow through,china avalanche,high
-924,963,PLATE2,38.49,highest note,4,skip,second tilts,gap,descend,squash,too fast,high
-964,1042,PLATE3,40.153,chord,4,hop,last pitch,piano,chase,staging,next one falls,high
-1043,1121,KEYS,43.468,reed attack,3,roll,piano keys dip,hammers,low tracking,secondary action,played by ball,high
-1122,1201,HAMMER,46.758,long note,4,dodge,hammers snap down,felt mallet,oblique,timing,crush,high
-1202,1280,HAMMER2,50.063,pulse,4,pass,second snap,mallet,under keys sightline,arcs,miss twice,high
-1281,1359,CHORD,53.363,high taps,3,coast,key ripples,oversize key,elevate,secondary action,another dodge,high
-1360,1437,WIND,56.648,bass returns,4,slow,spring uncoils,deep gap,push,slow out,cannot jump,high
-1438,1476,TRIP,59.918,orchestral stop,5,sink,five teeth click,last key,locked,anticipation,spring jammed,high
-1477,1555,EJECT,61.533,restart,5,fly,key releases,horn,crane up,exaggeration,clear the void,high
+884,923,PLATE,36.821,strings climb,4,reverse,tilt dishes,cutlery,high bank,follow through,porcelain avalanche,high
+924,963,PLATE2,38.49,highest note,4,skip,middle dish,gap,descend,squash,too fast,high
+964,1042,PLATE3,40.153,chord,4,change direction,staggered china,piano,chase,staging,out of dishes,high
+1043,1121,KEYS,43.468,reed attack,3,first volley,keys dip,hammers,rear chase,secondary action,played by ball,high
+1122,1201,HAMMER,46.758,long note,4,dodge,felt mallet,beater,reverse,timing,crush,high
+1202,1280,HAMMER2,50.063,pulse,4,pass,second snap,beater,key level,arcs,miss twice,high
+1281,1359,CHORD,53.363,high taps,3,return,key ripples,oversize key,low,secondary action,another dodge,high
+1360,1437,WIND,56.648,bass returns,4,rapid hops,keys dip,gap,broadside,timing,will it reach,high
+1438,1476,TRIP,59.918,orchestral stop,5,bounce through clicks,last hammer,spring,wide,anticipation,which key,high
+1477,1496,EJECT,61.533,restart,5,fly,key releases,horn,crane up,exaggeration,clear the void,high
+1497,1555,HORN_ENTRY,62.375,bass pulse,4,race inward,brass sides,throat,orbit,arcs,spin out,medium
 1556,1634,BELL,64.827,bright answer,3,orbit,horn lip,throat,rising orbit,arcs,spin out,medium
 1635,1792,VORTEX,68.118,reed returns,4,tighten,brass reflections,throat,overhead,arcs,stuck in orbit,high
-1793,1870,DRAIN,74.718,strings join,4,fall,bell exit,grille,dive,solid drawing,swallowed,high
-1871,1950,BRIDGE,77.96,strings,3,rolling faster,falling staves,vent,low chase,straight ahead,span collapses,medium
-1951,2109,RUN,81.312,weight,5,accelerate,staves fall faster,gap,crane,timing,overtaken,high
-2110,2267,LOOP,87.913,orchestral surge,5,loop,gear train,gravity,bank wide,arcs,fall at apex,high
-2268,2346,OUT,94.513,soaring strings,5,exit,weights rise,pendulum,rush,exaggeration,too fast,high
-2347,2425,CHIME,97.803,high attack,5,bat away,pendulum swings,gap,track,timing,fly off,high
-2426,2583,REST,101.093,drop to plucks,1,land on velvet,clock turns,weights,lower,appeal,safe,high
-2584,2741,FALSE,107.672,low blow,3,creep,rising brass,press,dolly out,secondary action,something still runs,high
-2742,2819,FALL,114.248,rising wash,5,poised,counterweight drops,press,widen,anticipation,crush,high
+1793,1870,DRAIN,74.718,strings join,4,dive,exit tube,grille,low chase,solid drawing,swallowed,high
+1871,1950,BRIDGE,77.96,strings,3,charge,staves fall,hairpins,low chase,straight ahead,span collapses,medium
+1951,2109,RUN,81.312,weight,5,double back,staves cascade,gap,crane,timing,overtaken,high
+2110,2159,LOOP,87.913,orchestral surge,5,first of three loops,gear train,gravity,bank wide,arcs,fall at apex,high
+2160,2218,SECOND_LOOP,90.0,chords,5,second lap,rails,drop,bank,arcs,escape now,medium
+2219,2267,THIRD_LOOP,92.458,string lift,5,third lap,gear train,drop,bank,timing,the last turn,medium
+2268,2346,OUT,94.513,soaring strings,5,exchange,drums,pendulum,side,exaggeration,trapped,high
+2347,2425,CHIME,97.803,high attack,5,climb,pendulum swings,gap,track,timing,fly off,high
+2426,2583,REST,101.093,drop to plucks,1,ricochet,sprung clock dial,buttons,low,appeal,the dial catches it,high
+2584,2741,FALSE,107.672,low blow,3,cross the dial,rising brass,press,widen,secondary action,can it escape,high
+2742,2819,FALL,114.248,rising wash,5,race the press,counterweight drops,press,widen,anticipation,crush,high
 2820,2899,HIT,117.498,massive hit,5,catapult,seesaw,overhead rail,track up,squash,levitate,high
 2900,3058,CABLE,120.828,clacks end,5,catch rail,hangers,drop,bank,arcs,overshoot,high
-3059,3138,REPRISE,127.468,reprise,3,sail home,table appears,cat,wide drift,staging,repeat pounce,high
-3139,3217,LAND,130.79,pulse,3,rebound,wood,sleeping cat,fall alongside,squash,wake it,medium
-3218,3377,AGAIN,134.097,strings return,2,smaller rebound,familiar table,cat,portrait,timing,escape,high
-3378,3457,QUIET,140.748,music thins,2,wobble,grain,ear,push,slow out,almost safe,high
-3458,3523,BASS,144.067,last bass,2,slow roll,still room,hunter,locked,appeal,stop now,high
-3524,3572,KICK,146.838,little kick,2,last rock,ear,cat,locked,timing,no more,high
+3059,3138,REPRISE,127.468,reprise,3,coil dive,table appears,cat,bank,staging,repeat pounce,high
+3139,3217,LAND,130.79,pulse,3,land at full speed,wood,sleeping cat,side,squash,wake it,medium
+3218,3377,AGAIN,134.097,strings return,2,circuits,table rails,cat,overhead,timing,escape,high
+3378,3457,QUIET,140.748,music thins,2,last full circuit,rail gate,ear,chase,timing,almost safe,high
+3458,3523,BASS,144.067,last bass,2,contracting spiral,wood,hunter,above,appeal,stop now,high
+3524,3533,KICK,146.838,little kick,2,last bounce,ear twitch,cat,push,slow out,no more,high
+3534,3572,FINAL_HOP,147.26,soft low accent,1,roll home,wood,cat,push,slow out,last inch,high
 3573,3580,END,148.875,below -85 dBFS,1,stop,hold,cat,locked,appeal,relief,high

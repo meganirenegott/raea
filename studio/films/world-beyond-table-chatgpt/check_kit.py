@@ -7,14 +7,14 @@ from pathlib import Path
 import fitz
 from PIL import Image
 
-prefix = 'The-World-Beyond-the-Table-ChatGPT'
-press = sorted(Path('work/press').glob('*.png'))
+prefix = 'The-World-Beyond-the-Table-ChatGPT-V2'
+press = sorted(Path('work/v2/press').glob('*.png'))
 assert len(press) == 11
 thumb = Path('out',prefix+'-Thumbnail.png')
 assert thumb.stat().st_size < 2_000_000
 for f in press + [thumb]:
     with Image.open(f) as im:
-        assert im.size == ((1440,810) if f == thumb else (1920,1080))
+        assert im.size == ((1440,810) if f == thumb else (2560,1440))
         im.verify()
 with zipfile.ZipFile(Path('out',prefix+'-Stills.zip')) as package:
     assert sorted(package.namelist()) == [f.name for f in press]
@@ -29,7 +29,7 @@ with fitz.open(Path('out',prefix+'-Principles.pdf')) as doc:
         assert all(term in text for term in ['Minutes','TWELVE PRINCIPLES','second'])
         for x,y,r,b,*_ in page.get_text('blocks'):
             assert x>10 and y>5 and r<858 and b<589
-        page.get_pixmap(matrix=fitz.Matrix(.8,.8)).save('work/book-%s.png'%i)
+        page.get_pixmap(matrix=fitz.Matrix(.8,.8)).save('work/v2/book-%s.png'%i)
 print('4 pages and 24 timecoded images passed')
 
 def timestamp(text):

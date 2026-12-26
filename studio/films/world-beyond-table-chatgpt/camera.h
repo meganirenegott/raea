@@ -57,7 +57,7 @@ Shot shot(float t,V p){
  if(t<CABLE)return fixed({257,22,13},{-8,10,19},.78,43,.165f*arc(lerpTime(2850,2900,f)));
  if(t<123.95f)return follow({-10,3.4,12},{.64,.4,0},45,.09*sin(t*2.f));
  if(t<REPRISE)return follow({8.21,12,13.11},{-2,-1,0},46,.103*sin(t*1.7f));
- if(f<3119)return fixed({32,11,2},{-6.8,10.5,3.75},.86,46,-.11f);
+ if(f<3119)return fixed({32,11,2},{4,9.8,13.1},.57,44,-.06f);
  if(f<3139)return fixed({24,4,5},{3,7,15},.64,40,.057);
  if(f<3179)return fixed({0,1,5},{4,6,14},.74,43,.031);
  if(f<3219)return fixed({0,1,5},{-3,7,16},.67,43,-.048);

@@ -58,7 +58,7 @@ V runway(float u){
 }
 V chute(float u){
  float a=PI*u*.89f;
- return {171+7*u+6.5f*sin(2*PI*u),-15+4*u-1.8f*sin(a),50*u};
+ return {171+7*u+6.5f*sin(2*PI*u),-15+4*u-1.8f*sin(a)+1.8f*sin(.89f*PI)*smooth(.86,1,u),50*u};
 }
 V wheel(float u){
  float a=u*6*PI+.13f*sin(6*PI*u);
