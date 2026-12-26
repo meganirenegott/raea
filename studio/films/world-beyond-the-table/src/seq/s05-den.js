@@ -279,6 +279,11 @@ const RAY = V(Math.cos(166 * Math.PI / 180), 0, Math.sin(166 * Math.PI / 180));
 const SHOTS = [
   ['chase', 78.3], ['over', 81.5], ['trap', 83.53], ['lob', 84.3], ['keys', 88.0], ['top', 91.6], ['rim', 94.52], ['long', 95.75], ['low', 96.5], ['pile', 98.75], ['kick', 100.95], ['plank', 102.3], ['rock', 105.55], ['well', 110.95], ['under', 112.55], ['lever', 1e9]];
 function camera(t) {
+  if (t >= 109.4 && t < 113.3) {   // HUNT: riding down the well just above the bowling ball, looking past it at the red ball resting far below
+    let k = 0; while (k < 13 && THUD[k + 1] <= t) k++; const u = k === 13 ? 0 : (t - THUD[k]) / (THUD[k + 1] - THUD[k]), iT = k === 13 ? BTR[13] : lerp(BTR[k], BTR[k + 1], u);
+    const bp = bowlPos(t), rb = ballState(t).p, w = ramp(t, 109.4, 113.3), sh = shake(t) * .5;
+    return { shot: 'hunt', pos: V(-208 + 6 * w + sh * Math.sin(t * 80), -17.5 * iT + 10.8 + lerp(86, 96, w) + sh * Math.cos(t * 67), 484), look: V(lerp(bp.x, rb.x, .42), lerp(bp.y, rb.y, lerp(.4, .5, w)), lerp(bp.z, rb.z, .42)), fov: lerp(58, 64, w), near: 2 };
+  }
   let id = 'lever'; for (const s of SHOTS) if (t < s[1]) { id = s[0]; break; }
   const b = ballState(t).p, shot = 'den-' + id;
   switch (id) {
