@@ -1,12 +1,29 @@
-# The World Beyond the Table
+# The World Beyond the Table · second cut
 
-A striped rubber ball is set loose in the home of a retired maker of automata. The objects that look capable of crushing it may be its only route home.
+A cat plays a game with a striped rubber ball in the house of a maker of automata. Six swipes send it out of reach. The entire house seems to be playing the same game.
 
-## Visual direction
+## The rhythm of a return
 
-Three internal ideas informed the treatment. A cutaway house would make the route easy to map but lose the cat’s smaller decisions. A single low chase would turn the furniture into mountains but hide the connections between machines. The film uses a tactile miniature with a moving point of view. Stay close for the decisions, then go wide enough to see a mechanism commit to an action. The two most important reveals are the uninterrupted move into the drawer and the slow retreat from the cushion.
+Megan liked the first film’s visual direction and wanted the speed of its final rail ride to become ordinary. I used the 120.83–127.46 s ride as the reference. Its mean speed was just under 16 ball diameters per second. The recut keeps the warm, low camera, the same cat and ball, and the order of rooms. Short flights, reversals and crossings replace time spent waiting. The sphere travels over five times farther in the same piece of music.
 
-The camera changes sides on the horn’s vertical axis. Later it looks directly down the collapsing bridge before pulling wide for the loop. The final launch changes direction and lets familiar objects pass underneath in reverse order. Only the opening and closing shots ask the viewer to study the same pair of eyes.
+The music still gets rests. The camera opens out, or the ball takes a longer arc through a sparse phrase. When the orchestra gives way to hollow notes at 101.09 s, the dial becomes a pinball table. The promise of safety is the change of sound. The ball itself has to keep working.
+
+## Structure
+
+| Elapsed time | Setup and payoff | Camera |
+|---|---|---|
+| 0–13.54 s | Five returns establish the triangle between paw and bells. The sixth serve breaks free. | Pull away from the stripe, show the triangle, drop in for the last blow. |
+| 13.54–33.50 s | A loose glass threatens the ball. It comes down on the far end of the spoon and throws the ball clear. | Look down to read the orbit. Turn side-on to connect the glass, pivot and bowl. |
+| 33.50–61.54 s | China passes the ball to the keyboard. The last five clicks become fast skips before the spring releases. | Alternate long views across the keys with lower, closer passes. |
+| 61.54–94.50 s | The horn contracts. Oak falls behind the stripe. Five straight runs unwind into three loops. | Let each change of radius show against an edge of the frame. |
+| 94.50–117.50 s | Drums lead to a clock with twelve sprung buttons. The falling press repeats the kitchen rescue at a much larger scale. | Open the shot in time to see both ends of the beam. |
+| 117.50–149.21 s | A high rail takes the ball home. Four circuits around the cat lead to a shrinking spiral and the last soft kick. | The room crosses the frame on the overhead run. Tracking gives way to a close view of the stripe returning to its mark. |
+
+## Image and movement review
+
+Keep the red silhouette sharp even when the panning background is moving quickly. A 2560 × 1440 render gives the thin cream rings a better chance to survive encoding. The ball is excluded from the directional filter, the filter reaches at most one neighbouring pixel each way, and the texture noise is reduced. The quiet closing phrase carries the only sustained deceleration. Both the first and final pose put the center at (0, 1, 0).
+
+The initial projection and raster checks exposed occlusion at the bell, the falling slats and the descending coil. Adjustments to viewpoints and rails preserved the sightline. The descending chute now meets the bridge exactly. The 3D speed checks include the vertical component. The separate screen-speed check removes shot cuts, since an edit can move the ball in the picture without adding an inch of travel.
 
 ## Architecture and palette
 
@@ -14,35 +31,16 @@ A continuous, open-front house with common floor, walls and a suspended return t
 
 | Bay | Fixed landmarks | Light and material | What to watch |
 |---|---|---|---|
-| Parlour, x below 32 | Cat left of x 0, starting surface y 0, edge x 23, roller x 27 | Tobacco wood, dark teal, apricot window light | The eyes follow a stripe that refuses to move. |
-| Kitchen, x 32–113 | Tiles, glass x 56, open drawer, fulcrum x 62, spoon bowl x 66, plates at 78, 90 and 102 | Cream glaze, pool blue glass, gold rims, shaded drawer | A wobble above the ball becomes a way out. |
-| Music room, x 113–225 | Piano y −8, last key x 151, brass horn x 171, slats over grille at y −33 | Deep blue, ivory, warm metal against cooler shadows | The keyboard gives the ball energy. The funnel takes away its choice of direction. |
-| Workshop, x 225 and beyond | Loop centered at x 228, pendulum x 250, cushion x 281, pivot x 289, press x 297 | Dark walnut, brass disks, blue woven cushion | The falling press repeats the glass gag at the scale of the room. |
-
-The high rail falls from about y 22 to y 16 between x 246 and 39. The return crosses the rooms in less time than it took to leave the table. The camera can finally see how close together these apparent worlds were.
-
-## Dramatic construction
-
-| Passage | What the viewer can predict | Physical consequence | Turn |
-|---|---|---|---|
-| 0–13.54 s | The paw is within reach. | The first reach folds back. | The real lunge takes only a few frames. |
-| 13.54–33.50 s | The glass is about to fall behind the ball. | The ball circles a spoon in the open drawer. | The handle intercepts the glass. |
-| 33.50–61.54 s | Every landing brings another blow. | Three plates tip. Hammers miss. A key sinks. | The last key stores the force to throw the ball across the gap. |
-| 61.54–94.50 s | The horn will swallow the ball and the bridge cannot hold. | The brass chute empties onto planks that release in order. | Running out of ground supplies the speed needed for the loop. |
-| 94.50–117.50 s | The pendulum appears to have missed. | Its return throws the ball onto fabric. The still turning gears are the clue. | A weight falls onto the far end of the cushion beam. |
-| 117.50–149.21 s | The elevated track points back through the same house. | No further machine adds energy after the drop. | The stripe settles just as the eyes reopen. Cut before the next decision. |
-
-## Review decisions
-
-The cat’s false reach is longer than the strike. The music has enough empty space for the question of whether the cat will act. No additional Foley competes with the hollow taps or the five exposed clicks. The sudden orchestral withdrawal at 101 seconds earns a genuinely quiet stretch before the weight falls. The final eight pictures preserve the tiny pause before a possible repeat.
-
-The first small-screen review caught several moments where rails or the pendulum occupied the same patch of screen as the ball. Keeping a continuous tracking shot through the loop entrance cost too much visibility. A brief view straight into the oncoming stripe solved that problem. Raising the first bounce and letting the last key wait until the ball has moved clear solved two other near contacts. A second review checked the lever action with the sound muted.
+| Parlour, x below 32 | Table, three bells, cat and teacups | Tobacco wood, dark teal, apricot light | The six serves and the later home race |
+| Kitchen, x 32–113 | Glass, open drawer, pivot and dishes | Cream glaze, blue glass, gold rims | The rescue |
+| Music room, x 113–225 | Keys, beaters, horn and bridge | Deep blue, ivory and warm brass | The last five clicks |
+| Workshop, x 225 and beyond | Three loops, clock dial, press and long rail | Dark walnut, brass and blue cloth | The press and the lever |
 
 ## Original asset inventory
 
-Count families once regardless of how many instances or submeshes appear. There are two principals, the articulated tuxedo cat and the striped ball. The sixteen action assemblies are the table, teacups with saucers, book row, roller, tiled counter and canisters, tumbler, sliding drawer with cutlery, spoon and pivot, dish stacks, keyboard and hammers, horn with turntable, falling bridge and grille, loop and gears, clock striker, upholstered lever with press, and overhead rails. These use the same geometric vocabulary across four environments.
+Count families once regardless of how many instances or submeshes appear. There are two principals, the articulated tuxedo cat and the striped ball. The twenty action assemblies are the table, teacups with saucers, book row, roller, tiled counter and canisters, tumbler, sliding drawer with cutlery, spoon and pivot, dish stacks, keyboard and hammers, horn with turntable, falling bridge and grille, loop and gears, clock striker, upholstered lever with press, overhead rails, desk bells, sprung clock dial, return coil and tabletop race. These use the same geometric vocabulary across four environments.
 
-Twelve additional dressing families are rugs, paintings, curtains, windows, plants, lamps, fitted drawers, wall clocks, sofas, kitchen crocks, bookcases and the orrery. Smaller trim, fasteners, architectural shell, fabric spools and material variants are excluded. The total is 30 counted families across four rooms. Every visible object is built from code for this film.
+Twelve additional dressing families are rugs, paintings, curtains, windows, plants, lamps, fitted drawers, wall clocks, sofas, kitchen crocks, bookcases and the orrery. Smaller trim, fasteners, architectural shell, fabric spools and material variants are excluded. The total is 34 counted families across four rooms. Every visible object is built from code for this film.
 
 ## Sources and credit
 

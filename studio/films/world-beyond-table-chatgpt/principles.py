@@ -24,7 +24,7 @@ pages=[
 ("Arcs",1574,1766,"Inside the horn the stripe keeps its pace while the radius contracts. Each revolution takes less time. As the view tips over the lip, the brass throat becomes the only way out.")]),
 ("An escape and an echo","Watch a kitchen trick return at the scale of a workshop.",[
 ("Straight ahead and pose-to-pose",1959,2078,"The cat’s reaches rely on selected poses. Each slat of the bridge instead gets a release time as the ball passes. The consequences accumulate behind the stripe, one plank at a time."),
-("Solid drawing and design",2778,2824,"The workshop is a giant version of the spoon. A brass axle separates the cushion from the weight. As the beam tips, its two ends must stay connected in perspective."),
+("Solid drawing and design",2818,2824,"The workshop is a giant version of the spoon. A brass axle separates the cushion from the weight. As the beam tips, its two ends must stay connected in perspective."),
 ("Slow in and slow out",3524,3573,"The last soft kick brings the ball off its spiral. Its remaining travel shrinks with each frame until the stripe comes home. The final eight pictures give the eye time to catch up.")])]
 def tc(f):return f"{f//1440:02}:{f//24%60:02}:{f%24:02}"
 def export(frames):

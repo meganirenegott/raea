@@ -1,37 +1,48 @@
-# The World Beyond the Table
+# The World Beyond the Table · second cut
 
-## Final quality review · 25 December 2026
+## Private screening report · 25 December 2026
 
-**Ready for private screening and upload.** The film runs 2 min 29.213 s. All 3,581 frames were rendered in 3D at 1920 × 1080, with 32 shots, 44 score cues and no screen text. The only sound is Megan’s complete supplied take of *The Ball at Rest*. It was transcoded once for MP4 compatibility. The original recording is archived separately.
+The first impact lands at frame 4, about 0.17 seconds into the recording. The center changes position on every successive frame until frame 3573 at 2:28.875. The closing hold spans eight frames. The picture runs 149.2083 seconds. The music runs 149.2135 seconds.
 
-| Copy | Dimensions | Average video rate | File size | Use |
+| Copy | Dimensions | Video rate | Size | Intended use |
 |---|---|---|---|---|
-| Upload | 1920 × 1080 | 12.36 Mb/s | 236.30 MB | Unsuffixed MP4 for YouTube |
-| Master | 1920 × 1080 | 22.44 Mb/s | 424.40 MB | First-generation H.264, CRF 12 |
-| Preview | 960 × 540 | 1.49 Mb/s | 33.56 MB | Quick playback |
-| Screening | 1920 × 1080 | 4.53 Mb/s | 90.26 MB | Private single-file Drive copy |
+| Upload | 2560 × 1440 | 26.54 Mb/s | 500.86 MB | For YouTube |
+| Master | 2560 × 1440 | 36.36 Mb/s | 683.99 MB | First-generation H.264 at CRF 13 |
+| Preview | 1920 × 1080 | 4.57 Mb/s | 91.11 MB | Single-file private screening |
 
-All four exports use progressive H.264 High, 24 frames per second, 16:9, limited-range SDR Rec.709, 4:2:0 sampling and fast-start MP4. Audio is 48 kHz stereo AAC-LC at about 306 kb/s.
+All three files use progressive H.264 at 24 frames per second in a 16:9 fast-start MP4. They carry SDR Rec.709 video at limited range with 4:2:0 sampling and 48 kHz stereo AAC-LC. The recording was encoded once. The AAC payload matches in all three copies. The supplied take remains archived separately.
 
-## What changed after review
+## Speed and music
 
-The cat now holds back before the decisive reach. The revised first bounce clears the tabletop. The glass slides before it falls so the viewer can see the spoon handle underneath it. Shorter black keys and a delayed last key let the ball leave cleanly. A new camera position looks into the horn throat. A head-on view separates the approaching ball from the falling bridge. The pendulum misses before it returns, and the moving gears above the cushion are visible earlier.
+The original rail chase from 2:00.83 to 2:07.46 averaged 15.98 ball widths per second. The median between first impact and rest in the new cut is 14.9, with a peak of 28.98. The ball covers 2,203 widths, up from 417. Within shots, its average projected travel is 5.69 apparent widths per second, up from 0.55. That measure excludes jumps caused by cuts and divides by the ball’s apparent diameter at each step. The rail chase stays close to the center by design, with the room moving behind it.
 
-## Checks on the finished film
+There are 74 camera shots and 52 principal score cues. The cat strikes six times. The five clicks from 1:00.33 to 1:01.12 fall on keyboard frames 1448, 1453, 1457, 1462 and 1467. The spring releases on frame 1477. The clock gives the quiet phrase at 1:41.09 a series of quick ricochets. A falling weight launches the return on the 1:57.50 hit. Most of the slowing is reserved for the last spiral.
 
-- **Motion.** The trajectory and volume tests cover all 3,581 frames. The cat mesh test sampled 954 poses. Paw contact is at frame 325, with the ball moving away at 326. It settles at 3573 for the final eight frames. Tests also covered the table edge, piano clearances, stripe orientation, horn exit, pendulum contact and selected curve joins.
-- **Framing.** All projected centers and radii stay on screen. Render logs show at least 3,871 visible ball pixels per native frame. The smallest ratio to the projected circular area was 0.780 at the horn outlet. This is a visibility estimate because the ball deforms. The rings cross in front of the ball briefly.
-- **Continuity.** All 30 render segments passed SHA-256 and range checks. All 29 joins were checked for jumps. The shot and cue lists each cover frame 0 through 3580 exactly once. All four files decoded completely with regular timestamps and no blank or extended frozen frames. The master has one identical pair at review size during the closing hold.
-- **Sync.** The source decodes to 149.2135 s. Picture spans 149.2083 s. Both channels were compared with the source at nine positions from the opening through 149 s. In these six-second windows the peak correlation lag was zero samples, minimum correlation was 0.999842 and maximum level difference was 0.019 dB. All four AAC payloads have the same SHA-256.
-- **Playback.** FFplay ran ten 4.45-second excerpts of the actual upload using virtual audio and display devices. Internal review included moving passages with and without music, small-screen sequences across the cut, samples around the impacts and a closer check of the horn, bridge, flyover, home bounce and last look. No outside audience or YouTube transcode was tested.
-- **Companions.** The kit checks covered the 1440 × 810 thumbnail, 11 full-resolution stills and their ZIP, 29 non-overlapping music captions, the publishing copy and all four pages of the guide, including its 24 frame examples. Both large MP4s were reconstructed locally from their transport parts and compared byte for byte. The Drive copies of the parts were checked against local sizes and MD5s.
+## Checks and corrections
 
-## Production record and limits
+- The first trajectory review exposed a small discontinuity at the bridge. The revised chute meets its first plank. Camera, guard and exit clearances were adjusted during staging. Selected close crops were inspected at native size for sharpness and edge breakup.
+- Movement, stripe orientation and volume were checked on all 3,581 poses. The cat test sampled 954 poses. Additional checks covered the keyboard, striker clearances, kitchen and clock, including 39 button contacts. All projected centers and their radii stay inside the frame. The smallest visible area was 4,531 rubber pixels. The lowest ratio to the estimated projected disc was 0.739 at frame 3084. Partial rail occlusion and squash affect that estimate.
+- All 30 native segments passed range and SHA-256 checks. Positions and projected radii from their logs agree with a fresh evaluation of the final animation within 0.03 pixels in the image. All 29 joins were checked. In the upload, the centroid of the largest vermilion region stayed within one projected radius of the ball in all 3,581 frames at 240 × 135 review size. Every output decoded completely with regular presentation timestamps and no blank frames.
+- The soundtrack is Megan’s complete supplied take. The two channels were compared with the recording at nine positions in six-second windows. The largest measured timing offset was zero samples. Minimum correlation was 0.999842. Maximum level difference was 0.019 dB.
+- Playback used FFplay with virtual audio and display devices for ten 4.45-second excerpts of the upload. Visual review used contact sheets and spot checks. No external audience test or YouTube transcode was performed.
+- The companion checks cover a 1440 × 810 thumbnail, eleven native stills and their archive, 29 optional English music captions, publishing notes and four illustrated pages with 24 examples. The two large files were reconstructed locally from the archive parts and compared byte for byte.
 
-Work from the first local directive copy to the three primary export checks took about 39 minutes, from 15:10:57 to 15:49:58 Pacific. This excludes prior preparation, the extra Drive encode and final archiving. The native render spanned 851.19 seconds with concurrent jobs and selective rerenders. The 30 selected segment times total 4,715.58 worker-seconds. Packaging and verification of the three main copies took another 419 seconds. These intervals overlap other work.
+## Production record
 
-The workspace had nine logical AMD EPYC CPUs, 9.7 GiB of memory and no hardware GPU. A custom C++17 rasterizer built four connected rooms with 30 original model families, including the two principals. The scene peaked at 159,951 triangles. Raea 0.1.17 informed score analysis. Python and FFmpeg handled timing, assembly and verification. The source archive includes logs and the release manifest.
+The V2 working directory was created at 16:20 Pacific. The interval through assembly, technical export checks and generation of the review sheets was 40.8 minutes. It excludes further review and archiving. The selected render segments spanned 27.26 minutes with overlapping workers. Their individual times total 9,477.4 worker-seconds. Packaging and technical export checks took 374 seconds including concurrent work.
 
-The master is compressed native HD. Full 4K and lossless archival frames were outside the practical render and storage budget. Edge filtering, soft shadows and a short panning blur are screen-space or sampled approximations. Fine lines can shimmer in motion. The elastic choreography is authored to the score with selected collision tests. The first bounce on the way home holds its squash briefly into lift-off. No claim is made that every prop was rigid-body simulated.
+The workspace had nine logical AMD EPYC CPUs, 9.7 GiB of memory and no hardware GPU. A custom C++17 renderer built four connected rooms with 34 original model families including the two principals. The scene peaked at 183,519 triangles. Raea 0.1.17 informed analysis of the original recording. Python and FFmpeg handled the timeline, assembly and verification.
 
-Keep the film private for the blind comparison. Music rights and public artist credit were not independently established. The publishing notes keep attribution separate from the image.
+The 1440p master is compressed. Motion is choreographed for the score with selected physical contact tests. The panning filter excludes the ball, which makes the stripe readable. Fast reversals can look staccato at 24 fps and very fine lines can shimmer. The preview has a lower data rate. Use the full-resolution files to judge detail. Keep the film private until the blind screening. The publishing notes record the supplied attribution and release permissions to confirm.
+
+## File integrity
+
+- The-World-Beyond-the-Table-ChatGPT-V2.mp4
+  
+  `66f57b933d761b8972c66bebf1bdad9b4d5a6cb60cf8647ec74e5feab3b34756`
+- The-World-Beyond-the-Table-ChatGPT-V2-Master.mp4
+  
+  `091856654f8d41d1f743e732634158f81fd251ceb3326a5455596b33ce2bd398`
+- The-World-Beyond-the-Table-ChatGPT-V2-Preview.mp4
+  
+  `804e420777f06413c066b8e34f6467d87ee6b9fac1fbbba0eff268978ae71d57`
