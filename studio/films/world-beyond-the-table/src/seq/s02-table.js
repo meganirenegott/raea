@@ -17,10 +17,12 @@ const L1 = V(205, Y, 171), L2 = V(238, Y, 170), L3 = V(257, Y, 169.5), L4 = V(26
 const EDGE = V(301, Y, 168.5);                       // creeps to the east edge; the cat bats it here at 19.36
 const tC = 13.72, tB1 = 14.37, tB2 = 14.79, tBowl = 15.21, tL1 = 16.67, tL2 = 17.28, tL3 = 17.69, tL4 = 17.97, tEdge = 19.25, tBat = 19.36;
 const END = B.HAND.counter.p.clone();
+const tM = 14.03, Bm = V(264, Y, 164.4);            // a low skip between the candlestick and the first full bounce
 function path(t) {
   if (t <= T0) return P0.clone();
   if (t < tC) { const u = (t - T0) / (tC - T0); const p = P0.clone().lerp(Pc, u); p.y += 1.6 * Math.sin(Math.PI * u); return p; }  // a low skidding skim
-  if (t < tB1) return hop(t, tC, tB1, Pc, B1);
+  if (t < tM) return hop(t, tC, tM, Pc, Bm);
+  if (t < tB1) return hop(t, tM, tB1, Bm, B1);
   if (t < tB2) return hop(t, tB1, tB2, B1, B2);
   if (t < tBowl) return hop(t, tB2, tBowl, B2, Pb);
   if (t < tL1) return hop(t, tBowl, tL1, Pb, L1, 520);   // the pop: slightly dreamy gravity, apex ~134 above the rim, into the sunbeam
@@ -31,7 +33,7 @@ function path(t) {
   if (t < tBat) return EDGE.clone();
   return hop(t, tBat, T1, EDGE, END);
 }
-const HITS = [[tC, .34, V(-1, 0, .25).normalize()], [tB1, .3, UP], [tB2, .28, UP], [tBowl, .3, V(.5, .85, 0).normalize()], [tL1, .34, UP], [tL2, .24, UP], [tL3, .16, UP], [tL4, .1, UP]];
+const HITS = [[tC, .34, V(-1, 0, .25).normalize()], [tM, .22, UP], [tB1, .3, UP], [tB2, .28, UP], [tBowl, .3, V(.5, .85, 0).normalize()], [tL1, .34, UP], [tL2, .24, UP], [tL3, .16, UP], [tL4, .1, UP]];
 
 // ---- props ----
 let S, plates = [], wax, candle, bowlG, fruit = [], mill, salt, cup, saucer, spoon, props, paper;
@@ -116,13 +118,13 @@ const mix = (a, b, u) => a.clone().lerp(b, u);
 function camera(t, ctx) {
   const b = path(t);
   if (t < tB1) {            // A: at the east end, low: the ball comes straight at us and rings the candlestick; the cat explodes toward camera behind it
-    const u = ramp(t, T0, tB1); return { shot: 's02A', pos: V(316 - 6 * u, 84 + 3 * u, 147 - 3 * u), look: mix(V(262, 82, 176), mix(b, V(250, 84, 182), .55), .6), fov: 46 - 4 * u, near: 1 };
+    const u = ramp(t, T0, tB1); return { shot: 's02A', pos: V(316 - 6 * u, 84 + 3 * u, 147 - 3 * u), look: mix(V(262, 82, 176), mix(b, V(250, 84, 182), .55), .6).add(V(0, .5 * Math.max(0, b.y - 88), 0)), fov: 46 - 4 * u, near: 1 };
   }
   if (t < tBowl) {          // B: from the north side between the chairs, panning west with the bounces; the cat skids east in the background
     const u = ramp(t, tB1, tBowl); return { shot: 's02B', pos: V(lerp(232, 196, u), 87, 128), look: V(b.x + 8, lerp(b.y, 84, .5), lerp(b.z, 196, .32)), fov: 40, near: 1 };
   }
-  if (t < tL1 + .02) {      // C: the pop. From the south side, over the chair backs: the ball climbs into the sunbeam against the windows
-    const u = (t - tBowl) / (tL1 - tBowl), e = smooth(u); return { shot: 's02C', pos: V(lerp(236, 244, e), lerp(112, 118, e), lerp(318, 310, e)), look: V(lerp(b.x, 200, .45), lerp(b.y, 120, .45), lerp(b.z, 190, .4)), fov: lerp(50, 44, e), near: 1, roll: -.03 * Math.sin(Math.PI * u) };
+  if (t < tL1 + .02) {      // C: the pop. From the ceiling looking down: the ball climbs straight at the lens while, far below it, the cat skids to the east brink
+    const u = (t - tBowl) / (tL1 - tBowl), e = smooth(u); return { shot: 's02C', pos: V(lerp(166, 190, e), 263, lerp(146, 152, e)), look: V(lerp(b.x, 232, .3), lerp(b.y, 76, .3), lerp(b.z, 192, .3)), up: V(0, 0, -1), fov: lerp(58, 50, e), near: 1, roll: .12 * (u - .5) };
   }
   if (t < tBat + .02) {     // D: table level at the north-east corner, long-ish lens: the ball comes to us along the north lane, past the crouched cat, to the brink
     const u = ramp(t, tL1, tEdge), w = ramp(t, 18.6, 19.3); return { shot: 's02D', pos: V(lerp(322, 318, u), lerp(82.5, 81.2, u), lerp(141, 150, u) - 3 * w), look: V(lerp(b.x, 270, .35 - .2 * u), lerp(b.y, 83, .5), lerp(b.z, 186, .3 - .12 * u)), fov: lerp(33, 27, u), near: 1 };

@@ -9,7 +9,7 @@ const T0 = B.T.LAUNCH, T1 = 149.3, TOP = 76, R = B.R, Y = TOP + R, UP = V(0, 1, 
 const tFan = 115.91, tClock = 116.31, tPl = B.T.PLATES, tBoom = B.T.BOOM;
 const P_L = B.HAND.launch.p.clone(), APEX = V(-159, 232, 441), CLK = V(204, 132, 532.2), PLT = V(283.5, 95.6, 234);
 // bounces after the plates (diminishing, restitution ~.75), then rolling stages
-const K = [[tPl, PLT], [119.61, V(266, Y, 214.5)], [120.23, V(252, Y, 215.2)], [120.69, V(242, Y, 215.6)], [121.03, V(235, Y, 215.8)], [121.28, V(230.5, Y, 216)], [121.46, V(227.5, Y, 216)], [121.58, V(225.7, Y, 216)]];
+const K = [[tPl, PLT], [119.19, V(274.5, Y, 222)], [119.61, V(266, Y, 214.5)], [120.23, V(252, Y, 215.2)], [120.69, V(242, Y, 215.6)], [121.03, V(235, Y, 215.8)], [121.28, V(230.5, Y, 216)], [121.46, V(227.5, Y, 216)], [121.58, V(225.7, Y, 216)]];
 const tMill = 129.15, M1 = V(209.9, Y, 215.5);           // gives its last momentum to the fallen pepper mill, stops dead
 const tTap = 133.72;                                     // the wobbling rice bowl walks into it: one last push
 const tCandle = 139.11, CN = V(222, Y, 161.25);          // stopped by the candle lying along the north edge; the candle rolls off (floor at 140.78)
@@ -21,7 +21,7 @@ function path(t) {
   if (t < tClock) return hop(t, tFan, tClock, APEX, CLK);
   if (t < tPl) return hop(B.tau(t), B.tau(tClock), B.tau(tPl), CLK, PLT);            // true ballistics in WORLD time (bullet time on screen)
   for (let i = 0; i < K.length - 1; i++) if (t < K[i + 1][0]) return hop(t, K[i][0], K[i + 1][0], K[i][1], K[i + 1][1]);
-  if (t < tMill) return K[7][1].clone().lerp(M1, expo((t - 121.58) / (tMill - 121.58), 2.2));
+  if (t < tMill) return K[K.length - 1][1].clone().lerp(M1, expo((t - 121.58) / (tMill - 121.58), 2.2));
   if (t < tTap) { const p = M1.clone(); p.x += .35 * (1 - Math.exp(-(t - tMill) * 3)); return p; }                    // dead stop, a hair of recoil
   if (t < tCandle) { const a = M1.clone(); a.x += .35; return a.lerp(CN, expo((t - tTap) / (tCandle - tTap), 2.6)); }
   if (t < 142.8) return CN.clone().lerp(PRE, expo((t - tCandle) / (142.8 - tCandle), 2.4));
@@ -101,7 +101,7 @@ function camera(t, ctx) {
     return { shot: 's06C', pos: b.clone().add(off), look: mix(b, PLT, .32 + .2 * e), fov: lerp(46, 38, e), near: 2, roll: -.07 * Math.sin(Math.PI * u) };
   }
   if (t < 121.58) {         // F4: just off the south-east corner: the stack bursts in the foreground, plates sail past us to the floor, the bowl skitters away, the ball bounces off west
-    const u = ramp(t, tPl, 121.58); return { shot: 's06D', pos: V(326 + 4 * u, 99 + 3 * u, 270 + 3 * u), look: V(lerp(268, b.x, .3), lerp(88, b.y, .22), lerp(224, b.z, .35)), fov: lerp(56, 42, u), near: 1 };
+    const u = ramp(t, tPl, 121.58); return { shot: 's06D', pos: V(326 + 4 * u, 99 + 3 * u, 270 + 3 * u), look: V(lerp(268, b.x, .3), lerp(88, b.y, .22) + .45 * Math.max(0, b.y - 100), lerp(224, b.z, .35)), fov: lerp(56, 42, u), near: 1 };
   }
   if (t < 126.2) {          // F5: a low crawl beside the ball while the plates clap flat one by one behind it
     const u = ramp(t, 121.58, 126.2); return { shot: 's06E', pos: V(b.x + 7 - 5 * u, 81.6 + 1.2 * u, b.z + 21 + 3 * u), look: V(b.x + 5, 81, b.z - 10), fov: lerp(44, 38, u), near: .5 };
